@@ -37,6 +37,7 @@ describe('prerender (renderPage)', () => {
   it('renders release content on the releases route', () => {
     window.history.replaceState({}, '', '/zh-CN/releases')
     const { html } = renderPage('/zh-CN/releases')
+    expect(html).toContain('v1.0.1')
     expect(html).toContain('v1.0.0')
     expect(html).toContain('Typeflux-full-apple-silicon.dmg')
     expect(html).toContain('v0.4.0')
