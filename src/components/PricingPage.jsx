@@ -201,7 +201,6 @@ export default function PricingPage() {
             <div className={styles.sectionHead}>
               <span className={styles.sectionEyebrow}>{copy.openSource.eyebrow}</span>
               <h2>{copy.openSource.title}</h2>
-              <p>{copy.openSource.subtitle}</p>
             </div>
             <div className={styles.byokGrid}>
               {copy.openSource.cards.map((card) => {

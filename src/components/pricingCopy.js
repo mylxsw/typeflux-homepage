@@ -99,8 +99,7 @@ const PRICING_COPY = {
     },
     openSource: {
       eyebrow: 'No subscription required',
-      title: 'Use Typeflux 100% free with open source, your own API keys, or local models',
-      subtitle: 'Typeflux Cloud is strictly optional convenience. The app itself is open source under AGPL-3.0 and never locks features behind a paid plan.',
+      title: 'Open source, your own API keys, or local models',
       cards: [
         {
           title: 'Bring your own API keys (BYOK)',
@@ -203,8 +202,7 @@ const PRICING_COPY = {
     },
     openSource: {
       eyebrow: '不付费也能完整使用',
-      title: '完全支持开源自用、自带 API Key 与本机离线模型',
-      subtitle: 'Typeflux 客户端基于 AGPL-3.0 协议开源，Typeflux Cloud 只是为不想折腾配置的用户提供的可选云端服务。',
+      title: '支持开源自用、自带 API Key 与离线模型',
       cards: [
         {
           title: '自带 API Key（BYOK）',
@@ -307,8 +305,7 @@ const PRICING_COPY = {
     },
     openSource: {
       eyebrow: '不訂閱也能完整使用',
-      title: '完全支援開源自用、自帶 API Key 與本機離線模型',
-      subtitle: 'Typeflux 採用 AGPL-3.0 授權開源，Typeflux Cloud 只是讓不想自行設定模型的使用者能開箱即用的選用服務。',
+      title: '支援開源自用、自帶 API Key 與離線模型',
       cards: [
         {
           title: '自帶 API Key（BYOK）',
@@ -411,8 +408,7 @@ const PRICING_COPY = {
     },
     openSource: {
       eyebrow: '有料プランなしでも全機能を利用可能',
-      title: 'オープンソース、自分の API キー、ローカルモデルで完全無料',
-      subtitle: 'Typeflux は AGPL-3.0 ライセンスのオープンソースです。Typeflux Cloud は設定の手間を省くための任意オプションにすぎません。',
+      title: 'オープンソース・自分の API キー・ローカルモデルに対応',
       cards: [
         {
           title: '自分の API キーを接続（BYOK）',
@@ -515,8 +511,7 @@ const PRICING_COPY = {
     },
     openSource: {
       eyebrow: '유료 구독 없이도 모든 기능 사용',
-      title: '오픈 소스, 개인 API 키, 로컬 모델로 100% 무료 사용',
-      subtitle: 'Typeflux는 AGPL-3.0 오픈 소스이며, Typeflux Cloud는 별도 설정 없이 바로 쓰고 싶은 분을 위한 선택 사항입니다.',
+      title: '오픈 소스, 개인 API 키, 로컬 모델로 무료 사용',
       cards: [
         {
           title: '직접 API 키 연결 (BYOK)',
