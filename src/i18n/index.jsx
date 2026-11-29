@@ -121,6 +121,7 @@ const translations = {
     // Footer
     footer: {
       desc: 'The open-source AI layer for your Mac',
+      explore: 'Explore',
       product: 'Product',
       agent: 'AI Agent',
       releases: 'Releases',
@@ -285,6 +286,7 @@ const translations = {
     },
     footer: {
       desc: '开源免费的 Mac AI 效率工具',
+      explore: '探索',
       product: '产品',
       agent: 'AI 助手',
       releases: '版本发布',
@@ -448,6 +450,7 @@ const translations = {
     },
     footer: {
       desc: '開源免費的 Mac AI 效率工具',
+      explore: '探索',
       product: '產品',
       agent: 'AI Agent',
       releases: '版本發布',
@@ -611,6 +614,7 @@ const translations = {
     },
     footer: {
       desc: 'Mac のためのオープンソース AI レイヤー',
+      explore: '詳しく知る',
       product: '製品',
       agent: 'AI エージェント',
       releases: 'リリース',
@@ -774,6 +778,7 @@ const translations = {
     },
     footer: {
       desc: 'Mac을 위한 오픈 소스 AI 레이어',
+      explore: '더 알아보기',
       product: '제품',
       agent: 'AI 에이전트',
       releases: '릴리스',
