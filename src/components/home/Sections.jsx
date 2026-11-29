@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { useI18n } from '../../i18n/index.jsx'
 import { trackedRedirect } from '../../lib/analytics'
 import { apiURL } from '../../lib/api'
 import { localizedPath } from '../../lib/localePath'
@@ -113,12 +112,7 @@ export function PrivacySection({ copy }) {
   )
 }
 
-export function Closing({ copy, iosCopy, lang, downloadInfo }) {
-  const { t } = useI18n()
-  const primaryUrl = downloadInfo?.arm64?.url
-  const intelUrl = downloadInfo?.intel?.url
-  const releasesHref = localizedPath(lang, '/releases')
-
+export function Closing({ copy, iosCopy, lang }) {
   return (
     <section className={styles.closing}>
       <div className="container">
@@ -134,21 +128,7 @@ export function Closing({ copy, iosCopy, lang, downloadInfo }) {
           <h2 className={styles.ctaTitle}>{copy.title}</h2>
           <p className={styles.ctaSubtitle}>{copy.subtitle}</p>
           <div className={styles.ctaActions}>
-            {primaryUrl ? (
-              <a
-                href={apiURL(primaryUrl)}
-                className="btn btn-primary btn-xl"
-                onClick={(event) => trackedRedirect(event, 'app_download_click', primaryUrl, 'homepage_closing', {
-                  architecture: 'arm64',
-                  channel: downloadInfo.arm64.channel,
-                  asset_version: downloadInfo.version,
-                })}
-              >
-                {copy.download}
-              </a>
-            ) : (
-              <a href={releasesHref} className="btn btn-primary btn-xl">{copy.download}</a>
-            )}
+            <a href={localizedPath(lang, '/releases')} className="btn btn-primary btn-xl">{copy.download}</a>
             <a
               href={apiURL('/go/github/repository?placement=homepage_closing')}
               target="_blank"
@@ -159,28 +139,6 @@ export function Closing({ copy, iosCopy, lang, downloadInfo }) {
               {copy.github}
             </a>
           </div>
-          <p className={styles.ctaMeta}>
-            {downloadInfo?.version ? <span className={styles.ctaVersion}>{downloadInfo.version}</span> : null}
-            {intelUrl ? (
-              <>
-                <a
-                  href={apiURL(intelUrl)}
-                  className={styles.ctaMetaLink}
-                  onClick={(event) => trackedRedirect(event, 'app_download_click', intelUrl, 'homepage_closing_intel', {
-                    architecture: 'x86_64',
-                    channel: downloadInfo.intel.channel,
-                    asset_version: downloadInfo.version,
-                  })}
-                >
-                  {t('releases.intelShort')}
-                </a>
-                <span className={styles.ctaMetaSep} aria-hidden="true">·</span>
-              </>
-            ) : null}
-            <a href={releasesHref} className={styles.ctaMetaLink}>
-              {t('releases.allReleases')}
-            </a>
-          </p>
         </Reveal>
       </div>
     </section>

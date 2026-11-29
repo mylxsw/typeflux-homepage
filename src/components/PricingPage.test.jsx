@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import React from 'react'
+import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import PricingPage from './PricingPage'
+import { AccountSessionProvider } from '../contexts/AccountSessionContext.jsx'
 import { mount } from './account/testUtils'
 import { LANG_CODES, localizedPath } from '../lib/localePath'
 import { buildRouteSeoTags } from '../lib/seo'
@@ -11,19 +12,36 @@ globalThis.React = React
 
 let view
 
+function renderWithSession(authenticated, enabled = true) {
+  return mount(
+    <AccountSessionProvider
+      enabled={enabled}
+      load={() => Promise.resolve(authenticated
+        ? { authenticated: true, user: { email: 'user@example.com' }, csrf: 'csrf' }
+        : { authenticated: false })}
+    >
+      <PricingPage />
+    </AccountSessionProvider>,
+  ).render()
+}
+
 beforeEach(() => {
+  sessionStorage.clear()
   window.history.replaceState({}, '', '/pricing')
 })
 
 afterEach(() => {
   view?.unmount()
   view = null
+  sessionStorage.clear()
   window.history.replaceState({}, '', '/')
 })
 
 describe('PricingPage', () => {
-  it('highlights 10 free monthly credits and open-source / BYOK usage in English', async () => {
-    view = await mount(<PricingPage />).render()
+  it('routes signed-out visitors to sign-in before billing and stores credits tab intent', async () => {
+    view = await renderWithSession(false, true)
+    await act(async () => { await Promise.resolve() })
+
     const text = view.text()
     expect(text).toContain('10 Credits / month')
     expect(text).toContain('400 Credits / month')
@@ -33,17 +51,29 @@ describe('PricingPage', () => {
     expect(text).toContain('$2.50')
     expect(text).toContain('$30/year')
     expect(view.container.querySelector('a[href="/releases"]')).toBeTruthy()
-    expect(view.container.querySelector('a[href="/billing/plans"]')).toBeTruthy()
-    expect(view.container.querySelector('a[href="/billing/plans?tab=credits"]')).toBeTruthy()
+
+    const proLink = view.find('a', 'Choose Pro')
+    expect(proLink.getAttribute('href')).toBe('/login?next=%2Fbilling%2Fplans')
+
+    const packLink = view.find('a', 'Sign in to buy credit packs')
+    expect(packLink.getAttribute('href')).toBe('/login?next=%2Fbilling%2Fplans')
+    packLink.addEventListener('click', (event) => event.preventDefault())
+    await view.click(packLink)
+    expect(sessionStorage.getItem('typeflux.billingPreferredTab')).toBe('credits')
   })
 
-  it('defaults to CNY for zh-CN and switches billing interval and currency cleanly', async () => {
+  it('links signed-in users directly to billing plans and credit packs', async () => {
     window.history.replaceState({}, '', '/zh-CN/pricing')
-    view = await mount(<PricingPage />).render()
+    view = await renderWithSession(true, true)
+    await act(async () => { await Promise.resolve() })
+
     expect(view.text()).toContain('每月 10 Credits')
     expect(view.text()).toContain('自带 API Key')
     expect(view.text()).toContain('¥17.5')
     expect(view.text()).toContain('¥210/年')
+
+    expect(view.find('a', '选择专业版').getAttribute('href')).toBe('/zh-CN/billing/plans')
+    expect(view.find('a', '前往购买额度包').getAttribute('href')).toBe('/zh-CN/billing/plans?tab=credits')
 
     await view.click(view.find('button', '月付'))
     expect(view.text()).toContain('¥35')

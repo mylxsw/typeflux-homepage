@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { useI18n } from '../../i18n/index.jsx'
 import { trackedRedirect } from '../../lib/analytics'
 import { apiURL } from '../../lib/api'
 import { localizedPath } from '../../lib/localePath'
@@ -50,8 +49,7 @@ function writeCachedStars(count) {
   }
 }
 
-export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, downloadInfo }) {
-  const { t } = useI18n()
+export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, version }) {
   const reduced = usePrefersReducedMotion()
   const [hovered, setHovered] = useState(false)
   const [stars, setStars] = useState(null)
@@ -97,8 +95,6 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, down
     tabRefs.current[next]?.focus()
   }
 
-  const primaryUrl = downloadInfo?.arm64?.url
-  const intelUrl = downloadInfo?.intel?.url
   const releasesHref = localizedPath(lang, '/releases')
 
   return (
@@ -109,25 +105,10 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, down
           <h1 className={styles.title}><MultilineTitle text={copy.title} /></h1>
           <p className={styles.subtitle}>{copy.subtitle}</p>
           <div className={styles.actions}>
-            {primaryUrl ? (
-              <a
-                href={apiURL(primaryUrl)}
-                className="btn btn-primary btn-lg"
-                onClick={(event) => trackedRedirect(event, 'app_download_click', primaryUrl, 'homepage_hero', {
-                  architecture: 'arm64',
-                  channel: downloadInfo.arm64.channel,
-                  asset_version: downloadInfo.version,
-                })}
-              >
-                <DownloadIcon />
-                {copy.download}
-              </a>
-            ) : (
-              <a href={releasesHref} className="btn btn-primary btn-lg">
-                <DownloadIcon />
-                {copy.download}
-              </a>
-            )}
+            <a href={releasesHref} className="btn btn-primary btn-lg">
+              <DownloadIcon />
+              {copy.download}
+            </a>
             <a
               href={apiURL('/go/github/repository?placement=homepage_hero')}
               target="_blank"
@@ -145,28 +126,8 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, down
             </a>
           </div>
           <p className={styles.requirement}>
-            {downloadInfo?.version ? <span className={styles.versionTag}>{downloadInfo.version}</span> : null}
+            {version ? <a href={releasesHref} className={styles.versionTag}>{version}</a> : null}
             <span>{copy.requirement}</span>
-            {intelUrl ? (
-              <>
-                <span className={styles.metaSep} aria-hidden="true">·</span>
-                <a
-                  href={apiURL(intelUrl)}
-                  className={styles.metaLink}
-                  onClick={(event) => trackedRedirect(event, 'app_download_click', intelUrl, 'homepage_hero_intel', {
-                    architecture: 'x86_64',
-                    channel: downloadInfo.intel.channel,
-                    asset_version: downloadInfo.version,
-                  })}
-                >
-                  {t('releases.intelShort')}
-                </a>
-              </>
-            ) : null}
-            <span className={styles.metaSep} aria-hidden="true">·</span>
-            <a href={releasesHref} className={styles.metaLink}>
-              {t('releases.allReleases')}
-            </a>
           </p>
         </div>
 

@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
+import { useAccountSession } from '../contexts/AccountSessionContext.jsx'
 import { useI18n } from '../i18n/index.jsx'
+import { loginURL } from '../lib/accountNavigation'
 import { trackedRedirect } from '../lib/analytics'
 import { apiURL } from '../lib/api'
+import { buildWebAuthEnabled, webAuthEnabled } from '../lib/authConfig'
 import { localizedPath } from '../lib/localePath'
 import {
   CREDIT_PACK_CATALOG,
@@ -10,6 +13,21 @@ import {
   getPricingCopy,
 } from './pricingCopy'
 import styles from './PricingPage.module.css'
+
+const BILLING_PREFERRED_TAB_KEY = 'typeflux.billingPreferredTab'
+const subscribeToOrigin = () => () => {}
+
+function setPreferredBillingTab(tab) {
+  try {
+    if (tab) {
+      sessionStorage.setItem(BILLING_PREFERRED_TAB_KEY, tab)
+    } else {
+      sessionStorage.removeItem(BILLING_PREFERRED_TAB_KEY)
+    }
+  } catch {
+    // Ignore storage errors (private mode / SSR).
+  }
+}
 
 function formatMoney(amount, currency) {
   const symbol = currency === 'cny' ? '¥' : '$'
@@ -23,10 +41,36 @@ function formatNumber(value, lang) {
 
 export default function PricingPage() {
   const { lang } = useI18n()
+  const { status: accountStatus } = useAccountSession()
+  const runtimeAuthEnabled = useSyncExternalStore(subscribeToOrigin, webAuthEnabled, buildWebAuthEnabled)
   const copy = getPricingCopy(lang)
   const [interval, setInterval] = useState('year')
   const [currency, setCurrency] = useState(() => (lang === 'zh-CN' ? 'cny' : 'usd'))
   const offlineGuideLang = lang === 'zh-CN' || lang === 'zh-TW' ? 'zh-CN' : 'en'
+
+  const isSignedIn = accountStatus === 'signedIn'
+  const canSignIn = accountStatus !== 'disabled' || runtimeAuthEnabled
+  const releasesPath = localizedPath(lang, '/releases')
+  const billingPath = localizedPath(lang, '/billing/plans')
+  const signInToBillingPath = loginURL(lang, billingPath)
+
+  const paidPlanHref = isSignedIn
+    ? billingPath
+    : canSignIn
+      ? signInToBillingPath
+      : releasesPath
+
+  const creditsPackHref = isSignedIn
+    ? `${billingPath}?tab=credits`
+    : canSignIn
+      ? signInToBillingPath
+      : releasesPath
+
+  const creditsPackLabel = isSignedIn
+    ? copy.packs.cta
+    : canSignIn
+      ? copy.packs.ctaSignIn
+      : copy.packs.ctaInApp
 
   return (
     <main className={styles.page}>
@@ -95,9 +139,7 @@ export default function PricingPage() {
                     })
                   : copy.billedMonthly
 
-              const ctaHref = plan.paid
-                ? localizedPath(lang, '/billing/plans')
-                : localizedPath(lang, '/releases')
+              const ctaHref = plan.paid ? paidPlanHref : releasesPath
 
               return (
                 <article
@@ -141,6 +183,7 @@ export default function PricingPage() {
 
                   <a
                     href={ctaHref}
+                    onClick={plan.paid ? () => setPreferredBillingTab('') : undefined}
                     className={`btn ${plan.highlight ? 'btn-primary' : 'btn-secondary'} ${styles.planCta}`}
                   >
                     {planCopy.cta}
@@ -216,10 +259,11 @@ export default function PricingPage() {
           </div>
           <div className={styles.packsAction}>
             <a
-              href={`${localizedPath(lang, '/billing/plans')}?tab=credits`}
+              href={creditsPackHref}
+              onClick={!isSignedIn && canSignIn ? () => setPreferredBillingTab('credits') : undefined}
               className="btn btn-secondary"
             >
-              {copy.packs.cta}
+              {creditsPackLabel}
             </a>
           </div>
         </div>

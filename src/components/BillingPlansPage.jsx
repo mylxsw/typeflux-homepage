@@ -36,6 +36,17 @@ import styles from './billing/Checkout.module.css'
 
 const TAB_PLANS = 'plans'
 const TAB_CREDITS = 'credits'
+const BILLING_PREFERRED_TAB_KEY = 'typeflux.billingPreferredTab'
+
+function consumePreferredBillingTab() {
+  try {
+    const preferred = sessionStorage.getItem(BILLING_PREFERRED_TAB_KEY)
+    if (preferred) sessionStorage.removeItem(BILLING_PREFERRED_TAB_KEY)
+    return preferred === TAB_CREDITS ? TAB_CREDITS : ''
+  } catch {
+    return ''
+  }
+}
 
 // BillingPlansPage first settles which credential to use (App handoff, App
 // page token or website session), then mounts the purchase page with it.
@@ -74,7 +85,7 @@ function BillingPlansContent({
   const copy = checkoutCopy(lang)
   const plansCopy = billingPlansCopy(lang)
   const packCopy = creditPacksCopy(lang)
-  const [route, setRoute] = useState(() => parseBillingRoute(window.location.search))
+  const [route, setRoute] = useState(() => parseBillingRoute(window.location.search, consumePreferredBillingTab()))
   const tab = route.tab
   const [expired, setExpired] = useState(false)
   const [plansView, setPlansView] = useState({ status: token ? 'loading' : 'idle', plans: [], billingEnabled: false, currentSubscription: null })
@@ -472,9 +483,11 @@ function selectionFromIntent(intent) {
     : { plan_code: intent.plan_code, billing_interval: intent.billing_interval, channel: intent.channel }
 }
 
-function parseBillingRoute(search = '') {
+function parseBillingRoute(search = '', preferredTab = '') {
   const params = new URLSearchParams(search)
-  if (params.get('tab') !== TAB_CREDITS) {
+  const explicitTab = params.get('tab')
+  const tab = explicitTab || preferredTab
+  if (tab !== TAB_CREDITS) {
     return { tab: TAB_PLANS, checkout: { status: '', sessionId: '' } }
   }
   const status = params.get('checkout')

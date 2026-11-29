@@ -123,6 +123,8 @@ const PRICING_COPY = {
       creditsLabel: '{credits} Credits',
       validity: 'Valid 365 days',
       cta: 'Buy credit packs',
+      ctaSignIn: 'Sign in to buy credit packs',
+      ctaInApp: 'Download Typeflux to purchase in app',
     },
     faq: {
       title: 'Pricing FAQ',
@@ -225,6 +227,8 @@ const PRICING_COPY = {
       creditsLabel: '{credits} Credits',
       validity: '365 天有效',
       cta: '前往购买额度包',
+      ctaSignIn: '登录后购买额度包',
+      ctaInApp: '下载 Typeflux 在应用内购买',
     },
     faq: {
       title: '定价常见问题',
@@ -327,6 +331,8 @@ const PRICING_COPY = {
       creditsLabel: '{credits} Credits',
       validity: '365 天有效',
       cta: '前往購買額度包',
+      ctaSignIn: '登入後購買額度包',
+      ctaInApp: '下載 Typeflux 在應用程式內購買',
     },
     faq: {
       title: '定價常見問題',
@@ -429,6 +435,8 @@ const PRICING_COPY = {
       creditsLabel: '{credits} Credits',
       validity: '365 日間有効',
       cta: 'クレジットパックを購入',
+      ctaSignIn: 'サインインして購入する',
+      ctaInApp: 'Typeflux をダウンロードしてアプリ内で購入',
     },
     faq: {
       title: '料金に関するよくある質問',
@@ -531,6 +539,8 @@ const PRICING_COPY = {
       creditsLabel: '{credits} Credits',
       validity: '365일 유효',
       cta: '크레딧 팩 구매하기',
+      ctaSignIn: '로그인하고 크레딧 팩 구매하기',
+      ctaInApp: 'Typeflux 다운로드 후 앱에서 구매',
     },
     faq: {
       title: '요금제 자주 묻는 질문',

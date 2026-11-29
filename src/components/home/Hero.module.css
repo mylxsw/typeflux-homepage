@@ -88,23 +88,15 @@
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text-secondary);
+  text-decoration: none;
   font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 12px;
   font-weight: 600;
+  transition: border-color var(--transition), color var(--transition);
 }
-.metaSep {
-  opacity: 0.55;
-}
-.metaLink {
-  color: var(--color-text-secondary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  transition: color var(--transition), text-decoration-color var(--transition);
-}
-.metaLink:hover {
+.versionTag:hover {
+  border-color: var(--color-text-tertiary);
   color: var(--color-text);
-  text-decoration-color: currentColor;
 }
 .starPill {
   display: inline-flex;
