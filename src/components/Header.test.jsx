@@ -7,7 +7,7 @@ import { mount } from './account/testUtils'
 globalThis.React = React
 
 let view
-const productButton = () => view.find('button', 'Product')
+const productButton = () => view.find('button', 'Features')
 const productLinks = () => [...view.container.querySelectorAll('#header-product-menu a')]
 
 beforeEach(() => {
@@ -22,7 +22,7 @@ afterEach(() => {
 })
 
 describe('Header product menu', () => {
-  it('links the main features on the home page and has no pricing link', async () => {
+  it('links the main features and pricing page on the home page', async () => {
     view = await mount(<Header />).render()
     expect(productLinks().map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['AI Agent', '#agent'],
@@ -33,7 +33,9 @@ describe('Header product menu', () => {
       ['Ring', '#ring'],
       ['Make it yours', '#custom'],
     ])
-    expect(view.text()).not.toContain('Pricing')
+    const pricingLink = view.container.querySelector('nav a[href="/pricing"]')
+    expect(pricingLink).toBeTruthy()
+    expect(pricingLink.textContent).toBe('Pricing')
   })
 
   it('points to the localized home page from inner pages', async () => {
@@ -41,7 +43,8 @@ describe('Header product menu', () => {
     view = await mount(<Header isPrivacyPage />).render()
     expect(productLinks()[0].getAttribute('href')).toBe('/zh-CN#agent')
     expect(productLinks()[2].textContent).toBe('语音输入')
-    expect(view.find('button', '产品')).toBeTruthy()
+    expect(view.find('button', '功能')).toBeTruthy()
+    expect(view.container.querySelector('nav a[href="/zh-CN/pricing"]')?.textContent).toBe('定价')
   })
 
   it('opens on click and closes on Escape, outside clicks and navigation', async () => {
@@ -78,5 +81,30 @@ describe('Header product menu', () => {
     const mobile = [...view.container.querySelectorAll('nav')].at(-1)
     const labels = [...mobile.querySelectorAll('a')].map((a) => a.textContent)
     expect(labels.slice(0, 7)).toEqual(['AI Agent', 'Launcher', 'Voice Input', 'Screenshots', 'Clipboard', 'Ring', 'Make it yours'])
+  })
+
+  it('localizes mobile menu controls and closes menus on Escape', async () => {
+    window.history.replaceState({}, '', '/ja/')
+    view = await mount(<Header />).render()
+    expect(view.text()).not.toContain('Appearance / 主题')
+    expect(view.text()).not.toContain('Language / 语言')
+    expect(view.text()).toContain('外観')
+    expect(view.text()).toContain('言語')
+
+    const menuButton = view.container.querySelector('button[aria-label="メニュー"]')
+    expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+    await view.click(menuButton)
+    expect(menuButton.getAttribute('aria-expanded')).toBe('true')
+    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+    expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+    expect(document.body.style.overflow).toBe('')
+
+    await view.click(menuButton)
+    expect(menuButton.getAttribute('aria-expanded')).toBe('true')
+    expect(document.body.style.overflow).toBe('hidden')
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1200 })
+    act(() => window.dispatchEvent(new Event('resize')))
+    expect(menuButton.getAttribute('aria-expanded')).toBe('false')
+    expect(document.body.style.overflow).toBe('')
   })
 })

@@ -1,4 +1,5 @@
 import { useI18n } from '../../i18n/index.jsx'
+import { getLatestReleaseMeta } from '../../lib/releaseMeta'
 import Faq from '../Faq'
 import AgentShowcase from './AgentShowcase'
 import CaptureShowcase from './CaptureShowcase'
@@ -22,10 +23,19 @@ const entrance = Object.fromEntries(ENTRANCES.map((item) => [item.id, item]))
 export default function HomePage() {
   const { lang } = useI18n()
   const copy = getHomeCopy(lang)
+  const latestVersion = getLatestReleaseMeta()?.version || ''
 
   return (
     <main>
-      <Hero copy={copy.hero} ringCopy={copy.ring} ui={copy.ui} demo={copy.agent.demo} placeholder={copy.launcher.placeholder} lang={lang} />
+      <Hero
+        copy={copy.hero}
+        ringCopy={copy.ring}
+        ui={copy.ui}
+        demo={copy.agent.demo}
+        placeholder={copy.launcher.placeholder}
+        lang={lang}
+        version={latestVersion}
+      />
       <Replaces copy={copy.replaces} />
       <Entrances copy={copy.entrances} />
       <AgentShowcase copy={copy.agent} ui={copy.ui} />

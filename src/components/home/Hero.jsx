@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { trackedRedirect } from '../../lib/analytics'
 import { apiURL } from '../../lib/api'
 import { localizedPath } from '../../lib/localePath'
@@ -14,16 +14,78 @@ import { MultilineTitle } from './FeatureSection'
 import styles from './Hero.module.css'
 
 const SCENE_INTERVAL = 6000
+const GITHUB_STARS_CACHE_KEY = 'typeflux_github_stars_v1'
+const GITHUB_STARS_TTL_MS = 30 * 60 * 1000
 // The ring scene shows a flick toward slot 4 (copy text from screen), rim pulled out.
 const HERO_JELLY = { angle: itemAngle(4, RING_ACTIONS.length), ext: 30 }
 const HERO_POINTER = ringPoint(RING.R_OUT + 56, HERO_JELLY.angle)
 
-export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang }) {
+function formatStarCount(count) {
+  if (count >= 1000) {
+    return `${(count / 1000).toFixed(1).replace(/\.0$/, '')}k`
+  }
+  return String(count)
+}
+
+function readCachedStars() {
+  try {
+    const raw = sessionStorage.getItem(GITHUB_STARS_CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw)
+    if (typeof parsed?.count === 'number' && parsed.count > 0 && Date.now() - parsed.ts < GITHUB_STARS_TTL_MS) {
+      return parsed.count
+    }
+  } catch {
+    // Ignore storage unavailability (private browsing, SSR).
+  }
+  return null
+}
+
+function writeCachedStars(count) {
+  try {
+    sessionStorage.setItem(GITHUB_STARS_CACHE_KEY, JSON.stringify({ count, ts: Date.now() }))
+  } catch {
+    // Ignore storage unavailability.
+  }
+}
+
+export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, version }) {
   const reduced = usePrefersReducedMotion()
   const [hovered, setHovered] = useState(false)
+  const [stars, setStars] = useState(null)
   const [index, select] = useAutoCycle(HERO_SCENES.length, { interval: SCENE_INTERVAL, paused: reduced || hovered })
   const tabRefs = useRef([])
   const scene = HERO_SCENES[index]
+
+  useEffect(() => {
+    let cancelled = false
+    const cached = readCachedStars()
+    if (cached !== null) {
+      Promise.resolve().then(() => {
+        if (!cancelled) setStars(cached)
+      })
+      return () => { cancelled = true }
+    }
+    if (typeof fetch !== 'function') return undefined
+    const controller = new AbortController()
+    fetch('https://api.github.com/repos/mylxsw/typeflux', {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const count = data?.stargazers_count
+        if (!cancelled && typeof count === 'number' && count > 0) {
+          writeCachedStars(count)
+          setStars(count)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+      controller.abort()
+    }
+  }, [])
 
   const handleTabKey = (event) => {
     const next = tabKeyIndex(event.key, index, HERO_SCENES.length)
@@ -33,6 +95,8 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang }) {
     tabRefs.current[next]?.focus()
   }
 
+  const releasesHref = localizedPath(lang, '/releases')
+
   return (
     <section className={styles.hero}>
       <div className="container">
@@ -41,7 +105,7 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang }) {
           <h1 className={styles.title}><MultilineTitle text={copy.title} /></h1>
           <p className={styles.subtitle}>{copy.subtitle}</p>
           <div className={styles.actions}>
-            <a href={localizedPath(lang, '/releases')} className="btn btn-primary btn-lg">
+            <a href={releasesHref} className="btn btn-primary btn-lg">
               <DownloadIcon />
               {copy.download}
             </a>
@@ -54,9 +118,17 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang }) {
             >
               <GitHubIcon />
               {copy.source}
+              {stars ? (
+                <span className={styles.starPill} aria-label={`${stars} stars`}>
+                  ★ {formatStarCount(stars)}
+                </span>
+              ) : null}
             </a>
           </div>
-          <p className={styles.requirement}>{copy.requirement}</p>
+          <p className={styles.requirement}>
+            {version ? <a href={releasesHref} className={styles.versionTag}>{version}</a> : null}
+            <span>{copy.requirement}</span>
+          </p>
         </div>
 
         <div

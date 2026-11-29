@@ -73,11 +73,11 @@ export const MONITOR = {
 }
 
 export const TERMINAL_LINES = [
-  ['hash', 'e0c2827', 'Showcase the agent, launcher and tools'],
-  ['hash', '410469d', 'Reposition the homepage around four entry points'],
-  ['hash', '45161f4', 'Center login terms consent'],
-  ['hash', '30215e7', 'Simplify login heading'],
-  ['hash', '1674ad8', 'Clarify the sign-in action'],
+  ['hash', 'e0c2827', 'feat: add dark mode toggle and theme sync'],
+  ['hash', '410469d', 'perf: optimize full-text index startup time'],
+  ['hash', '45161f4', 'fix: handle empty clipboard preview gracefully'],
+  ['hash', '30215e7', 'chore: update keyboard shortcut presets'],
+  ['hash', '1674ad8', 'docs: add quickstart guide for workflows'],
 ]
 
 // October 2026 starts on a Thursday; the grid starts on Sunday, September 27.

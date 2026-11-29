@@ -7,7 +7,7 @@
 // Cloudflare Workers static assets serve these files directly; the SPA
 // fallback in _routes.json only kicks in for non-prerendered (billing) routes.
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -26,9 +26,57 @@ const { renderPage, getPublicRoutes, getRouteLanguages, SITE_ORIGIN } = await im
 const routes = getPublicRoutes()
 
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8')
+const manifestPath = path.join(distDir, '.vite', 'manifest.json')
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
 
 if (!template.includes('<!--app-html-->') || !template.includes('<!--seo-tags-->')) {
   throw new Error('dist/index.html is missing prerender placeholders — did index.html change?')
+}
+
+const ROUTE_ENTRY_CHUNKS = {
+  '/': 'src/components/home/HomePage.jsx',
+  '/privacy': 'src/components/PrivacyPolicyPage.jsx',
+  '/releases': 'src/components/ReleasesPage.jsx',
+  '/pricing': 'src/components/PricingPage.jsx',
+  '/compare': 'src/components/ComparePage.jsx',
+  '/terms': 'src/components/TermsOfServicePage.jsx',
+  '/blog': 'src/components/BlogIndexPage.jsx',
+}
+
+function getRouteAssetTags(route) {
+  const entryKey = route.startsWith('/blog/')
+    ? 'src/components/BlogPostPage.jsx'
+    : (ROUTE_ENTRY_CHUNKS[route] || ROUTE_ENTRY_CHUNKS['/'])
+  const cssFiles = new Set()
+  const jsFiles = new Set()
+  const seen = new Set()
+
+  function visit(key) {
+    if (!key || seen.has(key)) return
+    seen.add(key)
+    const entry = manifest[key]
+    if (!entry) return
+    if (entry.file) jsFiles.add(entry.file)
+    for (const css of entry.css || []) cssFiles.add(css)
+    for (const imp of entry.imports || []) visit(imp)
+  }
+
+  visit(entryKey)
+
+  const tags = []
+  for (const css of cssFiles) {
+    const href = `/${css}`
+    if (!template.includes(href)) {
+      tags.push(`  <link rel="stylesheet" crossorigin href="${href}">`)
+    }
+  }
+  for (const js of jsFiles) {
+    const href = `/${js}`
+    if (!template.includes(href)) {
+      tags.push(`  <link rel="modulepreload" crossorigin href="${href}">`)
+    }
+  }
+  return tags.join('\n')
 }
 
 function escapeHtml(value) {
@@ -41,14 +89,15 @@ function escapeHtml(value) {
 let pageCount = 0
 
 for (const route of routes) {
+  const routeAssets = getRouteAssetTags(route)
   for (const lang of getRouteLanguages(route)) {
     const publicPath = localizedPath(lang, route)
     const { lang: renderedLang, html, title, headTags } = renderPage(publicPath)
-
     const page = template
       .replace('<html lang="en">', `<html lang="${renderedLang}">`)
       .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
       .replace('<!--seo-tags-->', headTags)
+      .replace('</head>', routeAssets ? `${routeAssets}\n</head>` : '</head>')
       .replace('<!--app-html-->', html)
 
     const outFile = publicPath === '/'
@@ -61,6 +110,7 @@ for (const route of routes) {
   }
 }
 
+await rm(path.join(distDir, '.vite'), { recursive: true, force: true })
 await writeFile(path.join(distDir, 'sitemap.xml'), buildSitemapXml(SITE_ORIGIN, routes, LANG_CODES, getRouteLanguages))
 
 console.log(`Prerendered ${pageCount} pages across ${routes.length} routes + sitemap.xml`)

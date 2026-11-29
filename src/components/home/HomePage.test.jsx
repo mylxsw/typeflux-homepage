@@ -63,8 +63,10 @@ beforeEach(() => {
   reducedMotion = false
   vi.useFakeTimers()
   vi.stubGlobal('IntersectionObserver', StubObserver)
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
   stubMatchMedia()
   localStorage.clear()
+  sessionStorage.clear()
   window.history.replaceState({}, '', '/')
 })
 
@@ -146,6 +148,27 @@ describe('HomePage', () => {
     expect(view.text()).toContain(HOME_COPY['zh-CN'].ios.title)
     expect(view.text()).toContain(HOME_COPY['zh-CN'].forms.capsule.notch.name)
     expect(view.find('a', HOME_COPY['zh-CN'].hero.download).getAttribute('href')).toBe('/zh-CN/releases')
+  })
+
+  it('displays the latest version badge and GitHub star count when GitHub responds', async () => {
+    window.history.replaceState({}, '', '/zh-CN/')
+    vi.stubGlobal('fetch', vi.fn((url) => {
+      if (String(url).includes('api.github.com/repos/mylxsw/typeflux')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ stargazers_count: 372 }),
+        })
+      }
+      return new Promise(() => {})
+    }))
+
+    view = await mount(<HomePage />).render()
+    await act(async () => { await Promise.resolve() })
+    await act(async () => { await Promise.resolve() })
+
+    expect(view.find('a', HOME_COPY['zh-CN'].hero.download).getAttribute('href')).toBe('/zh-CN/releases')
+    expect(view.text()).toMatch(/v\d+\.\d+\.\d+/)
+    expect(view.text()).toContain('★ 372')
   })
 
   it('switches hero scenes by click and keyboard', async () => {

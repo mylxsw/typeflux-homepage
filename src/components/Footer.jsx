@@ -1,16 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/index.jsx'
 import styles from './Footer.module.css'
 import { trackedRedirect } from '../lib/analytics'
 import { apiURL } from '../lib/api'
 import { localizedPath } from '../lib/localePath'
-import { hasPosts } from '../lib/posts'
+import { hasPosts } from '../lib/blogMeta'
 
-export default function Footer({ isPrivacyPage = false, isReleasePage = false, isComparePage = false, isTermsPage = false, isBillingPage = false, isBlogPage = false, isAuthPage = false }) {
+export default function Footer({ isAuthPage = false }) {
   const { t, lang } = useI18n()
   const [isWechatOpen, setIsWechatOpen] = useState(false)
-  const isInnerPage = isPrivacyPage || isReleasePage || isComparePage || isTermsPage || isBillingPage || isBlogPage || isAuthPage
-  const toHomeAnchor = (hash) => (isInnerPage ? `${localizedPath(lang, '/')}${hash}` : hash)
+  const wechatBtnRef = useRef(null)
+  const wechatCloseRef = useRef(null)
+  const wasWechatOpenRef = useRef(false)
+
+  useEffect(() => {
+    if (isWechatOpen) {
+      wasWechatOpenRef.current = true
+      wechatCloseRef.current?.focus()
+    } else if (wasWechatOpenRef.current) {
+      wasWechatOpenRef.current = false
+      wechatBtnRef.current?.focus()
+    }
+  }, [isWechatOpen])
+
+  useEffect(() => {
+    if (!isWechatOpen) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsWechatOpen(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isWechatOpen])
   const copyrightText = t('footer.copyright')
   const copyrightParts = splitCopyright(copyrightText)
 
@@ -54,6 +74,7 @@ export default function Footer({ isPrivacyPage = false, isReleasePage = false, i
                 <AboutIcon />
               </a>
               <button
+                ref={wechatBtnRef}
                 type="button"
                 className={`${styles.inlineButton} ${styles.iconLink}`}
                 onClick={() => setIsWechatOpen(true)}
@@ -66,13 +87,8 @@ export default function Footer({ isPrivacyPage = false, isReleasePage = false, i
           </div>
           <div className={styles.links}>
             <div className={styles.col}>
-              <h4>{t('footer.product')}</h4>
-              <a href={toHomeAnchor('#agent')}>{t('footer.agent')}</a>
-              <a href={toHomeAnchor('#launcher')}>{t('nav.launcher')}</a>
-              <a href={toHomeAnchor('#voice')}>{t('nav.voice')}</a>
-              <a href={toHomeAnchor('#capture')}>{t('nav.capture')}</a>
-              <a href={toHomeAnchor('#clipboard')}>{t('nav.clipboard')}</a>
-              <a href={localizedPath(lang, '/releases')}>{t('footer.releases')}</a>
+              <h4>{t('footer.explore')}</h4>
+              <a href={localizedPath(lang, '/compare')}>{t('footer.compare')}</a>
               {hasPosts() ? <a href={localizedPath(lang, '/blog')}>{t('nav.blog')}</a> : null}
             </div>
             <div className={styles.col}>
@@ -121,6 +137,7 @@ export default function Footer({ isPrivacyPage = false, isReleasePage = false, i
             onClick={(event) => event.stopPropagation()}
           >
             <button
+              ref={wechatCloseRef}
               type="button"
               className={styles.modalClose}
               onClick={() => setIsWechatOpen(false)}

@@ -58,10 +58,12 @@ describe('prerender (renderPage)', () => {
     expect(html).toContain('Typeflux 是免费的吗？')
   })
 
-  it('omits structured data on inner pages', () => {
+  it('embeds BreadcrumbList structured data on public inner pages', () => {
     window.history.replaceState({}, '', '/privacy')
     const { headTags } = renderPage('/privacy')
-    expect(headTags).not.toContain('application/ld+json')
+    expect(headTags).toContain('application/ld+json')
+    expect(headTags).toContain('BreadcrumbList')
+    expect(headTags).toContain('WebPage')
   })
 
   it('prerenders the blog index and blog posts with article metadata', () => {

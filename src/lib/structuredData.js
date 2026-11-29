@@ -1,19 +1,42 @@
-import { getFaqItems, getSeoCopy } from '../i18n/index.jsx'
+import { getFaqItems, getSeoCopy, getTranslation } from '../i18n/index.jsx'
+import { getCompareCopy } from '../components/compareCopy'
+import { getPricingCopy } from '../components/pricingCopy'
 import { getHomeCopy } from '../components/home/homeCopy'
 import { ENTRANCES, MORE_TOOLS, REPLACES } from '../components/home/homeModel'
 import { LANG_CODES, localizedPath } from './localePath'
+import { getLatestReleaseMeta } from './releaseMeta'
 import { SITE_LOGO, SITE_ORIGIN, SOCIAL_IMAGE } from './site'
 
-// buildStructuredData returns the JSON-LD @graph for a page, or null when the
-// page carries no structured data. The home page gets the full graph; blog
-// posts get a BlogPosting node; other inner pages keep their meta tags but
-// stay out of the rich-result game.
+const INNER_PAGE_META = {
+  releases: { route: '/releases', type: 'CollectionPage', labelKey: 'footer.releases' },
+  pricing: { route: '/pricing', type: 'WebPage', labelKey: 'nav.pricing' },
+  compare: { route: '/compare', type: 'WebPage', labelKey: 'footer.compare' },
+  blog: { route: '/blog', type: 'CollectionPage', labelKey: 'nav.blog' },
+  privacy: { route: '/privacy', type: 'WebPage', labelKey: 'footer.privacyPolicy' },
+  terms: { route: '/terms', type: 'WebPage', labelKey: 'footer.terms' },
+}
+
+// buildStructuredData returns the JSON-LD @graph for public indexable pages,
+// or null for private/noindex routes (billing, auth, account).
 export function buildStructuredData(lang, page, article = null) {
   if (page === 'article' && article) {
+    const blogUrl = `${SITE_ORIGIN}${localizedPath(lang, '/blog')}`
+    const postUrl = `${SITE_ORIGIN}${localizedPath(lang, `/blog/${article.slug}`)}`
     return {
       '@context': 'https://schema.org',
-      '@graph': [buildBlogPosting(lang, article)],
+      '@graph': [
+        buildBlogPosting(lang, article),
+        buildBreadcrumbList(lang, [
+          { name: 'Typeflux', url: `${SITE_ORIGIN}${localizedPath(lang, '/')}` },
+          { name: getTranslation(lang, 'nav.blog'), url: blogUrl },
+          { name: article.title, url: postUrl },
+        ]),
+      ],
     }
+  }
+
+  if (INNER_PAGE_META[page]) {
+    return buildInnerPageGraph(lang, page, INNER_PAGE_META[page])
   }
 
   if (page !== 'home') {
@@ -21,6 +44,7 @@ export function buildStructuredData(lang, page, article = null) {
   }
 
   const copy = getSeoCopy(lang, 'home')
+  const latestVersion = getLatestReleaseMeta()?.version?.replace(/^v/i, '')
   const homeUrl = `${SITE_ORIGIN}${localizedPath(lang, '/')}`
   const appId = `${SITE_ORIGIN}/#app`
   const pageId = `${homeUrl}#webpage`
@@ -64,6 +88,7 @@ export function buildStructuredData(lang, page, article = null) {
       description: copy.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'Productivity',
+      ...(latestVersion ? { softwareVersion: latestVersion } : {}),
       operatingSystem: 'macOS 13 or later',
       softwareRequirements: 'macOS 13 or later, Apple silicon or Intel',
       keywords: buildKeywords(lang),
@@ -105,6 +130,52 @@ export function buildStructuredData(lang, page, article = null) {
   }
 
   return { '@context': 'https://schema.org', '@graph': graph }
+}
+
+function buildInnerPageGraph(lang, page, { route, type, labelKey }) {
+  const homeUrl = `${SITE_ORIGIN}${localizedPath(lang, '/')}`
+  const pageUrl = `${SITE_ORIGIN}${localizedPath(lang, route)}`
+  const seoCopy = page === 'compare'
+    ? getCompareCopy(lang)
+    : page === 'pricing'
+      ? { title: getPricingCopy(lang).seoTitle, description: getPricingCopy(lang).seoDescription }
+      : getSeoCopy(lang, page)
+  const label = getTranslation(lang, labelKey)
+  const breadcrumbId = `${pageUrl}#breadcrumb`
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': type,
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: seoCopy.title,
+        description: seoCopy.description,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      buildBreadcrumbList(lang, [
+        { name: 'Typeflux', url: homeUrl },
+        { name: label, url: pageUrl },
+      ], breadcrumbId),
+    ],
+  }
+}
+
+function buildBreadcrumbList(lang, items, id) {
+  return {
+    '@type': 'BreadcrumbList',
+    ...(id ? { '@id': id } : {}),
+    inLanguage: lang,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  }
 }
 
 // Search terms for the app: the entry points and the categories it replaces.

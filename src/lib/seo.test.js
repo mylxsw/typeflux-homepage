@@ -78,14 +78,18 @@ describe('seo tags', () => {
     expect(html).toContain('property="og:image"')
   })
 
-  it('serializes the JSON-LD block as a script tag on the home page', () => {
+  it('serializes JSON-LD for public pages and omits it on private billing pages', () => {
     const html = renderSeoTagsHtml('en', '/', 'home', { noindex: false })
     expect(html).toContain('<script type="application/ld+json" data-seo-managed="">')
     expect(html).toContain('SoftwareApplication')
     expect(html).toContain('FAQPage')
 
     const inner = renderSeoTagsHtml('en', '/privacy', 'privacy')
-    expect(inner).not.toContain('application/ld+json')
+    expect(inner).toContain('application/ld+json')
+    expect(inner).toContain('BreadcrumbList')
+
+    const billing = renderSeoTagsHtml('en', '/billing/plans', 'billing')
+    expect(billing).not.toContain('application/ld+json')
   })
 })
 

@@ -136,7 +136,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux 是什么？',
-            a: 'Typeflux 是一款开源免费的 Mac 应用，把 AI 助手、超级搜索、语音输入、截图录屏和剪贴板历史放在一起。查资料、找文件、写东西，按下快捷键就能开始。还有翻译、日历和操作圆环等日常工具。',
+            a: 'Typeflux 是一款开源免费的 Mac 应用，把 AI 助手、超级搜索、语音输入、截图录屏和剪贴板历史放在一起。查资料、找文件、写东西，按下快捷键就能开始。还有翻译、日历和圆环等日常工具。',
           },
           {
             q: 'Typeflux 是免费的吗？',
@@ -250,7 +250,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux 是什麼？',
-            a: 'Typeflux 是一款開源免費的 macOS AI 效率工具。一個應用程式裡有能把事辦完的 AI Agent、什麼都能找到和執行的超級搜尋、在任何應用程式裡都能用的語音輸入、滑鼠處彈出的操作圓環，還有截圖錄影、剪貼簿歷史、翻譯和行事曆。每個功能都只差一個快捷鍵，就在你正在用的地方打開。',
+            a: 'Typeflux 是一款開源免費的 macOS AI 效率工具。一個應用程式裡有能把事辦完的 AI Agent、什麼都能找到和執行的超級搜尋、在任何應用程式裡都能用的語音輸入、滑鼠處彈出的圓環，還有截圖錄影、剪貼簿歷史、翻譯和行事曆。每個功能都只差一個快捷鍵，就在你正在用的地方打開。',
           },
           {
             q: 'Typeflux 是免費的嗎？',
@@ -280,7 +280,7 @@ export const FAQ_COPY = {
           },
           {
             q: '可以加入自己的工具和工作流程嗎？',
-            a: '可以。在聊天裡描述你想要的工具，Agent 會寫好、測試好並加到超級搜尋裡。你也可以用 Python、Node 或 Shell 寫工作流程（相容 Alfred Script Filter 輸出格式），從 GitHub 安裝 Agent Skills，接入 MCP 服務，還能為任何功能或關鍵字綁定全域快捷鍵。',
+            a: '可以。在聊天裡描述你想要的工具，Agent 會寫好、測試好並加到超級搜尋裡。你也可以用 Python、Node 或 Shell 寫工作流程（相容 Alfred Script Filter 輸出格式），從 GitHub 安裝 Agent Skills，接入 MCP 服務，還能為任何功能或關鍵詞綁定全域快捷鍵。',
           },
         ],
       },
@@ -326,7 +326,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux 能取代 Raycast 或 Alfred 嗎？',
-            a: '對很多人來說可以。超級搜尋能依關鍵字打開應用程式和檔案，搜尋檔案內容、瀏覽器分頁和書籤，翻譯、計算、執行指令、查看行事曆，工作流程也相容 Alfred Script Filter 輸出格式。AI Agent 是內建的，不需要額外外掛。你也可以和它們同時使用。',
+            a: '對很多人來說可以。超級搜尋能依關鍵詞打開應用程式和檔案，搜尋檔案內容、瀏覽器分頁和書籤，翻譯、計算、執行指令、查看行事曆，工作流程也相容 Alfred Script Filter 輸出格式。AI Agent 是內建的，不需要額外外掛。你也可以和它們同時使用。',
           },
           {
             q: 'Typeflux 可以作為 Wispr Flow、SuperWhisper 或 Typeless 的免費替代品嗎？',

@@ -1,4 +1,4 @@
-import { parseFrontmatter } from './releases'
+import { parseFrontmatter } from './frontmatter'
 import { LANG_CODES } from './localePath'
 
 // Blog posts live in src/content/blog as Markdown files:
