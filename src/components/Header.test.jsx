@@ -7,7 +7,7 @@ import { mount } from './account/testUtils'
 globalThis.React = React
 
 let view
-const productButton = () => view.find('button', 'Product')
+const productButton = () => view.find('button', 'Features')
 const productLinks = () => [...view.container.querySelectorAll('#header-product-menu a')]
 
 beforeEach(() => {
@@ -43,7 +43,7 @@ describe('Header product menu', () => {
     view = await mount(<Header isPrivacyPage />).render()
     expect(productLinks()[0].getAttribute('href')).toBe('/zh-CN#agent')
     expect(productLinks()[2].textContent).toBe('语音输入')
-    expect(view.find('button', '产品')).toBeTruthy()
+    expect(view.find('button', '功能')).toBeTruthy()
     expect(view.container.querySelector('nav a[href="/zh-CN/pricing"]')?.textContent).toBe('定价')
   })
 

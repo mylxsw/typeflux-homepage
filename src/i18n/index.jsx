@@ -18,7 +18,7 @@ export const languages = [
 const translations = {
   en: {
     nav: {
-      product: 'Product',
+      product: 'Features',
       agent: 'AI Agent',
       launcher: 'Launcher',
       voice: 'Voice Input',
@@ -184,7 +184,7 @@ const translations = {
   },
   'zh-CN': {
     nav: {
-      product: '产品',
+      product: '功能',
       agent: 'AI 助手',
       launcher: '超级搜索',
       voice: '语音输入',
@@ -348,7 +348,7 @@ const translations = {
   },
   'zh-TW': {
     nav: {
-      product: '產品',
+      product: '功能',
       agent: 'AI Agent',
       launcher: '超級搜尋',
       voice: '語音輸入',
@@ -512,7 +512,7 @@ const translations = {
   },
   ja: {
     nav: {
-      product: '製品',
+      product: '機能',
       agent: 'AI エージェント',
       launcher: 'ランチャー',
       voice: '音声入力',
@@ -676,7 +676,7 @@ const translations = {
   },
   ko: {
     nav: {
-      product: '제품',
+      product: '기능',
       agent: 'AI 에이전트',
       launcher: '런처',
       voice: '음성 입력',
