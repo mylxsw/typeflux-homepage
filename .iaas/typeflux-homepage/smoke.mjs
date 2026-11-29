@@ -44,16 +44,22 @@ export function assetPath(html) {
 // Keep the original browser modules intact, including lazy imports and import.meta.url.
 export async function evaluateModules(entry, context, read) {
   const modules = new Map()
+  const imports = new Set()
   const getModule = (url) => {
     if (!modules.has(url)) modules.set(url, (async () => new vm.SourceTextModule(await read(url), {
       context,
       identifier: url,
       initializeImportMeta(meta) { meta.url = url },
-      async importModuleDynamically(specifier, parent) {
-        const module = await getModule(new URL(specifier, parent.identifier).href)
-        if (module.status === 'unlinked') await module.link(link)
-        if (module.status === 'linked') await module.evaluate()
-        return module
+      importModuleDynamically(specifier, parent) {
+        const pending = (async () => {
+          const module = await getModule(new URL(specifier, parent.identifier).href)
+          if (module.status === 'unlinked') await module.link(link)
+          if (module.status === 'linked') await module.evaluate()
+          return module
+        })()
+        imports.add(pending)
+        pending.then(() => imports.delete(pending), () => imports.delete(pending))
+        return pending
       },
     }))())
     return modules.get(url)
@@ -63,6 +69,15 @@ export async function evaluateModules(entry, context, read) {
     const main = await getModule(url)
     if (main.status === 'unlinked') await main.link(link)
     if (main.status === 'linked') await main.evaluate()
+  }
+  return {
+    async settle() {
+      do {
+        await Promise.all([...imports])
+        // Allow import().then handlers and React effects to finish before closing the DOM.
+        await delay(0)
+      } while (imports.size)
+    },
   }
 }
 
@@ -118,6 +133,7 @@ async function renderSignIn(html, assets, jar, transaction) {
   const { window } = dom
   const requests = new Set()
   let failure
+  let runtime
   try {
     Object.assign(window, { TextEncoder, TextDecoder, AbortController })
     window.fetch = async (input, { headers, body } = {}) => {
@@ -135,7 +151,7 @@ async function renderSignIn(html, assets, jar, transaction) {
         throw new Error(failure)
       }
     }
-    await evaluateModules(assetPaths(html).map(path => new URL(path, origin).href), dom.getInternalVMContext(), assets.load)
+    runtime = await evaluateModules(assetPaths(html).map(path => new URL(path, origin).href), dom.getInternalVMContext(), assets.load)
     for (let attempt = 0; attempt < 100 && !window.document.querySelector('input[type="email"]') && !failure; attempt++) {
       if (window.document.querySelector('h1')?.textContent === '请在 Typeflux 应用中登录') break
       await delay(100)
@@ -148,7 +164,10 @@ async function renderSignIn(html, assets, jar, transaction) {
     assert.match(window.document.body.textContent, /GitHub/)
     assert.ok(requests.has(`${auth}/session`), 'Login page did not load a real session')
     assert.equal(requests.has(`${auth}/transactions`), !transaction, 'Incorrect sign-in flow')
-  } finally { window.close() }
+  } finally {
+    try { await runtime?.settle() }
+    finally { window.close() }
+  }
 }
 
 async function run() {
