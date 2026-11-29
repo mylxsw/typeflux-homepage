@@ -17,6 +17,7 @@ export default function AppShell({ page, pageProps = {} }) {
   const isReleasesPage = route === '/releases'
   const isPricingPage = route === '/pricing'
   const isComparePage = route === '/compare'
+  const isContactPage = route === '/contact'
   const isTermsPage = route === '/terms'
   const isBlogIndexPage = route === '/blog'
   const blogSlug = route.startsWith('/blog/') ? route.slice('/blog/'.length) : null
@@ -100,6 +101,18 @@ export default function AppShell({ page, pageProps = {} }) {
         <Header isComparePage />
         <Page {...pageProps} />
         <Footer isComparePage />
+        <CookieConsent />
+      </>
+    )
+  }
+
+  if (isContactPage) {
+    return (
+      <>
+        <Seo route="/contact" />
+        <Header isContactPage={true} />
+        <Page {...pageProps} />
+        <Footer />
         <CookieConsent />
       </>
     )

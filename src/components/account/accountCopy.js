@@ -13,7 +13,7 @@ const copies = {
       loading: 'Loading…',
       credits: 'credits',
       unlimited: 'Unlimited',
-      help: 'Billing questions? Email support@typeflux.ai with your order number.',
+      help: 'Billing questions? Email mylxsw@aicode.cc with your order number.',
     },
     features: { voice: 'Voice input', rewrite: 'Rewrite', ask: 'Ask', total: 'Total' },
     overview: {
@@ -182,7 +182,7 @@ const copies = {
       loading: '加载中…',
       credits: '积分',
       unlimited: '不限量',
-      help: '账单问题请发送邮件至 support@typeflux.ai，并附上订单号。',
+      help: '账单问题请发送邮件至 mylxsw@aicode.cc，并附上订单号。',
     },
     features: { voice: '语音输入', rewrite: '改写润色', ask: 'Ask 对话', total: '合计' },
     overview: {
@@ -351,7 +351,7 @@ const copies = {
       loading: '載入中…',
       credits: '點數',
       unlimited: '不限量',
-      help: '帳單問題請寄信至 support@typeflux.ai，並附上訂單編號。',
+      help: '帳單問題請寄信至 mylxsw@aicode.cc，並附上訂單編號。',
     },
     features: { voice: '語音輸入', rewrite: '改寫潤飾', ask: 'Ask 對話', total: '合計' },
     overview: {
@@ -520,7 +520,7 @@ const copies = {
       loading: '読み込み中…',
       credits: 'クレジット',
       unlimited: '無制限',
-      help: '請求に関するお問い合わせは、注文番号を添えて support@typeflux.ai までご連絡ください。',
+      help: '請求に関するお問い合わせは、注文番号を添えて mylxsw@aicode.cc までご連絡ください。',
     },
     features: { voice: '音声入力', rewrite: 'リライト', ask: 'Ask', total: '合計' },
     overview: {
@@ -689,7 +689,7 @@ const copies = {
       loading: '불러오는 중…',
       credits: '크레딧',
       unlimited: '무제한',
-      help: '결제 문의는 주문 번호와 함께 support@typeflux.ai로 보내 주세요.',
+      help: '결제 문의는 주문 번호와 함께 mylxsw@aicode.cc로 보내 주세요.',
     },
     features: { voice: '음성 입력', rewrite: '다시 쓰기', ask: 'Ask', total: '합계' },
     overview: {

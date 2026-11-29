@@ -66,6 +66,21 @@
   }
 }
 
+.contactEmail {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.contactEmail:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .iconLink {
   position: relative;
   display: inline-flex;
