@@ -2,7 +2,6 @@ const copy = {
   en: {
     title: 'Typeflux vs. Typeflux Classic',
     description: 'Compare voice typing, Ask, Launcher, and other features in Typeflux and Typeflux Classic.',
-    link: 'Compare editions',
     feature: 'Feature',
     included: 'Included',
     unavailable: 'Unavailable',
@@ -20,7 +19,6 @@ const copy = {
   'zh-CN': {
     title: 'Typeflux 与 Typeflux Classic 对比',
     description: '比较 Typeflux 与 Typeflux Classic 的语音输入、Ask、启动器等功能。',
-    link: '了解区别',
     feature: '功能',
     included: '支持',
     unavailable: '不支持',
@@ -38,7 +36,6 @@ const copy = {
   'zh-TW': {
     title: 'Typeflux 與 Typeflux Classic 比較',
     description: '比較 Typeflux 與 Typeflux Classic 的語音輸入、Ask、啟動器等功能。',
-    link: '了解差異',
     feature: '功能',
     included: '支援',
     unavailable: '不支援',
@@ -56,7 +53,6 @@ const copy = {
   ja: {
     title: 'Typeflux と Typeflux Classic の比較',
     description: 'Typeflux と Typeflux Classic の音声入力、Ask、ランチャーなどの機能を比較します。',
-    link: 'エディションを比較',
     feature: '機能',
     included: '対応',
     unavailable: '非対応',
@@ -74,7 +70,6 @@ const copy = {
   ko: {
     title: 'Typeflux와 Typeflux Classic 비교',
     description: 'Typeflux와 Typeflux Classic의 음성 입력, Ask, 런처 등 주요 기능을 비교합니다.',
-    link: '에디션 비교',
     feature: '기능',
     included: '지원',
     unavailable: '미지원',

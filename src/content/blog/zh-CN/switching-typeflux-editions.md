@@ -18,8 +18,6 @@ Ask 对话和其他完整版专属功能的数据仍会保存，Classic 中看�
 
 如果你在升级前已使用过 Typeflux，Classic 可用后会弹出一次**认识 Typeflux Classic**窗口，也可以从那里切换。
 
-你也可以前往[下载页](/zh-CN/releases)，下载适合你的 Mac 的 **Typeflux Classic**。退出 Typeflux，打开下载的磁盘映像，把 **Typeflux.app** 拖入**应用程序**文件夹。macOS 提示时选择**替换**，然后打开 **Typeflux Classic**。
-
 ## 从 Classic 切回 Typeflux
 
 前往[下载页](/zh-CN/releases)，下载适合你的 Mac 的 **Typeflux**。退出 Classic，打开下载的磁盘映像，把 **Typeflux.app** 拖入**应用程序**文件夹。macOS 提示时选择**替换**，然后打开 **Typeflux**。之前的数据仍可使用，包括切换前保存的 Ask 对话。

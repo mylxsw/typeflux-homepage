@@ -19,8 +19,6 @@ In Typeflux 1.0.1 or later, open **Settings → General**. Under **Updates and D
 
 If you used Typeflux before upgrading, the **Meet Typeflux Classic** window appears once when Classic is available. You can switch from there too.
 
-You can switch manually by downloading **Typeflux Classic** for your Mac from the [downloads page](/releases). Quit Typeflux, open the downloaded disk image, and drag **Typeflux.app** to **Applications**. Choose **Replace** when macOS asks, then open **Typeflux Classic**.
-
 ## Switch from Classic to Typeflux
 
 Download **Typeflux** for your Mac from the [downloads page](/releases). Quit Classic, open the downloaded disk image, and drag **Typeflux.app** to **Applications**. Choose **Replace** when macOS asks, then open **Typeflux**. Your existing data will be available, including Ask conversations saved before the switch.
