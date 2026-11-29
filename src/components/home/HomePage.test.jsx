@@ -63,8 +63,10 @@ beforeEach(() => {
   reducedMotion = false
   vi.useFakeTimers()
   vi.stubGlobal('IntersectionObserver', StubObserver)
+  vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
   stubMatchMedia()
   localStorage.clear()
+  sessionStorage.clear()
   window.history.replaceState({}, '', '/')
 })
 
@@ -87,7 +89,9 @@ describe('HomePage', () => {
     expect(view.text()).toContain(en.replaces.title)
     expect(view.text()).toContain(en.ios.title)
     expect(view.text()).toContain(en.custom.demo.result)
-    expect(view.find('a', en.closing.download).getAttribute('href')).toBe('/releases')
+    expect(view.find('a', en.closing.download).getAttribute('href')).toMatch(/Typeflux-full-apple-silicon\.dmg$/)
+    expect(view.container.querySelector('a[href="/releases"]')).toBeTruthy()
+    expect(view.container.querySelector('a[href$="Typeflux-full-intel.dmg"]')).toBeTruthy()
   })
 
   it('draws the voice section as dictation into Mail with the bottom capsule', async () => {
@@ -145,7 +149,44 @@ describe('HomePage', () => {
     expect(view.container.querySelector('h1').textContent).toBe(HOME_COPY['zh-CN'].hero.title.replace('\n', ''))
     expect(view.text()).toContain(HOME_COPY['zh-CN'].ios.title)
     expect(view.text()).toContain(HOME_COPY['zh-CN'].forms.capsule.notch.name)
-    expect(view.find('a', HOME_COPY['zh-CN'].hero.download).getAttribute('href')).toBe('/zh-CN/releases')
+    expect(view.find('a', HOME_COPY['zh-CN'].hero.download).getAttribute('href')).toMatch(/Typeflux-full-apple-silicon\.dmg$/)
+    expect(view.container.querySelector('a[href="/zh-CN/releases"]')).toBeTruthy()
+  })
+
+  it('upgrades zh-CN direct download to CN mirror and displays GitHub stars when APIs respond', async () => {
+    window.history.replaceState({}, '', '/zh-CN/')
+    vi.stubGlobal('fetch', vi.fn((url) => {
+      if (String(url).includes('/api/v1/app/releases/latest')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            code: 'OK',
+            data: {
+              version: '1.0.1',
+              assets: [
+                { architecture: 'arm64', channel: 'cn', package_type: 'full_dmg', download_url: '/d/macos/arm64/cn' },
+                { architecture: 'x86_64', channel: 'cn', package_type: 'full_dmg', download_url: '/d/macos/x86_64/cn' },
+              ],
+            },
+          }),
+        })
+      }
+      if (String(url).includes('api.github.com/repos/mylxsw/typeflux')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({ stargazers_count: 372 }),
+        })
+      }
+      return new Promise(() => {})
+    }))
+
+    view = await mount(<HomePage />).render()
+    await act(async () => { await Promise.resolve() })
+    await act(async () => { await Promise.resolve() })
+
+    expect(view.find('a', HOME_COPY['zh-CN'].hero.download).getAttribute('href')).toBe('/d/macos/arm64/cn')
+    expect(view.find('a', 'Intel 芯片版').getAttribute('href')).toBe('/d/macos/x86_64/cn')
+    expect(view.text()).toContain('★ 372')
   })
 
   it('switches hero scenes by click and keyboard', async () => {

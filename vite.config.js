@@ -8,6 +8,8 @@ import { LANG_CODES } from './src/lib/localePath.js'
 
 const BLOG_META_VIRTUAL_ID = 'virtual:blog-meta'
 const RESOLVED_BLOG_META_ID = '\0virtual:blog-meta'
+const RELEASE_META_VIRTUAL_ID = 'virtual:release-meta'
+const RESOLVED_RELEASE_META_ID = '\0virtual:release-meta'
 const SUPPORTED_POST_LANGS = new Set(LANG_CODES)
 
 function collectBlogMeta(blogDir) {
@@ -65,6 +67,51 @@ const blogMetaPlugin = {
   },
 }
 
+function collectLatestReleaseMeta(releasesDir) {
+  if (!existsSync(releasesDir)) return null
+
+  const entries = []
+  for (const entry of readdirSync(releasesDir, { withFileTypes: true })) {
+    if (!entry.isFile()) continue
+    const match = entry.name.match(/^(?<date>\d{4}-\d{2}-\d{2})-(?<version>v[^.]+\..+?)\.md$/i)
+    if (!match?.groups) continue
+    const { data } = parseFrontmatter(readFileSync(resolve(releasesDir, entry.name), 'utf8'))
+    entries.push({
+      fileName: entry.name,
+      date: match.groups.date,
+      version: match.groups.version,
+      downloadUrlGlobal: data.downloadUrlGlobal || '',
+      intelDownloadUrlGlobal: data.intelDownloadUrlGlobal || '',
+    })
+  }
+
+  entries.sort((a, b) => b.date.localeCompare(a.date) || b.fileName.localeCompare(a.fileName))
+  const latest = entries[0]
+  if (!latest) return null
+  return {
+    version: latest.version,
+    date: latest.date,
+    downloadUrlGlobal: latest.downloadUrlGlobal,
+    intelDownloadUrlGlobal: latest.intelDownloadUrlGlobal,
+  }
+}
+
+const releaseMetaPlugin = {
+  name: 'release-meta',
+  resolveId(id) {
+    if (id === RELEASE_META_VIRTUAL_ID) return RESOLVED_RELEASE_META_ID
+    return null
+  },
+  load(id) {
+    if (id !== RESOLVED_RELEASE_META_ID) return null
+    const latest = collectLatestReleaseMeta(resolve(cwd(), 'src/content/releases'))
+    return [
+      `const latestReleaseMeta = ${JSON.stringify(latest)}`,
+      `export function getLatestReleaseMeta() { return latestReleaseMeta }`,
+    ].join('\n')
+  },
+}
+
 const prerenderedRoutes = {
   name: 'preview-prerendered-routes',
   configurePreviewServer(server) {
@@ -90,7 +137,7 @@ export default defineConfig(({ mode }) => {
   const apiTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8080'
 
   return {
-    plugins: [react(), blogMetaPlugin, prerenderedRoutes],
+    plugins: [react(), blogMetaPlugin, releaseMetaPlugin, prerenderedRoutes],
     build: {
       manifest: true,
       rollupOptions: { input: { main: 'index.html', auth: 'auth.html' } },

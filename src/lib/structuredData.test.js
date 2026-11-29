@@ -7,10 +7,32 @@ import { buildFeatureList, buildKeywords, buildStructuredData } from './structur
 import { serializeJsonLd } from './seo'
 
 describe('buildStructuredData', () => {
-  it('returns null for non-home pages', () => {
-    expect(buildStructuredData('en', 'releases')).toBeNull()
-    expect(buildStructuredData('zh-CN', 'privacy')).toBeNull()
+  it('returns null for private/noindex pages and emits breadcrumbs for public inner pages', () => {
     expect(buildStructuredData('en', 'billing')).toBeNull()
+    expect(buildStructuredData('en', 'auth')).toBeNull()
+    expect(buildStructuredData('en', 'account')).toBeNull()
+
+    const releases = buildStructuredData('zh-CN', 'releases')
+    expect(releases['@graph'].map((node) => node['@type'])).toEqual(['CollectionPage', 'BreadcrumbList'])
+    expect(releases['@graph'][1].itemListElement.map((item) => item.name)).toEqual(['Typeflux', '版本发布'])
+    expect(releases['@graph'][1].itemListElement[1].item).toBe(`${SITE_ORIGIN}/zh-CN/releases`)
+
+    const privacy = buildStructuredData('en', 'privacy')
+    expect(privacy['@graph'].map((node) => node['@type'])).toEqual(['WebPage', 'BreadcrumbList'])
+    expect(privacy['@graph'][1].itemListElement[1].item).toBe(`${SITE_ORIGIN}/privacy`)
+
+    const compare = buildStructuredData('ja', 'compare')
+    expect(compare['@graph'].map((node) => node['@type'])).toEqual(['WebPage', 'BreadcrumbList'])
+    expect(compare['@graph'][1].itemListElement[1].item).toBe(`${SITE_ORIGIN}/ja/compare`)
+
+    const article = buildStructuredData('en', 'article', {
+      slug: 'sample-post',
+      title: 'Sample Post',
+      description: 'Desc',
+      date: '2026-11-29',
+    })
+    expect(article['@graph'].map((node) => node['@type'])).toEqual(['BlogPosting', 'BreadcrumbList'])
+    expect(article['@graph'][1].itemListElement.map((item) => item.name)).toEqual(['Typeflux', 'Blog', 'Sample Post'])
   })
 
   it('builds Organization, WebSite, WebPage, SoftwareApplication and FAQPage for home', () => {

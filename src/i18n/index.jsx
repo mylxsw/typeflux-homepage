@@ -52,6 +52,8 @@ const translations = {
       keyImprovements: 'Key Improvements',
       historyTitle: 'Version History',
       moreHistory: 'Load older versions',
+      intelShort: 'Intel Mac',
+      allReleases: 'All releases & changelogs',
       latestDatePrefix: 'Released on',
       latestDescription: 'Get the newest Typeflux build directly from the latest published release, then use the timeline below to review previous versions and updates.',
       highlightLatest: 'Always points to the newest build',
@@ -214,6 +216,8 @@ const translations = {
       keyImprovements: '关键改进',
       historyTitle: '版本历史',
       moreHistory: '查看更多历史版本',
+      intelShort: 'Intel 芯片版',
+      allReleases: '全部版本与更新日志',
       latestDatePrefix: '发布时间',
       latestDescription: '这里优先提供当前最新版本的直达下载入口，下方时间线则用于查看历次发布记录与更新说明。',
       highlightLatest: '始终指向最新可用版本',
@@ -374,6 +378,8 @@ const translations = {
       keyImprovements: '關鍵改進',
       historyTitle: '版本歷史',
       moreHistory: '查看更多歷史版本',
+      intelShort: 'Intel 晶片版',
+      allReleases: '所有版本與更新日誌',
       latestDatePrefix: '發布時間',
       latestDescription: '這裡優先提供目前最新版本的直接下載入口，下方時間線則用於瀏覽歷次發布記錄與更新說明。',
       highlightLatest: '始終指向最新可用版本',
@@ -534,6 +540,8 @@ const translations = {
       keyImprovements: '主な改善点',
       historyTitle: 'バージョン履歴',
       moreHistory: '過去のバージョンを見る',
+      intelShort: 'Intel Mac 版',
+      allReleases: 'すべてのバージョン・更新履歴',
       latestDatePrefix: '公開日',
       latestDescription: 'ここでは最新公開版への直接ダウンロードを優先して表示し、下のタイムラインで過去のリリース履歴と更新内容を確認できます。',
       highlightLatest: '常に最新ビルドへリンク',
@@ -694,6 +702,8 @@ const translations = {
       keyImprovements: '핵심 개선 사항',
       historyTitle: '버전 기록',
       moreHistory: '이전 버전 더 보기',
+      intelShort: 'Intel Mac용',
+      allReleases: '모든 버전 및 변경 내역',
       latestDatePrefix: '출시일',
       latestDescription: '이 영역은 현재 최신 버전의 직접 다운로드를 우선 보여주고, 아래 타임라인에서는 이전 릴리스와 변경 사항을 확인할 수 있습니다.',
       highlightLatest: '항상 최신 빌드로 연결',
@@ -923,6 +933,21 @@ export function getSeoCopy(lang, page) {
   const table = translations[lang] || translations[DEFAULT_LANG]
   const fallback = translations[DEFAULT_LANG].seo[page]
   return table.seo?.[page] || fallback
+}
+
+export function getTranslation(lang, key) {
+  const lookup = (table) => {
+    let value = table
+    for (const part of key.split('.')) {
+      if (value && typeof value === 'object') {
+        value = value[part]
+      } else {
+        return null
+      }
+    }
+    return typeof value === 'string' ? value : null
+  }
+  return lookup(translations[lang]) || lookup(translations[DEFAULT_LANG]) || key
 }
 
 // Remembers the visitor's language choice. Language links are plain <a href>
