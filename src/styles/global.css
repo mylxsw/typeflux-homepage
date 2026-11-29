@@ -314,11 +314,6 @@ kbd {
   }
 }
 
-/* --- Material Symbols Override --- */
-.material-symbols-outlined {
-  font-size: 36px !important;
-}
-
 /* --- Redrawn app surfaces (home page) ---
    Neutral greys of the app's dark UI and their light-mode counterparts, so
    every mock-up follows the site theme like the app follows macOS. --app-ink

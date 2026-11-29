@@ -45,6 +45,7 @@ describe('buildStructuredData', () => {
     const app = data['@graph'].find((node) => node['@type'] === 'SoftwareApplication')
 
     expect(app.name).toBe('Typeflux')
+    expect(app.softwareVersion).toMatch(/^\d+\.\d+\.\d+/)
     expect(app.operatingSystem).toBe('macOS 13 or later')
     expect(app.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'USD' })
     expect(app.isAccessibleForFree).toBe(true)

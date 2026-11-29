@@ -9,18 +9,18 @@ export default {
     demoLabel: 'Typeflux 데모',
     scenes: {
       agent: {
-        label: '묻기',
+        label: 'AI 에이전트',
       },
       launcher: {
-        label: '찾기·실행',
+        label: '런처',
       },
       voice: {
-        label: '말하기',
+        label: '음성 입력',
         text: '디자인 리뷰를 목요일 오후 3시로 옮기고 팀에 안건을 공유해 주세요.',
       },
       ring: {
-        label: '가리키기',
-        hint: '원하는 방향으로 움직인 뒤 놓으세요',
+        label: '링',
+        hint: '길게 눌러 링을 열고, 방향을 선택해 실행',
       },
     },
   },
@@ -367,7 +367,7 @@ export default {
       code: {
         kind: '코드',
         time: '5분 전',
-        body: 'git commit -m "Reposition the homepage"',
+        body: 'git commit -m "feat: add dark mode support"',
       },
       image: {
         kind: '이미지',
@@ -416,7 +416,7 @@ export default {
     doc: {
       title: '주간 메모',
       heading: '제품 회의 · 10/21',
-      lines: ['1. 이번 주 링이 마우스 음성 입력을 대신합니다.', '3. 런처 키워드를 링에서 바로 실행.', '4. 다음 주 macOS 26에서 Liquid Glass 검토.'],
+      lines: ['1. 금요일까지 4분기 릴리스 체크리스트 마무리.', '3. 새 온보딩 흐름을 디자인 팀과 공유.', '4. 다음 주 화요일에 사용자 피드백과 지표 점검.'],
       selected: '링은 포인터 바로 아래에 열려서 모든 동작이 한 번의 손짓이면 됩니다.',
     },
   },

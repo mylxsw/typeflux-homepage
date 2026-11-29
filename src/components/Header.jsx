@@ -7,7 +7,7 @@ import { apiURL } from '../lib/api'
 import { buildWebAuthEnabled, webAuthEnabled } from '../lib/authConfig'
 import { localizedPath, parsePath } from '../lib/localePath'
 import { getPathname } from '../lib/serverContext'
-import { getPostLanguages, hasPosts } from '../lib/posts'
+import { getPostLanguages, hasPosts } from '../lib/blogMeta'
 import AccountMenu from './account/AccountMenu'
 import { useAccountSession } from '../contexts/AccountSessionContext.jsx'
 
@@ -68,6 +68,31 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
 
   const closeMenu = useCallback(() => {
     setMenuOpen(false)
+    document.body.style.overflow = ''
+  }, [])
+
+  useEffect(() => {
+    if (!menuOpen && !langOpen) return undefined
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (langOpen) setLangOpen(false)
+        if (menuOpen) closeMenu()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen, langOpen, closeMenu])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const handleResize = () => {
+      if (window.innerWidth >= 960) closeMenu()
+    }
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [menuOpen, closeMenu])
+
+  useEffect(() => () => {
     document.body.style.overflow = ''
   }, [])
 
@@ -157,9 +182,11 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
                 ref={langRef}
               >
                 <button
+                  type="button"
                   className="lang-btn"
                   onClick={() => setLangOpen(!langOpen)}
-                  aria-label="Select language"
+                  aria-label={t('nav.selectLanguage')}
+                  aria-expanded={langOpen}
                 >
                   <span>{currentLang.flag}</span>
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -207,7 +234,13 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
               <DownloadIcon />
               {t('nav.download')}
             </a>}
-            <button className={styles.menuBtn} onClick={toggleMenu} aria-label="Menu">
+            <button
+              type="button"
+              className={styles.menuBtn}
+              onClick={toggleMenu}
+              aria-label={t('nav.menu')}
+              aria-expanded={menuOpen}
+            >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M3 6h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
                 <path d="M3 12h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
@@ -243,7 +276,7 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
           </div>}
 
           <div className={styles.mobileSettingsSection}>
-            <div className={styles.mobileSectionTitle}>Appearance / 主题</div>
+            <div className={styles.mobileSectionTitle}>{t('nav.appearance')}</div>
             <button
               type="button"
               className={styles.mobileThemeBtn}
@@ -253,12 +286,12 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
               <span className={styles.mobileThemeIcon}>
                 {theme === 'light' ? <MoonIcon /> : <SunIcon />}
               </span>
-              <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
+              <span>{theme === 'light' ? t('nav.darkMode') : t('nav.lightMode')}</span>
             </button>
           </div>
 
           <div className={styles.mobileLangSection}>
-            <div className={styles.mobileLangTitle}>Language / 语言</div>
+            <div className={styles.mobileLangTitle}>{t('nav.language')}</div>
             <div className={styles.mobileLangOptions}>
               {languages.map(l => (
                 <a

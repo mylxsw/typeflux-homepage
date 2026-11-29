@@ -9,18 +9,18 @@ export default {
     demoLabel: 'Typeflux デモ',
     scenes: {
       agent: {
-        label: '聞く',
+        label: 'AI エージェント',
       },
       launcher: {
-        label: '探す・実行',
+        label: 'ランチャー',
       },
       voice: {
-        label: '話す',
+        label: '音声入力',
         text: 'デザインレビューを木曜の 15 時に移して、議題をチームに共有してください。',
       },
       ring: {
-        label: '指す',
-        hint: 'アクションの方向へ動かして離す',
+        label: 'リング',
+        hint: '長押しでリングを開き、方向を選んで実行',
       },
     },
   },
@@ -367,7 +367,7 @@ export default {
       code: {
         kind: 'コード',
         time: '5 分前',
-        body: 'git commit -m "Reposition the homepage"',
+        body: 'git commit -m "feat: add dark mode support"',
       },
       image: {
         kind: '画像',
@@ -416,7 +416,7 @@ export default {
     doc: {
       title: '週次メモ',
       heading: '製品定例 · 10/21',
-      lines: ['1. 今週、リングがマウス音声入力を置き換えます。', '3. ランチャーのキーワードをリングから直接実行。', '4. 来週、macOS 26 での Liquid Glass を確認。'],
+      lines: ['1. 金曜までに Q4 リリースチェックリストを確定。', '3. 新しいオンボーディング案をデザインチームに共有。', '4. 来週火曜にユーザーフィードバックと指標を確認。'],
       selected: 'リングはポインタのすぐ下に開くので、どの操作もひと振りで届きます。',
     },
   },

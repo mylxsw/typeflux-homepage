@@ -2,25 +2,25 @@ export default {
   hero: {
     eyebrow: '开源免费 · 为 Mac 打造',
     title: '从超级搜索框开始，\n搞定 Mac 上的日常工作。',
-    subtitle: '像呼出 Spotlight 一样按下 ⌘Space，在超级搜索框里找文件、跑命令、用小工具，或直接让 AI 助手动手干活。还内置了语音输入、截图录屏、剪贴板历史、翻译和操作圆环。',
+    subtitle: '像呼出 Spotlight 一样按下 ⌘Space，在超级搜索框里找文件、跑命令、用小工具，或直接让 AI 助手动手干活。还内置了语音输入、截图录屏、剪贴板历史、翻译和圆环菜单。',
     download: '下载 Mac 版',
     source: '查看源码',
     requirement: '支持 macOS 13 及以上版本 · 支持 Apple 芯片和 Intel · 无需注册即可开始使用',
     demoLabel: 'Typeflux 演示',
     scenes: {
       agent: {
-        label: '问',
+        label: 'AI 助手',
       },
       launcher: {
-        label: '找 / 做',
+        label: '超级搜索',
       },
       voice: {
-        label: '说',
+        label: '语音输入',
         text: '把设计评审改到周四下午三点，再把议程发给大家。',
       },
       ring: {
-        label: '点',
-        hint: '划向一个操作，松开即可',
+        label: '圆环',
+        hint: '按住呼出圆环，移向操作松开即执行',
       },
     },
   },
@@ -56,9 +56,9 @@ export default {
         desc: '按住说话，松开后文字就出现在光标处；选中文字，还能直接说怎么改。',
       },
       ring: {
-        name: '操作圆环',
-        action: '朝想用的那一项划一下',
-        desc: '按住快捷键，在鼠标旁展开常用操作，划一下就能执行。',
+        name: '圆环',
+        action: '鼠标旁快捷菜单',
+        desc: '按住快捷键，在鼠标旁展开常用操作，移向目标松开即执行。',
       },
     },
     more: '了解更多',
@@ -367,7 +367,7 @@ export default {
       code: {
         kind: '代码',
         time: '5 分钟前',
-        body: 'git commit -m "Reposition the homepage"',
+        body: 'git commit -m "feat: add dark mode support"',
       },
       image: {
         kind: '图片',
@@ -383,9 +383,9 @@ export default {
     search: '搜索剪贴板',
   },
   ring: {
-    badge: '操作圆环',
+    badge: '圆环',
     title: '鼠标在哪，操作就在哪',
-    subtitle: '按住快捷键，朝想用的操作划一下，松开就能执行。截图、翻译、语音输入，或打开常用工具，都可以放进圆环（最多 8 项），还能根据当前正在使用的应用自动切换专属操作。移回圆心再松开，就能取消。',
+    subtitle: '按住快捷键在鼠标旁呼出圆环，移向想用的操作松开即可执行。截图、翻译、语音输入，或打开常用工具，都可以放进圆环（最多 8 项），还能根据当前正在使用的应用自动切换专属操作。移回圆心再松开，就能取消。',
     tryTitle: '在这里试一下',
     centerTitle: 'Typeflux',
     ran: '已执行「{action}」',
@@ -416,8 +416,8 @@ export default {
     doc: {
       title: '周会纪要',
       heading: '产品周会 · 10/21',
-      lines: ['1. 圆环替换鼠标语音输入，本周出交互稿。', '3. 超级搜索关键词支持在圆环里直接调用。', '4. 下周评审 Liquid Glass 样式在 macOS 26 上的表现。'],
-      selected: '常用操作就在鼠标旁边，划一下就能用。',
+      lines: ['1. 周五前完成四季度发布检查清单。', '3. 把新版引导流程同步给设计团队评审。', '4. 下周二复盘用户反馈与使用数据。'],
+      selected: '常用操作就在鼠标旁边，移向目标松开即执行。',
     },
   },
   more: {
@@ -481,11 +481,11 @@ export default {
       },
       aiCommands: {
         title: '自定义 AI 指令',
-        desc: '把一段提示词变成关键字，比如 rw 润色、sum 总结。',
+        desc: '把一段提示词变成关键词，比如 rw 润色、sum 总结。',
       },
       hotkeys: {
         title: '为常用操作设置快捷键',
-        desc: '给任意关键字绑定全局快捷键，按下就直接执行。',
+        desc: '给任意关键词绑定全局快捷键，按下就直接执行。',
       },
       skills: {
         title: 'AI 技能（Skills）',

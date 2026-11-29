@@ -9,18 +9,18 @@ export default {
     demoLabel: 'Typeflux 示範',
     scenes: {
       agent: {
-        label: '問',
+        label: 'AI Agent',
       },
       launcher: {
-        label: '找 / 做',
+        label: '超級搜尋',
       },
       voice: {
-        label: '說',
+        label: '語音輸入',
         text: '把設計審查改到週四下午三點，再把議程寄給大家。',
       },
       ring: {
-        label: '點',
-        hint: '劃向一個操作，放開即可',
+        label: '圓環',
+        hint: '按住呼出圓環，移向操作放開即執行',
       },
     },
   },
@@ -57,8 +57,8 @@ export default {
       },
       ring: {
         name: '圓環',
-        action: '在滑鼠處一劃',
-        desc: '常用操作排成一圈，就在滑鼠下方彈出。',
+        action: '滑鼠旁快捷選單',
+        desc: '常用操作排成一圈，在滑鼠下方彈出，移向目標放開即執行。',
       },
     },
     more: '了解更多',
@@ -367,7 +367,7 @@ export default {
       code: {
         kind: '程式碼',
         time: '5 分鐘前',
-        body: 'git commit -m "Reposition the homepage"',
+        body: 'git commit -m "feat: add dark mode support"',
       },
       image: {
         kind: '圖片',
@@ -416,13 +416,13 @@ export default {
     doc: {
       title: '週會紀錄',
       heading: '產品週會 · 10/21',
-      lines: ['1. 圓環取代滑鼠語音輸入，本週出互動稿。', '3. 超級搜尋關鍵字支援在圓環裡直接呼叫。', '4. 下週審查 Liquid Glass 樣式在 macOS 26 上的表現。'],
-      selected: '圓環就在指標下方打開，每個操作都只差一劃。',
+      lines: ['1. 週五前完成第四季發布檢查清單。', '3. 把新版引導流程同步給設計團隊審查。', '4. 下週二檢視使用者回饋與使用數據。'],
+      selected: '圓環就在滑鼠下方打開，移向目標放開即執行。',
     },
   },
   more: {
     title: '還有許多每天都用得到的小功能',
-    subtitle: '在超級搜尋框裡輸入一個關鍵字就能打開。',
+    subtitle: '在超級搜尋框裡輸入一個關鍵詞就能打開。',
     items: {
       translate: {
         name: '翻譯',
@@ -469,7 +469,7 @@ export default {
       },
       workflows: {
         title: '用任何語言寫工作流程',
-        desc: 'Python、Node、Shell 都行：一個資料夾，一份清單，一個關鍵字。',
+        desc: 'Python、Node、Shell 都行：一個資料夾，一份清單，一個關鍵詞。',
       },
       gallery: {
         title: '18 個現成工作流程',
@@ -481,11 +481,11 @@ export default {
       },
       aiCommands: {
         title: '自訂 AI 指令',
-        desc: '把一段提示詞變成關鍵字，例如 rw 潤飾、sum 摘要。',
+        desc: '把一段提示詞變成關鍵詞，例如 rw 潤飾、sum 摘要。',
       },
       hotkeys: {
         title: '任何功能都能綁快捷鍵',
-        desc: '替任何關鍵字綁定全域快捷鍵，按下就直接執行。',
+        desc: '替任何關鍵詞綁定全域快捷鍵，按下就直接執行。',
       },
       skills: {
         title: 'Agent 技能',

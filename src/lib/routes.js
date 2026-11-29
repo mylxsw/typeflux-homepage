@@ -8,3 +8,10 @@ export const PUBLIC_ROUTES = ['/', '/releases', '/compare', '/privacy', '/terms'
 export function isPublicRoute(route) {
   return PUBLIC_ROUTES.includes(route) || route === '/blog' || route.startsWith('/blog/')
 }
+
+export function getBillingPageType(route) {
+  if (route === '/billing/success') return 'success'
+  if (route === '/billing/cancel') return 'cancel'
+  if (route === '/settings/billing') return 'portal'
+  return null
+}

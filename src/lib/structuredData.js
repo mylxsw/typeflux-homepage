@@ -2,6 +2,7 @@ import { getFaqItems, getSeoCopy } from '../i18n/index.jsx'
 import { getHomeCopy } from '../components/home/homeCopy'
 import { ENTRANCES, MORE_TOOLS, REPLACES } from '../components/home/homeModel'
 import { LANG_CODES, localizedPath } from './localePath'
+import { getLatestRelease } from './releases'
 import { SITE_LOGO, SITE_ORIGIN, SOCIAL_IMAGE } from './site'
 
 // buildStructuredData returns the JSON-LD @graph for a page, or null when the
@@ -21,6 +22,7 @@ export function buildStructuredData(lang, page, article = null) {
   }
 
   const copy = getSeoCopy(lang, 'home')
+  const latestVersion = getLatestRelease(lang)?.version?.replace(/^v/i, '')
   const homeUrl = `${SITE_ORIGIN}${localizedPath(lang, '/')}`
   const appId = `${SITE_ORIGIN}/#app`
   const pageId = `${homeUrl}#webpage`
@@ -64,6 +66,7 @@ export function buildStructuredData(lang, page, article = null) {
       description: copy.description,
       applicationCategory: 'UtilitiesApplication',
       applicationSubCategory: 'Productivity',
+      ...(latestVersion ? { softwareVersion: latestVersion } : {}),
       operatingSystem: 'macOS 13 or later',
       softwareRequirements: 'macOS 13 or later, Apple silicon or Intel',
       keywords: buildKeywords(lang),

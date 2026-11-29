@@ -1,6 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n/index.jsx";
 import { getAllReleases } from "../lib/releases";
 import styles from "./ReleasesPage.module.css";
@@ -290,22 +290,60 @@ function ReleaseDownloadDropdown({
   architecture,
   version,
 }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const handlePointerDown = (event) => {
+      if (rootRef.current && !rootRef.current.contains(event.target)) {
+        setOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   return (
-    <div className={styles.downloadDropdown}>
+    <div
+      ref={rootRef}
+      className={`${styles.downloadDropdown} ${open ? styles.downloadDropdownOpen : ""}`}
+    >
       <button
         type="button"
         className={`btn ${className} ${styles.latestDownload}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((current) => !current)}
       >
         {icon}
         {label}
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
-      <div className={styles.dropdownMenu}>
+      <div id={menuId} role="menu" className={styles.dropdownMenu}>
         {downloadUrlCN ? (
           <a
             href={apiURL(downloadUrlCN)}
+            role="menuitem"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(event) => trackedRedirect(event, "app_download_click", downloadUrlCN, "releases_dropdown", { architecture, channel: "cn", asset_version: version })}
+            onClick={(event) => {
+              setOpen(false);
+              trackedRedirect(event, "app_download_click", downloadUrlCN, "releases_dropdown", { architecture, channel: "cn", asset_version: version });
+            }}
             className={styles.dropdownItem}
           >
             {downloadLabelCN}
@@ -314,9 +352,13 @@ function ReleaseDownloadDropdown({
         {downloadUrlGlobal ? (
           <a
             href={apiURL(downloadUrlGlobal)}
+            role="menuitem"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(event) => trackedRedirect(event, "app_download_click", downloadUrlGlobal, "releases_dropdown", { architecture, channel: "global", asset_version: version })}
+            onClick={(event) => {
+              setOpen(false);
+              trackedRedirect(event, "app_download_click", downloadUrlGlobal, "releases_dropdown", { architecture, channel: "global", asset_version: version });
+            }}
             className={styles.dropdownItem}
           >
             {downloadLabelGlobal}

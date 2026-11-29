@@ -12,18 +12,18 @@ export default {
     demoLabel: 'Typeflux demo',
     scenes: {
       agent: {
-        label: 'Ask',
+        label: 'AI Agent',
       },
       launcher: {
-        label: 'Find & do',
+        label: 'Launcher',
       },
       voice: {
-        label: 'Speak',
+        label: 'Voice',
         text: 'Move the design review to Thursday at 3 PM and share the agenda with the team.',
       },
       ring: {
-        label: 'Point',
-        hint: 'Flick toward an action and let go',
+        label: 'Ring',
+        hint: 'Hold to open the ring, move to an action, release to run',
       },
     },
   },
@@ -380,7 +380,7 @@ export default {
       code: {
         kind: 'Code',
         time: '5 min ago',
-        body: 'git commit -m "Reposition the homepage"',
+        body: 'git commit -m "feat: add dark mode support"',
       },
       image: {
         kind: 'Image',
@@ -430,9 +430,9 @@ export default {
       title: 'Weekly notes',
       heading: 'Product sync · Oct 21',
       lines: [
-        '1. The ring replaces mouse voice input this week.',
-        '3. Launcher keywords can run straight from the ring.',
-        '4. Review the Liquid Glass style on macOS 26 next week.',
+        '1. Finalize the Q4 release checklist before Friday.',
+        '3. Share the updated onboarding flow with the design team.',
+        '4. Review analytics and customer feedback next Tuesday.',
       ],
       selected: 'The ring opens right under the pointer, so every action is one flick away.',
     },
