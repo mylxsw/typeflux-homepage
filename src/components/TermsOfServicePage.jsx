@@ -69,7 +69,7 @@ const sections = [
   {
     title: '10. Contact',
     body: [
-      'If you have questions about these Terms, please open an issue in the GitHub repository at https://github.com/mylxsw/typeflux/issues.',
+      'If you have questions about these Terms, email us at mylxsw@aicode.cc or open an issue in the GitHub repository at https://github.com/mylxsw/typeflux/issues.',
     ],
   },
 ]

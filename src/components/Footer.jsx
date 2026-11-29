@@ -5,6 +5,7 @@ import { trackedRedirect } from '../lib/analytics'
 import { apiURL } from '../lib/api'
 import { localizedPath } from '../lib/localePath'
 import { hasPosts } from '../lib/blogMeta'
+import { SUPPORT_EMAIL } from '../lib/site'
 
 export default function Footer({ isAuthPage = false }) {
   const { t, lang } = useI18n()
@@ -84,12 +85,16 @@ export default function Footer({ isAuthPage = false }) {
                 <WechatIcon />
               </button>
             </div>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className={styles.contactEmail}>
+              {SUPPORT_EMAIL}
+            </a>
           </div>
           <div className={styles.links}>
             <div className={styles.col}>
               <h4>{t('footer.explore')}</h4>
               <a href={localizedPath(lang, '/compare')}>{t('footer.compare')}</a>
               {hasPosts() ? <a href={localizedPath(lang, '/blog')}>{t('nav.blog')}</a> : null}
+              <a href={localizedPath(lang, '/contact')}>{t('footer.contact')}</a>
             </div>
             <div className={styles.col}>
               <h4>{t('footer.resources')}</h4>

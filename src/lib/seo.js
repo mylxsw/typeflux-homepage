@@ -3,6 +3,7 @@ import { SITE_ORIGIN, SOCIAL_IMAGE } from './site'
 import { buildStructuredData } from './structuredData'
 import { getPost } from './posts'
 import { getCompareCopy } from '../components/compareCopy'
+import { getContactCopy } from '../components/contactCopy'
 import { getPricingCopy } from '../components/pricingCopy'
 import { getSeoCopy } from '../i18n/index.jsx'
 import { isAuthRoute } from './authNavigation'
@@ -33,6 +34,10 @@ export function resolvePageSeo(lang, route) {
   if (route === '/compare') {
     const { title, description } = getCompareCopy(lang)
     return { page: 'compare', title, description }
+  }
+  if (route === '/contact') {
+    const { seoTitle: title, seoDescription: description } = getContactCopy(lang)
+    return { page: 'contact', title, description }
   }
   const staticPage = STATIC_ROUTE_PAGES[route]
   if (staticPage) {

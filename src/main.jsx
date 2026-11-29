@@ -18,6 +18,7 @@ function loadRoutePage(route) {
   if (route === '/releases') return import('./components/ReleasesPage')
   if (route === '/pricing') return import('./components/PricingPage')
   if (route === '/compare') return import('./components/ComparePage')
+  if (route === '/contact') return import('./components/ContactPage')
   if (route === '/terms') return import('./components/TermsOfServicePage')
   if (route === '/blog') return import('./components/BlogIndexPage')
   if (route.startsWith('/blog/')) return import('./components/BlogPostPage')

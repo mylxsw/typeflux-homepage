@@ -1,16 +1,18 @@
 import { getFaqItems, getSeoCopy, getTranslation } from '../i18n/index.jsx'
 import { getCompareCopy } from '../components/compareCopy'
+import { getContactCopy } from '../components/contactCopy'
 import { getPricingCopy } from '../components/pricingCopy'
 import { getHomeCopy } from '../components/home/homeCopy'
 import { ENTRANCES, MORE_TOOLS, REPLACES } from '../components/home/homeModel'
 import { LANG_CODES, localizedPath } from './localePath'
 import { getLatestReleaseMeta } from './releaseMeta'
-import { SITE_LOGO, SITE_ORIGIN, SOCIAL_IMAGE } from './site'
+import { SITE_LOGO, SITE_ORIGIN, SOCIAL_IMAGE, SUPPORT_EMAIL } from './site'
 
 const INNER_PAGE_META = {
   releases: { route: '/releases', type: 'CollectionPage', labelKey: 'footer.releases' },
   pricing: { route: '/pricing', type: 'WebPage', labelKey: 'nav.pricing' },
   compare: { route: '/compare', type: 'WebPage', labelKey: 'footer.compare' },
+  contact: { route: '/contact', type: 'ContactPage', labelKey: 'footer.contact' },
   blog: { route: '/blog', type: 'CollectionPage', labelKey: 'nav.blog' },
   privacy: { route: '/privacy', type: 'WebPage', labelKey: 'footer.privacyPolicy' },
   terms: { route: '/terms', type: 'WebPage', labelKey: 'footer.terms' },
@@ -56,6 +58,13 @@ export function buildStructuredData(lang, page, article = null) {
       name: 'Typeflux',
       url: SITE_ORIGIN,
       logo: SITE_LOGO,
+      email: `mailto:${SUPPORT_EMAIL}`,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: SUPPORT_EMAIL,
+        url: `${SITE_ORIGIN}${localizedPath(lang, '/contact')}`,
+      },
       sameAs: [
         'https://github.com/mylxsw/typeflux',
         'https://x.com/mylxsw',
@@ -139,7 +148,9 @@ function buildInnerPageGraph(lang, page, { route, type, labelKey }) {
     ? getCompareCopy(lang)
     : page === 'pricing'
       ? { title: getPricingCopy(lang).seoTitle, description: getPricingCopy(lang).seoDescription }
-      : getSeoCopy(lang, page)
+      : page === 'contact'
+        ? { title: getContactCopy(lang).seoTitle, description: getContactCopy(lang).seoDescription }
+        : getSeoCopy(lang, page)
   const label = getTranslation(lang, labelKey)
   const breadcrumbId = `${pageUrl}#breadcrumb`
 
