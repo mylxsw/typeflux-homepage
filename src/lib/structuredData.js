@@ -1,5 +1,6 @@
 import { getFaqItems, getSeoCopy, getTranslation } from '../i18n/index.jsx'
 import { getCompareCopy } from '../components/compareCopy'
+import { getPricingCopy } from '../components/pricingCopy'
 import { getHomeCopy } from '../components/home/homeCopy'
 import { ENTRANCES, MORE_TOOLS, REPLACES } from '../components/home/homeModel'
 import { LANG_CODES, localizedPath } from './localePath'
@@ -8,6 +9,7 @@ import { SITE_LOGO, SITE_ORIGIN, SOCIAL_IMAGE } from './site'
 
 const INNER_PAGE_META = {
   releases: { route: '/releases', type: 'CollectionPage', labelKey: 'footer.releases' },
+  pricing: { route: '/pricing', type: 'WebPage', labelKey: 'nav.pricing' },
   compare: { route: '/compare', type: 'WebPage', labelKey: 'footer.compare' },
   blog: { route: '/blog', type: 'CollectionPage', labelKey: 'nav.blog' },
   privacy: { route: '/privacy', type: 'WebPage', labelKey: 'footer.privacyPolicy' },
@@ -133,7 +135,11 @@ export function buildStructuredData(lang, page, article = null) {
 function buildInnerPageGraph(lang, page, { route, type, labelKey }) {
   const homeUrl = `${SITE_ORIGIN}${localizedPath(lang, '/')}`
   const pageUrl = `${SITE_ORIGIN}${localizedPath(lang, route)}`
-  const seoCopy = page === 'compare' ? getCompareCopy(lang) : getSeoCopy(lang, page)
+  const seoCopy = page === 'compare'
+    ? getCompareCopy(lang)
+    : page === 'pricing'
+      ? { title: getPricingCopy(lang).seoTitle, description: getPricingCopy(lang).seoDescription }
+      : getSeoCopy(lang, page)
   const label = getTranslation(lang, labelKey)
   const breadcrumbId = `${pageUrl}#breadcrumb`
 

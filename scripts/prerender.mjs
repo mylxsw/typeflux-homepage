@@ -37,6 +37,7 @@ const ROUTE_ENTRY_CHUNKS = {
   '/': 'src/components/home/HomePage.jsx',
   '/privacy': 'src/components/PrivacyPolicyPage.jsx',
   '/releases': 'src/components/ReleasesPage.jsx',
+  '/pricing': 'src/components/PricingPage.jsx',
   '/compare': 'src/components/ComparePage.jsx',
   '/terms': 'src/components/TermsOfServicePage.jsx',
   '/blog': 'src/components/BlogIndexPage.jsx',

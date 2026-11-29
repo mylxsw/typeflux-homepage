@@ -6,7 +6,7 @@ import { apiURL } from '../lib/api'
 import { localizedPath } from '../lib/localePath'
 import { hasPosts } from '../lib/blogMeta'
 
-export default function Footer({ isPrivacyPage = false, isReleasePage = false, isComparePage = false, isTermsPage = false, isBillingPage = false, isBlogPage = false, isAuthPage = false }) {
+export default function Footer({ isPrivacyPage = false, isReleasePage = false, isPricingPage = false, isComparePage = false, isTermsPage = false, isBillingPage = false, isBlogPage = false, isAuthPage = false }) {
   const { t, lang } = useI18n()
   const [isWechatOpen, setIsWechatOpen] = useState(false)
   const wechatBtnRef = useRef(null)
@@ -31,7 +31,7 @@ export default function Footer({ isPrivacyPage = false, isReleasePage = false, i
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [isWechatOpen])
-  const isInnerPage = isPrivacyPage || isReleasePage || isComparePage || isTermsPage || isBillingPage || isBlogPage || isAuthPage
+  const isInnerPage = isPrivacyPage || isReleasePage || isPricingPage || isComparePage || isTermsPage || isBillingPage || isBlogPage || isAuthPage
   const toHomeAnchor = (hash) => (isInnerPage ? `${localizedPath(lang, '/')}${hash}` : hash)
   const copyrightText = t('footer.copyright')
   const copyrightParts = splitCopyright(copyrightText)
@@ -96,6 +96,7 @@ export default function Footer({ isPrivacyPage = false, isReleasePage = false, i
               <a href={toHomeAnchor('#capture')}>{t('nav.capture')}</a>
               <a href={toHomeAnchor('#clipboard')}>{t('nav.clipboard')}</a>
               <a href={localizedPath(lang, '/releases')}>{t('footer.releases')}</a>
+              <a href={localizedPath(lang, '/pricing')}>{t('nav.pricing')}</a>
               <a href={localizedPath(lang, '/compare')}>{t('footer.compare')}</a>
               {hasPosts() ? <a href={localizedPath(lang, '/blog')}>{t('nav.blog')}</a> : null}
             </div>

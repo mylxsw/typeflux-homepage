@@ -22,7 +22,7 @@ afterEach(() => {
 })
 
 describe('Header product menu', () => {
-  it('links the main features on the home page and has no pricing link', async () => {
+  it('links the main features and pricing page on the home page', async () => {
     view = await mount(<Header />).render()
     expect(productLinks().map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['AI Agent', '#agent'],
@@ -33,7 +33,9 @@ describe('Header product menu', () => {
       ['Ring', '#ring'],
       ['Make it yours', '#custom'],
     ])
-    expect(view.text()).not.toContain('Pricing')
+    const pricingLink = view.container.querySelector('nav a[href="/pricing"]')
+    expect(pricingLink).toBeTruthy()
+    expect(pricingLink.textContent).toBe('Pricing')
   })
 
   it('points to the localized home page from inner pages', async () => {
@@ -42,6 +44,7 @@ describe('Header product menu', () => {
     expect(productLinks()[0].getAttribute('href')).toBe('/zh-CN#agent')
     expect(productLinks()[2].textContent).toBe('语音输入')
     expect(view.find('button', '产品')).toBeTruthy()
+    expect(view.container.querySelector('nav a[href="/zh-CN/pricing"]')?.textContent).toBe('定价')
   })
 
   it('opens on click and closes on Escape, outside clicks and navigation', async () => {

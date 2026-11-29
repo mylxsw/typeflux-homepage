@@ -15,6 +15,7 @@ export default function AppShell({ page, pageProps = {} }) {
   const { route } = parsePath(getPathname())
   const isPrivacyPage = route === '/privacy'
   const isReleasesPage = route === '/releases'
+  const isPricingPage = route === '/pricing'
   const isComparePage = route === '/compare'
   const isTermsPage = route === '/terms'
   const isBlogIndexPage = route === '/blog'
@@ -75,6 +76,18 @@ export default function AppShell({ page, pageProps = {} }) {
         <Header isReleasePage={true} />
         <Page {...pageProps} />
         <Footer isReleasePage={true} />
+        <CookieConsent />
+      </>
+    )
+  }
+
+  if (isPricingPage) {
+    return (
+      <>
+        <Seo route="/pricing" />
+        <Header isPricingPage={true} />
+        <Page {...pageProps} />
+        <Footer isPricingPage={true} />
         <CookieConsent />
       </>
     )

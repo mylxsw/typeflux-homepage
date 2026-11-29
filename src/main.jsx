@@ -16,6 +16,7 @@ function loadRoutePage(route) {
   if (ACCOUNT_ROUTES.includes(route)) return import('./components/account/AccountPage')
   if (route === '/privacy') return import('./components/PrivacyPolicyPage')
   if (route === '/releases') return import('./components/ReleasesPage')
+  if (route === '/pricing') return import('./components/PricingPage')
   if (route === '/compare') return import('./components/ComparePage')
   if (route === '/terms') return import('./components/TermsOfServicePage')
   if (route === '/blog') return import('./components/BlogIndexPage')
