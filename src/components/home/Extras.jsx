@@ -21,7 +21,7 @@ export function MoreTools({ copy }) {
   return (
     <section className={`${styles.section} ${styles.tinted}`} id="more">
       <div className="container">
-        <Heading title={copy.title} subtitle={copy.subtitle} />
+        <Heading title={copy.title} />
         <ul className={styles.toolGrid}>
           {MORE_TOOLS.map(({ id, icon }) => (
             <li key={id} className={styles.tool}>
@@ -41,7 +41,7 @@ export function CustomSection({ copy }) {
   return (
     <section className={styles.section} id="custom" data-accent="ring">
       <div className="container">
-        <Heading badge={copy.badge} title={copy.title} subtitle={copy.subtitle} />
+        <Heading badge={copy.badge} title={copy.title} />
         <div className={styles.customLayout}>
           <ul className={styles.customGrid}>
             {CUSTOM_ITEMS.map(({ id, icon }) => (

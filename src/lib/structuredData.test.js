@@ -105,11 +105,11 @@ describe('buildStructuredData', () => {
   it('lists the entry points and tools as localized features', () => {
     const en = buildStructuredData('en', 'home')['@graph'].find((node) => node['@type'] === 'SoftwareApplication')
     expect(en.featureList).toHaveLength(12)
-    expect(en.featureList[0]).toMatch(/^AI Agent: /)
-    expect(en.featureList).toContain('Ring: Your favorite actions in a radial menu right under the mouse.')
-    expect(en.featureList).toContain('Translation: Several engines side by side, for selections or screen regions.')
+    expect(en.featureList[0]).toMatch(/^Launcher: /)
+    expect(en.featureList).toContain('Ring: Open actions by your pointer and flick to run one.')
+    expect(en.featureList).toContain('Translation: Compare translations of text or screen regions')
 
-    expect(buildFeatureList('ja')[1]).toMatch(/^ランチャー: /)
+    expect(buildFeatureList('ja')[0]).toMatch(/^ランチャー: /)
     expect(buildFeatureList('de')).toEqual(buildFeatureList('en'))
   })
 
@@ -118,7 +118,7 @@ describe('buildStructuredData', () => {
     expect(app.operatingSystem).toBe('macOS 13 or later')
     expect(app.keywords).toBe(buildKeywords('zh-CN'))
     expect(app.keywords).toContain('超级搜索')
-    expect(app.keywords).toContain('剪贴板历史')
+    expect(app.keywords.split(', ')).toContain('剪贴板')
     expect(buildKeywords('en').endsWith('macOS')).toBe(true)
   })
 

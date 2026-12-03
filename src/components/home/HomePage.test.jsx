@@ -99,7 +99,7 @@ describe('HomePage', () => {
     expect(screen.getAttribute('aria-label')).toContain(en.voice.demo.draft)
     expect(screen.textContent).toContain(en.voice.demo.persona)
     expect(screen.textContent).toContain(en.ui.desktop.clock)
-    expect(voice.querySelectorAll('dl > div')).toHaveLength(en.voice.stats.length)
+    expect(voice.querySelector('.section-subtitle').textContent).toBe(en.voice.subtitle)
   })
 
   it('keeps the agent composer docked below the conversation', async () => {
@@ -174,43 +174,45 @@ describe('HomePage', () => {
   it('switches hero scenes by click and keyboard', async () => {
     view = await mount(<HomePage />).render()
     const tabs = [...view.container.querySelectorAll('[role="tab"][id^="hero-tab-"]')]
-    expect(tabs).toHaveLength(4)
-    expect(scene().dataset.scene).toBe('agent')
-    expect(scene().textContent).toContain(en.agent.demo.answer)
+    expect(tabs.map((tab) => tab.id)).toEqual(['launcher', 'ring', 'agent', 'voice'].map((id) => `hero-tab-${id}`))
+    expect(scene().dataset.scene).toBe('launcher')
+    expect(scene().textContent).toContain(en.ui.apps.items[0])
     expect(scene().textContent).toContain(en.ui.desktop.clock)
 
     await view.click(tabs[1])
-    expect(scene().dataset.scene).toBe('launcher')
-    expect(scene().textContent).toContain(en.ui.apps.items[0])
+    expect(scene().dataset.scene).toBe('ring')
+    expect(scene().textContent).toContain(en.hero.scenes.ring.hint)
+    expect(scene().textContent).toContain(en.ui.ring.actionsCount)
     expect(tabs[1].getAttribute('aria-selected')).toBe('true')
     expect(tabs[1].tabIndex).toBe(0)
     expect(tabs[0].tabIndex).toBe(-1)
 
-    key(tabs[1], 'End')
-    expect(scene().dataset.scene).toBe('ring')
+    key(tabs[1], 'ArrowRight')
+    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().textContent).toContain(en.agent.demo.answer)
+    key(tabs[2], 'End')
+    expect(scene().dataset.scene).toBe('voice')
     expect(document.activeElement).toBe(tabs[3])
-    expect(scene().textContent).toContain(en.hero.scenes.ring.hint)
-    expect(scene().textContent).toContain(en.ui.ring.actionsCount)
 
     key(tabs[3], 'ArrowRight')
-    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().dataset.scene).toBe('launcher')
     key(tabs[0], 'Enter')
-    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().dataset.scene).toBe('launcher')
   })
 
   it('autoplays scenes and pauses while the visitor interacts', async () => {
     view = await mount(<HomePage />).render()
     await advance(6000)
-    expect(scene().dataset.scene).toBe('launcher')
+    expect(scene().dataset.scene).toBe('ring')
 
-    const tab = view.container.querySelector('#hero-tab-launcher')
+    const tab = view.container.querySelector('#hero-tab-ring')
     act(() => tab.focus())
     await advance(20000)
-    expect(scene().dataset.scene).toBe('launcher')
+    expect(scene().dataset.scene).toBe('ring')
 
     act(() => tab.blur())
     await advance(6000)
-    expect(scene().dataset.scene).toBe('voice')
+    expect(scene().dataset.scene).toBe('agent')
   })
 
   it('types the voice demo next to the listening capsule', async () => {
@@ -232,7 +234,7 @@ describe('HomePage', () => {
     reducedMotion = true
     view = await mount(<HomePage />).render()
     await advance(30000)
-    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().dataset.scene).toBe('launcher')
     expect(demo().dataset.demo).toBe('apps')
     expect(demo().textContent).toContain(en.ui.apps.items[0])
   })
@@ -351,20 +353,18 @@ describe('HomePage', () => {
     const section = view.container.querySelector('#clipboard')
     const form = () => section.querySelector('[data-form]')
     const [list, shelf] = section.querySelectorAll('[aria-pressed]')
-    expect(form().dataset.form).toBe('list')
-    expect(form().textContent).toContain(en.ui.clipboard.items[0][0])
-    expect(form().textContent).toContain(en.ui.clipboard.count)
-
-    await view.click(shelf)
     expect(shelf.getAttribute('aria-pressed')).toBe('true')
     expect(form().dataset.form).toBe('shelf')
     expect(form().querySelectorAll('li')).toHaveLength(5)
     expect(form().textContent).toContain(en.clipboard.cards.code.body)
+    expect([...section.querySelectorAll('kbd')].map((key) => key.textContent)).toEqual(['⌥', '⌘', 'O'])
+
     await view.click(list)
     expect(form().dataset.form).toBe('list')
-
-    const active = section.querySelector('[class*="retentionActive"]')
-    expect(active.textContent).toBe(en.clipboard.retention.at(-1))
+    expect(form().textContent).toContain(en.ui.clipboard.items[0][0])
+    expect(form().textContent).toContain(en.ui.clipboard.count)
+    await view.click(shelf)
+    expect(form().dataset.form).toBe('shelf')
   })
 
   it('switches scenario tabs by click and keyboard', async () => {

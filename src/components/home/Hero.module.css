@@ -55,19 +55,13 @@
   margin-bottom: 24px;
 }
 
-.subtitle {
-  max-width: 660px;
-  font-size: clamp(17px, 1.6vw, 20px);
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 34px;
+  margin-top: 12px;
 }
 
 .requirement {

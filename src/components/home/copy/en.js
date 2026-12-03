@@ -3,16 +3,15 @@
 // redrawn app interfaces.
 export default {
   hero: {
-    eyebrow: 'Free & open source · for macOS',
+    eyebrow: 'Free & open source · for Mac',
     title: 'Your Mac,\none keystroke from done.',
-    subtitle: 'A full AI agent, a launcher that finds and runs anything, voice typing, screenshots and clipboard history. One app, one keystroke away, right where you are working.',
     download: 'Download for Mac',
     source: 'Star on GitHub',
-    requirement: 'macOS 13+ · Apple silicon & Intel · works without an account',
+    requirement: 'macOS 13+ · Apple silicon and Intel',
     demoLabel: 'Typeflux demo',
     scenes: {
       agent: {
-        label: 'AI Agent',
+        label: 'AI Assistant',
       },
       launcher: {
         label: 'Launcher',
@@ -23,7 +22,7 @@ export default {
       },
       ring: {
         label: 'Ring',
-        hint: 'Hold to open the ring, move to an action, release to run',
+        hint: 'Hold to open, flick toward an action, then release',
       },
     },
   },
@@ -40,108 +39,101 @@ export default {
     },
   },
   entrances: {
-    title: 'Four ways in, each a keystroke away.',
-    subtitle: 'Each one opens right where you are working, so you never switch apps. Every shortcut can be changed in Settings.',
+    title: 'Start with the keyboard, mouse or your voice.',
     items: {
       agent: {
-        name: 'AI Agent',
-        action: 'Chat',
-        desc: 'Chats, searches, browses, runs commands and works with your files.',
+        name: 'AI Assistant',
+        desc: 'Research a topic, edit files or run commands.',
       },
       launcher: {
         name: 'Launcher',
-        action: 'Type to find & do',
-        desc: 'Any app, any file, any command, or a question for AI.',
+        desc: 'Find apps, search documents, run commands or ask AI.',
       },
       voice: {
         name: 'Voice Input',
-        action: 'Hold to speak',
-        desc: 'Dictate into any text field, or select text and say how to change it.',
+        desc: 'Dictate at the cursor or revise selected text by voice.',
       },
       ring: {
         name: 'Ring',
-        action: 'Flick at the pointer',
-        desc: 'Your favorite actions in a radial menu right under the mouse.',
+        desc: 'Open actions by your pointer and flick to run one.',
       },
     },
-    more: 'Learn more',
   },
   agent: {
-    badge: 'AI Agent',
-    title: 'A complete AI agent that can actually do things',
-    subtitle: 'Not just a chat box. Typeflux talks, searches, opens web pages, reads and edits files, runs commands and operates apps to finish the job. Ask it to tidy your Downloads folder, find out why your Mac is slow, or turn a meeting note into a weekly report.',
+    badge: 'AI assistant',
+    title: 'Ask your assistant to take care of it',
     capabilities: {
       chat: {
         title: 'Conversation',
-        desc: 'Long threads with history, attachments, screenshots and diagrams.',
+        desc: 'Long threads, attachments and diagrams',
       },
       web: {
         title: 'Web search',
-        desc: 'Looks things up and cites what it found.',
+        desc: 'Find sources and cite them',
       },
       browser: {
         title: 'Built-in browser',
-        desc: 'Opens sites, reads pages and fills forms in a side panel.',
+        desc: 'Browse and fill forms in a side panel',
       },
       files: {
         title: 'Your files',
-        desc: 'Reads and writes inside folders you grant.',
+        desc: 'Works in the folders you allow',
       },
       commands: {
         title: 'Commands',
-        desc: 'Runs shell commands and scripts on your Mac.',
+        desc: 'Run shell commands and scripts',
       },
       computer: {
         title: 'Operates apps',
-        desc: 'Looks at the screen, clicks and types for you.',
+        desc: 'See the screen, click and type',
       },
       code: {
         title: 'Code & projects',
-        desc: 'Runs code, edits projects and previews what it builds.',
+        desc: 'Edit projects and preview the result',
       },
       images: {
-        title: 'Images',
-        desc: 'Generates images with the provider you choose.',
+        title: 'Generate images',
+        desc: 'Use an image service of your choice',
       },
       memory: {
         title: 'Memory & notes',
-        desc: 'Remembers preferences and saves answers to your notebook.',
+        desc: 'Remember preferences and save notes',
       },
       skills: {
-        title: 'Skills',
-        desc: 'Install skills from GitHub to teach it new jobs.',
+        title: 'Add skills',
+        desc: 'Get ready-to-use skills from GitHub',
       },
       mcp: {
-        title: 'MCP',
-        desc: 'Connects to external tools and data sources.',
+        title: 'External tools',
+        desc: 'Connect other tools and data',
       },
       models: {
-        title: 'Any model',
-        desc: 'Typeflux Cloud or your own OpenAI, Anthropic or Ollama keys.',
+        title: 'Pick a model',
+        desc: 'Use the cloud, bring a key or run a local model',
       },
     },
     examplesTitle: 'Try asking',
     examples: [
-      'Clean up my Downloads folder by file type',
-      'Why is my Mac running hot?',
-      'Summarize these three PDFs and save the notes',
-      'Check GitHub notifications and make a to-do list',
-      'Build me a tool that converts timestamps',
-      'Rename these photos by the date they were taken',
+      'Sort Downloads by file type',
+      'Find out why my Mac is overheating',
+      'Summarize three PDFs and save notes',
+      'Turn GitHub notifications into tasks',
+      'Build a timestamp converter',
+      'Rename photos by date taken',
     ],
-    modesTitle: 'You decide how much it can do on its own',
+    modesTitle: 'Choose what needs approval',
     modes: {
       strict: {
         name: 'Ask every time',
-        desc: 'Every tool call waits for your approval.',
+        desc: 'Asks before each action',
       },
       standard: {
         name: 'Standard',
-        desc: 'Reads on its own, asks before changing anything.',
+        desc: 'Reads on its own and asks before changes',
       },
       auto: {
         name: 'Full auto',
-        desc: 'Runs every step for trusted, long tasks.',
+        desc: 'Completes trusted tasks on its own',
       },
     },
     demo: {
@@ -162,45 +154,44 @@ export default {
       ],
       approve: 'Allow',
       answer: 'Sorted 202 files into 5 folders. Waiting for your OK to delete 12 installers.',
-      agentLabel: 'Typeflux Agent',
+      agentLabel: 'Typeflux Assistant',
     },
   },
   launcher: {
     badge: 'Launcher',
     title: 'Type a few letters. Find anything, run anything.',
-    subtitle: 'One box for every app and file on your Mac, the text inside your documents, shell commands, and AI. It opens centered like Spotlight or wherever you last dragged it, as a slim search bar or a full results window.',
     capabilities: {
       files: {
         title: 'Every file',
-        desc: 'Instant name search across your Mac, with pinyin and path matching.',
+        desc: 'Find files by name, pinyin or folder',
       },
       content: {
         title: 'Inside documents',
-        desc: 'Finds words inside PDFs, Markdown and text files, on device (Apple silicon).',
+        desc: 'Search the text in PDFs and notes',
       },
       commands: {
         title: 'Any command',
-        desc: 'Run a shell command in a floating terminal or in Terminal and iTerm.',
+        desc: 'Run commands in the built-in terminal or iTerm',
       },
       ask: {
         title: 'One key to AI',
-        desc: 'Press ⌘↩ on anything you typed to start a conversation.',
+        desc: 'Type a question and press ⌘↩',
       },
       apps: {
         title: 'Apps & windows',
-        desc: 'Open, switch to or quit apps without touching the mouse.',
+        desc: 'Open, switch or quit apps',
       },
       system: {
         title: 'System controls',
-        desc: 'Sleep, dark mode, Bluetooth, system info and a live monitor.',
+        desc: 'Sleep, dark mode, Bluetooth and live stats',
       },
       web: {
         title: 'Web & browser',
-        desc: 'Search the web or jump to an open tab or bookmark.',
+        desc: 'Jump to open tabs and bookmarks',
       },
       calc: {
         title: 'Instant answers',
-        desc: 'Math, base conversion, translation and dates as you type.',
+        desc: 'Calculate, convert or translate as you type',
       },
     },
     demos: {
@@ -219,7 +210,6 @@ export default {
   forms: {
     badge: 'Looks',
     title: 'Shows up the way you like it',
-    subtitle: 'Pick where the voice capsule appears and how the chat opens. Everything stays out of the way until you call it.',
     tabs: {
       capsule: 'Voice capsule',
       chat: 'Chat & launcher',
@@ -227,37 +217,29 @@ export default {
     capsule: {
       bottom: {
         name: 'Bottom capsule',
-        desc: 'A small pill at the bottom of the screen. Light and quiet on any display.',
       },
       orb: {
         name: 'Orb capsule',
-        desc: 'A glowing orb that moves with your voice; buttons appear on hover.',
       },
       corner: {
         name: 'Corner card',
-        desc: 'Like Siri, under the menu bar on the left or right, with the live transcript.',
       },
       notch: {
         name: 'Notch island',
-        desc: 'Grows out of the MacBook notch so your eyes stay at the top of the screen.',
       },
     },
     chat: {
       launcher: {
         name: 'Full launcher',
-        desc: 'Centered like Spotlight, or wherever you last dragged it.',
       },
       compact: {
         name: 'Search bar',
-        desc: 'Just one slim bar until you start typing.',
       },
       quick: {
         name: 'Quick answer',
-        desc: 'Get an answer right inside the launcher, no new window.',
       },
       workspace: {
         name: 'Workspace',
-        desc: 'History, chat and a side panel for the browser and previews.',
       },
     },
     sample: {
@@ -267,37 +249,23 @@ export default {
   voice: {
     badge: 'Voice Input',
     title: 'Talk at the speed of thought, in any app',
-    subtitle: 'Hold the key, speak naturally, let go. Clean, punctuated text lands at your cursor in browsers, editors, terminals and chat apps alike. Roughly four times faster than typing.',
+    subtitle: 'Hold to speak, then release to type at the cursor.',
     points: [
       {
-        title: 'Works everywhere you type',
-        desc: 'No plugins or integrations. If an app has a text field, Typeflux can write into it.',
+        title: 'Dictate in any app',
+        desc: 'Speak into any text field without plugins',
       },
       {
-        title: 'Rewrite by voice',
-        desc: 'Select text and say “make it shorter” or “translate to English”. The result replaces your selection.',
+        title: 'Edit by voice',
+        desc: 'Select text and say “shorten” or “translate” to replace it',
       },
       {
-        title: 'Personas for every context',
-        desc: 'Different tone and vocabulary for work email, notes or chat, plus a second shortcut with its own persona.',
+        title: 'Set the tone',
+        desc: 'Set a tone and shortcut for email or chat',
       },
       {
-        title: 'Local or cloud engines',
-        desc: 'Run SenseVoice, Whisper or Qwen3-ASR offline, or use real-time cloud recognition in more than 60 languages.',
-      },
-    ],
-    stats: [
-      {
-        value: '~200',
-        label: 'words per minute',
-      },
-      {
-        value: '60+',
-        label: 'languages',
-      },
-      {
-        value: '100%',
-        label: 'offline capable',
+        title: 'Works offline',
+        desc: 'Dictate offline or use cloud recognition in 60+ languages',
       },
     ],
     demo: {
@@ -310,62 +278,48 @@ export default {
   capture: {
     badge: 'Screenshots',
     title: 'Screenshots, long screenshots and screen recordings',
-    subtitle: 'Frame a region, the whole screen, or a page that scrolls on and on. Record the screen with sound and camera, export MP4 or GIF, then mark it up and share.',
     modes: {
       region: {
         name: 'Region',
-        desc: 'Drag to frame exactly what you need, with a magnifier for pixel-perfect edges.',
+        desc: 'Align edges with a magnifier',
       },
       fullScreen: {
         name: 'Full screen',
-        desc: 'Capture the whole display in one press.',
+        desc: 'Capture an entire display in one press',
       },
       scrolling: {
         name: 'Long screenshot',
-        desc: 'Scrolls the page for you and stitches it into one tall image.',
+        desc: 'Scroll and stitch a long page',
       },
       recording: {
         name: 'Screen recording',
-        desc: 'System audio, microphone and a camera bubble, with pause and trim.',
+        desc: 'Record sound and camera, then trim',
       },
       gif: {
         name: 'GIF',
-        desc: 'Turn a short recording into a GIF that plays anywhere.',
+        desc: 'Turn a short recording into a GIF',
       },
     },
-    toolsTitle: 'Then, in the editor',
-    tools: [
-      'Arrows, shapes & callouts',
-      'Numbered steps',
-      'Mosaic & blur',
-      'Spot & hide phone numbers',
-      'Pretty backgrounds',
-      'Pin to screen',
-      'Copy text (OCR)',
-      'Translate',
-      'Ask AI about it',
-    ],
+    toolsTitle: 'Edit your capture',
+    tools: ['Arrows & markup', 'Step numbers', 'Pixelate', 'Mask phone numbers', 'Style the background', 'Pin to screen', 'Copy text', 'Translate capture', 'Ask AI'],
   },
   clipboard: {
     badge: 'Clipboard',
-    title: 'Everything you copied, as far back as you want',
-    subtitle: 'Press ⌥⌘O and your clipboard history slides up as cards: text, links, code and images, searchable and ready to paste.',
+    title: 'Find anything you copied.',
     points: [
       {
-        title: 'Keep it for a day or forever',
-        desc: 'Choose how long history lasts. Pinned items and snippets never expire.',
+        title: 'Choose how long to keep it',
+        desc: 'Keep history for a day or forever; pin what matters',
       },
       {
-        title: 'Find it in a second',
-        desc: 'Search everything, filter by app, or press ⌘1–9 to paste.',
+        title: 'Search and paste',
+        desc: 'Search, filter by app or paste with ⌘1–9',
       },
       {
-        title: 'Snippets',
-        desc: 'Save text you reuse, like addresses or replies, and paste it anywhere.',
+        title: 'Saved snippets',
+        desc: 'Save addresses and replies you use often',
       },
     ],
-    retentionTitle: 'Keep history for',
-    retention: ['1 day', '1 week', '1 month', '1 year', 'Forever'],
     cards: {
       text: {
         kind: 'Text',
@@ -398,8 +352,8 @@ export default {
   ring: {
     badge: 'Ring',
     title: 'A ring of actions, right at your pointer',
-    subtitle: 'Hold the shortcut and the ring opens under your mouse. Flick toward an action and let go, or let go in the middle to cancel. Fill up to eight slots with Typeflux features, apps, websites, folders, key combos, Shortcuts or system toggles.',
-    tryTitle: 'Try it here',
+    subtitle: 'Your go-to actions change with the app you’re using.',
+    tryTitle: 'Press and hold below, flick toward an action, then let go',
     centerTitle: 'Typeflux',
     ran: 'Ran “{action}”',
     actions: {
@@ -410,13 +364,7 @@ export default {
       screenshotText: 'Copy text from screen',
       clipboard: 'Clipboard history',
     },
-    label: 'Ring demo. Press and hold to open the ring at the pointer.',
-    steps: [
-      ['Press and hold', 'anywhere on the desktop below (or hold Space): the ring opens at the pointer.'],
-      ['Flick', 'toward an action. Past the rim, the edge stretches toward you.'],
-      ['Let go', 'to run it. Move back to the centre first to cancel.'],
-      ['Just click', '(or tap Space) to keep it open, then click, press 1–6, or use the arrows and Return.'],
-    ],
+    label: 'Ring demo. Press Space to open. Use arrow keys and Enter, or press 1–6 to run an action. Press Escape to close.',
     holding: 'Holding…',
     effects: {
       dictation: 'Started voice input at the cursor',
@@ -439,167 +387,162 @@ export default {
   },
   more: {
     title: 'And dozens of small things you will use every day',
-    subtitle: 'Each one is a keyword away in the launcher.',
     items: {
       translate: {
         name: 'Translation',
-        desc: 'Several engines side by side, for selections or screen regions.',
+        desc: 'Compare translations of text or screen regions',
       },
       wordBook: {
         name: 'Word book',
-        desc: 'Save words you look up and review them later.',
+        desc: 'Look up words and save them',
       },
       calendar: {
         name: 'Calendar',
-        desc: 'Months, holidays, lunar dates and your events.',
+        desc: 'Month view, holidays, lunar dates and events',
       },
       monitor: {
         name: 'System monitor',
-        desc: 'CPU, memory, disk, network and processes.',
+        desc: 'CPU, memory, disk, network and processes',
       },
       terminal: {
         name: 'Terminal',
-        desc: 'One-off commands in a small floating terminal.',
+        desc: 'Run one-off commands in a floating window',
       },
       notebook: {
         name: 'Notebook',
-        desc: 'Markdown notes from chats, AI results and screenshots.',
+        desc: 'Save chats and excerpts as notes',
       },
       emoji: {
         name: 'Emoji',
-        desc: 'Search and paste emoji by name.',
+        desc: 'Find and paste emoji by name',
       },
       tabs: {
         name: 'Tabs & bookmarks',
-        desc: 'Safari, Chrome, Arc, Edge and Dia.',
+        desc: 'Safari, Chrome, Arc, Edge and Dia',
       },
     },
   },
   custom: {
     badge: 'Make it yours',
-    title: 'Missing a feature? Build it in a minute.',
-    subtitle: 'Typeflux is a platform, not a fixed list of tools. Ask the agent to build a tool for you, write your own workflows, or plug in skills and MCP servers.',
+    title: 'Add a tool that works the way you do',
     items: {
       aiBuild: {
         title: 'Let AI build it',
-        desc: 'Describe a tool in chat. The agent writes it, tests it and adds it to your launcher.',
+        desc: 'Describe a tool, test it and add it to Launcher',
       },
       workflows: {
-        title: 'Workflows in any language',
-        desc: 'Python, Node, Shell and more: one folder, one manifest, one keyword.',
+        title: 'Turn scripts into tools',
+        desc: 'Use Python, Node or Shell',
       },
       gallery: {
         title: '18 ready-made workflows',
-        desc: 'Timestamps, JSON, QR codes, UUIDs, currency, cron and more.',
+        desc: 'Install converters, formatters and QR tools',
       },
       alfred: {
-        title: 'Alfred-compatible output',
-        desc: 'Script Filter JSON works as is, so your existing scripts carry over.',
+        title: 'Works with Alfred',
+        desc: 'Reuse your existing workflows',
       },
       aiCommands: {
         title: 'Your own AI commands',
-        desc: 'Turn a prompt into a keyword, like rw to polish or sum to summarize.',
+        desc: 'Use keywords to polish or summarize text',
       },
       hotkeys: {
         title: 'Hotkeys for anything',
-        desc: 'Bind any keyword to a global shortcut that runs it directly.',
+        desc: 'Give any keyword a global shortcut',
       },
       skills: {
-        title: 'Agent skills',
-        desc: 'Install skills from GitHub to teach the agent new jobs.',
+        title: 'Add skills',
+        desc: 'Get ready-to-use skills from GitHub',
       },
       mcp: {
-        title: 'MCP servers',
-        desc: 'Connect the agent to your own tools and data.',
+        title: 'Connect external tools',
+        desc: 'Bring in the services and data you use',
       },
     },
     demo: {
       user: 'Build me a tool: type ts and a Unix timestamp to see the local date.',
-      steps: ['Wrote workflow “ts” in Python', 'Tested with 1760000000', 'Ready to save'],
+      steps: ['Created the “ts” workflow', 'Test passed', 'Ready to add to Launcher'],
       result: 'ts 1760000000 → 2025-10-09 08:53:20 UTC',
       save: 'Save to launcher',
     },
   },
   scenarios: {
     title: 'One app, from morning to night',
-    subtitle: 'A few ways people combine it all.',
     tabs: {
       developer: {
         name: 'Developers',
         steps: [
-          'Type > git status in the launcher, without opening a terminal.',
-          'Ask the agent to read a log file and explain the failing test.',
-          'Dictate a commit message or code review comment straight into the editor.',
-          'Take a long screenshot of the bug and paste it into the issue.',
+          'Run > git status from Launcher.',
+          'Ask AI to diagnose a failing test from its logs.',
+          'Dictate a commit message or review in your editor.',
+          'Attach a scrolling screenshot to an issue.',
         ],
       },
       writer: {
         name: 'Writers & marketers',
         steps: [
-          'Let the agent research a topic in the browser and save notes.',
-          'Find last quarter’s report by a phrase inside it.',
-          'Speak a first draft at full speed, then say “tighten this”.',
-          'Pull earlier snippets back from the clipboard shelf.',
+          'Have AI research a topic and save notes.',
+          'Find a report by searching for a line you remember.',
+          'Dictate a rough draft and edit it later.',
+          'Recover an excerpt from the clipboard shelf.',
         ],
       },
       student: {
         name: 'Students & researchers',
         steps: [
-          'Ask the agent to compare three papers and outline the differences.',
-          'Copy text out of a slide or scanned PDF with screen OCR.',
-          'Record a short screen demo as a GIF for your group.',
-          'Save new vocabulary to the word book while you read.',
+          'Ask AI to compare three papers.',
+          'Copy text from a slide or scanned PDF.',
+          'Record a GIF walkthrough for a classmate.',
+          'Save unfamiliar words as you read.',
         ],
       },
       global: {
         name: 'Cross-language work',
         steps: [
-          'Select a message and type fy to read it in your language.',
-          'Reply by voice and let a translation persona write it in theirs.',
-          'Translate any region of the screen, from images to subtitles.',
-          'Ask the agent to draft a reply in the other person’s language.',
+          'Select a message and translate it with fy.',
+          'Dictate a reply and translate it into their language.',
+          'Translate text from an image or video subtitle.',
+          'Ask AI to draft a reply in their language.',
         ],
       },
     },
   },
   privacy: {
     title: 'Powerful, and still yours',
-    subtitle: 'You choose where every request goes and how much the agent may do on its own.',
     items: [
       {
-        title: 'Runs on your Mac',
-        desc: 'Local speech models work offline; your voice never has to leave the device.',
+        title: 'On-device dictation',
+        desc: 'With offline dictation, your voice stays on your Mac.',
       },
       {
-        title: 'Bring your own models',
-        desc: 'Use OpenAI-compatible, Anthropic, Responses or Ollama endpoints with your own keys.',
+        title: 'Your choice of model',
+        desc: 'Connect your own model or use one on your Mac.',
       },
       {
-        title: 'Private conversations',
-        desc: 'Keep an agent conversation and its history only on this Mac.',
+        title: 'Private chats',
+        desc: 'Private chat history stays on your Mac.',
       },
       {
-        title: 'You set the limits',
-        desc: 'By default the agent asks before changing files or running commands, scoped to folders you grant.',
+        title: 'Tool permissions',
+        desc: 'Choose the folders it can use. By default, it asks before making changes.',
       },
       {
-        title: 'No data retention',
-        desc: 'We do not collect, store or analyze your voice or text.',
+        title: 'Cloud processing',
+        desc: 'When you use a cloud service, it processes the content you send.',
       },
       {
         title: 'Open source',
-        desc: 'Every line is public under AGPL-3.0, so anyone can audit it.',
+        desc: 'All the code is open for anyone to read.',
       },
     ],
   },
   ios: {
     badge: 'Coming soon',
     title: 'Typeflux for iPhone is on the way',
-    desc: 'Pick up your conversations on iPhone, dictate by voice, and use Typeflux Cloud or your own models. We are preparing the release now.',
+    desc: 'Continue chats and dictate on iPhone with Typeflux Cloud or your own model.',
   },
   closing: {
     title: 'Get it done with one keystroke',
-    subtitle: 'Free and open source under AGPL-3.0. Download it, press ⌘Space and ask for something.',
     download: 'Download Typeflux Free',
     github: 'Star on GitHub',
   },

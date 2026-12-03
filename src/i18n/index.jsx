@@ -111,12 +111,11 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie consent notice',
-      eyebrow: 'Privacy Choices',
       title: 'Choose your cookies',
-      message: 'We use cookies and similar storage technologies to keep the site working, remember preferences, and understand site usage.',
+      message: 'We use cookies to keep the site working and understand usage.',
       learnMore: 'Learn more in our Privacy Policy',
       accept: 'Accept all',
-      reject: 'Reject non-essential cookies',
+      reject: 'Essential only',
     },
     // Footer
     footer: {
@@ -278,12 +277,11 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie 同意提示',
-      eyebrow: '隐私选项',
       title: '选择 Cookie 设置',
-      message: '我们使用 Cookie 和类似的本地存储技术来保障网站正常运行、记住偏好设置，并了解站点的整体使用情况。',
+      message: '使用 Cookie 维持运行并了解访问情况。',
       learnMore: '在隐私政策中了解更多',
       accept: '全部接受',
-      reject: '拒绝非必要 Cookie',
+      reject: '仅必要',
     },
     footer: {
       desc: '开源免费的 Mac AI 效率工具',
@@ -443,12 +441,11 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie 同意提示',
-      eyebrow: '隱私選項',
       title: '選擇 Cookie 設定',
-      message: '我們使用 Cookie 與類似的本地儲存技術來維持網站運作、記住偏好設定，並了解站點的整體使用情況。',
+      message: '我們使用 Cookie 維持網站運作並了解使用情況。',
       learnMore: '在隱私政策中了解更多',
       accept: '全部接受',
-      reject: '拒絕非必要 Cookie',
+      reject: '僅必要',
     },
     footer: {
       desc: '開源免費的 Mac AI 效率工具',
@@ -608,12 +605,11 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie 同意のお知らせ',
-      eyebrow: 'プライバシー設定',
       title: 'Cookie を選択してください',
-      message: '当サイトでは、サイトの動作維持、設定の記憶、利用状況の把握のために Cookie と類似の保存技術を使用しています。',
+      message: 'サイトの運営と利用状況の把握に Cookie を使います。',
       learnMore: 'プライバシーポリシーを見る',
       accept: 'すべて許可',
-      reject: '必須以外を拒否',
+      reject: '必須のみ',
     },
     footer: {
       desc: 'Mac のためのオープンソース AI レイヤー',
@@ -773,12 +769,11 @@ const translations = {
     },
     cookie: {
       bannerLabel: '쿠키 동의 안내',
-      eyebrow: '개인정보 선택',
       title: '쿠키 설정을 선택해 주세요',
-      message: '저희는 사이트 운영, 환경설정 저장, 전체적인 사이트 사용 현황 파악을 위해 쿠키 및 유사한 저장 기술을 사용합니다.',
+      message: '사이트 운영과 이용 현황 파악에 쿠키를 사용합니다.',
       learnMore: '개인정보 처리방침에서 자세히 보기',
       accept: '모두 허용',
-      reject: '필수 외 쿠키 거부',
+      reject: '필수만 허용',
     },
     footer: {
       desc: 'Mac을 위한 오픈 소스 AI 레이어',

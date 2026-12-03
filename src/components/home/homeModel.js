@@ -4,10 +4,10 @@
 // Default shortcuts as shipped by the macOS app. The agent is reached by asking
 // in the launcher and pressing Return, so it shares the launcher shortcut.
 export const ENTRANCES = [
-  { id: 'agent', keys: ['⌘', 'Space'], then: '↩', icon: 'sparkles' },
   { id: 'launcher', keys: ['⌘', 'Space'], icon: 'search' },
-  { id: 'voice', keys: ['Fn'], icon: 'mic' },
   { id: 'ring', keys: ['⌃', '⌥', 'Space'], icon: 'ring' },
+  { id: 'agent', keys: ['⌘', 'Space'], then: '↩', icon: 'sparkles' },
+  { id: 'voice', keys: ['Fn'], icon: 'mic' },
 ]
 
 export const HERO_SCENES = ENTRANCES.map((entrance) => entrance.id)
@@ -142,6 +142,8 @@ export const LAUNCHER_CAPABILITIES = [
 ]
 
 export const CAPTURE_MODES = ['region', 'fullScreen', 'scrolling', 'recording', 'gif']
+
+export const CLIPBOARD_KEYS = { keys: ['⌥', '⌘', 'O'] }
 
 export const CLIPBOARD_CARDS = [
   { id: 'text', tone: 'amber' },

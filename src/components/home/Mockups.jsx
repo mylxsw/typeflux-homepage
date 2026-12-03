@@ -24,14 +24,6 @@ export function VoiceVisual({ copy, ui }) {
           </div>
         </ScaledDesktop>
       </div>
-      <dl className={styles.stats}>
-        {copy.stats.map((stat) => (
-          <div key={stat.label}>
-            <dt>{stat.label}</dt>
-            <dd>{stat.value}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   )
 }

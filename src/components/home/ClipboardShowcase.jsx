@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import FeatureSection from './FeatureSection'
+import { CLIPBOARD_KEYS } from './homeModel'
 import { Scaled } from './ui/ScaledDesktop'
 import { ClipboardList, ClipboardShelf } from './ui/Surfaces'
 import styles from './Showcase.module.css'
 
-// Default clipboard shortcut in the app (the clipboard shelf design).
-const CLIPBOARD_KEYS = { keys: ['⇧', '⌘', 'V'] }
 const FORMS = ['list', 'shelf']
 
 export default function ClipboardShowcase({ copy, ui }) {
-  const [form, setForm] = useState('list')
+  const [form, setForm] = useState('shelf')
 
   return (
     <FeatureSection id="clipboard" entrance={CLIPBOARD_KEYS} copy={copy} accent="launcher" tinted>
@@ -35,14 +34,6 @@ export default function ClipboardShowcase({ copy, ui }) {
                 <ClipboardShelf ui={ui} cards={copy.cards} search={copy.search} />
               </Scaled>
             )}
-        </div>
-        <div className={styles.retention}>
-          <span className={styles.retentionTitle}>{copy.retentionTitle}</span>
-          <ul className={styles.retentionOptions}>
-            {copy.retention.map((option, i) => (
-              <li key={option} className={i === copy.retention.length - 1 ? styles.retentionActive : ''}>{option}</li>
-            ))}
-          </ul>
         </div>
       </div>
     </FeatureSection>

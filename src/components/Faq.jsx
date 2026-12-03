@@ -20,7 +20,6 @@ export default function Faq() {
         <div ref={ref} className={`${styles.layout} animate-hidden ${visible ? 'animate-visible' : ''}`}>
           <aside className={styles.side}>
             <h2 className={styles.title} id="faq-title">{t('faq.title')}</h2>
-            <p className={styles.subtitle}>{t('faq.subtitle')}</p>
             <nav className={styles.topics} aria-label={t('faq.jump')}>
               {groups.map((group) => (
                 <a key={group.id} href={`#faq-${group.id}`}>

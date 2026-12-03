@@ -27,7 +27,7 @@ export default function LauncherShowcase({ copy, ui, lang }) {
   return (
     <section className={`${styles.section} ${styles.tinted}`} id="launcher" data-accent="launcher">
       <div className="container">
-        <Heading badge={copy.badge} keys={launcherEntrance} title={copy.title} subtitle={copy.subtitle} />
+        <Heading badge={copy.badge} keys={launcherEntrance} title={copy.title} />
         <Reveal
           className={styles.launcherStage}
           onMouseEnter={() => setHeld(true)}
