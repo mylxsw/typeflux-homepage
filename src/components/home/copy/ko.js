@@ -2,10 +2,10 @@ export default {
   hero: {
     eyebrow: '무료 오픈 소스 · macOS 앱',
     title: '키 하나로,\nMac의 일을 끝내세요.',
-    subtitle: '제대로 일하는 AI 에이전트, 무엇이든 찾고 실행하는 런처, 그리고 음성 입력, 스크린샷과 화면 녹화, 클립보드 기록까지. 앱 하나가 키 하나로, 지금 작업 중인 바로 그곳에 나타납니다.',
+    subtitle: '런처로 파일을 찾고 명령을 실행하세요. 마우스 링에서 자주 쓰는 기능을 빠르게 열 수 있습니다. 스크린샷, 화면 녹화, 클립보드 기록, 번역까지 가입 없이 바로 쓰세요.',
     download: 'Mac용 다운로드',
     source: 'GitHub에서 Star',
-    requirement: 'macOS 13+ · Apple 실리콘 및 Intel 지원 · 계정 없이 사용 가능',
+    requirement: 'macOS 13+ · Apple 실리콘 및 Intel 지원',
     demoLabel: 'Typeflux 데모',
     scenes: {
       agent: {

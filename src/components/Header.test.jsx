@@ -25,12 +25,12 @@ describe('Header product menu', () => {
   it('links the main features and pricing page on the home page', async () => {
     view = await mount(<Header />).render()
     expect(productLinks().map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-      ['AI Agent', '#agent'],
       ['Launcher', '#launcher'],
-      ['Voice Input', '#voice'],
+      ['Ring', '#ring'],
       ['Screenshots', '#capture'],
       ['Clipboard', '#clipboard'],
-      ['Ring', '#ring'],
+      ['AI Agent', '#agent'],
+      ['Voice Input', '#voice'],
       ['Make it yours', '#custom'],
     ])
     const pricingLink = view.container.querySelector('nav a[href="/pricing"]')
@@ -41,8 +41,8 @@ describe('Header product menu', () => {
   it('points to the localized home page from inner pages', async () => {
     window.history.replaceState({}, '', '/zh-CN/privacy')
     view = await mount(<Header isPrivacyPage />).render()
-    expect(productLinks()[0].getAttribute('href')).toBe('/zh-CN#agent')
-    expect(productLinks()[2].textContent).toBe('语音输入')
+    expect(productLinks()[0].getAttribute('href')).toBe('/zh-CN#launcher')
+    expect(productLinks()[5].textContent).toBe('语音输入')
     expect(view.find('button', '功能')).toBeTruthy()
     expect(view.container.querySelector('nav a[href="/zh-CN/pricing"]')?.textContent).toBe('定价')
   })
@@ -67,7 +67,7 @@ describe('Header product menu', () => {
     target.id = 'ring'
     document.body.append(target)
     await view.click(button)
-    const link = productLinks()[5]
+    const link = productLinks().find((link) => link.getAttribute('href') === '#ring')
     act(() => link.focus())
     await view.click(link)
     expect(window.scrollTo).toHaveBeenCalledWith({ top: -92, behavior: 'smooth' })
@@ -80,7 +80,7 @@ describe('Header product menu', () => {
     view = await mount(<Header />).render()
     const mobile = [...view.container.querySelectorAll('nav')].at(-1)
     const labels = [...mobile.querySelectorAll('a')].map((a) => a.textContent)
-    expect(labels.slice(0, 7)).toEqual(['AI Agent', 'Launcher', 'Voice Input', 'Screenshots', 'Clipboard', 'Ring', 'Make it yours'])
+    expect(labels.slice(0, 7)).toEqual(['Launcher', 'Ring', 'Screenshots', 'Clipboard', 'AI Agent', 'Voice Input', 'Make it yours'])
   })
 
   it('localizes mobile menu controls and closes menus on Escape', async () => {

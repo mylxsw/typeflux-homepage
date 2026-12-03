@@ -2,10 +2,10 @@ export default {
   hero: {
     eyebrow: '開源免費 · macOS App',
     title: '一個快捷鍵，\nMac 上的事就搞定。',
-    subtitle: '按下 ⌘Space，在超級搜尋框裡找檔案、執行指令、使用小工具，或直接請 AI Agent 幫忙。也內建語音輸入、截圖錄影和剪貼簿紀錄。',
+    subtitle: '用超級搜尋找檔案、執行指令，用滑鼠圓環快速叫出常用操作。內建截圖錄影、剪貼簿紀錄和翻譯，免註冊，開啟就能用。',
     download: '下載 Mac 版',
     source: '在 GitHub 上按 Star',
-    requirement: 'macOS 13+ · 支援 Apple 晶片與 Intel · 不需註冊即可使用',
+    requirement: 'macOS 13+ · 支援 Apple 晶片與 Intel',
     demoLabel: 'Typeflux 示範',
     scenes: {
       agent: {

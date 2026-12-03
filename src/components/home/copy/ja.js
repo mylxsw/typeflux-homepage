@@ -2,10 +2,10 @@ export default {
   hero: {
     eyebrow: '無料・オープンソース · macOS アプリ',
     title: 'ワンキーで、\nMac の用事が片づく。',
-    subtitle: '本格的な AI エージェント、何でも探して何でも実行できるランチャー、そして音声入力、スクリーンショットと画面録画、クリップボード履歴。ひとつのアプリが、ワンキーで、今いる場所に現れます。',
+    subtitle: 'ランチャーでファイルを探し、コマンドを実行。マウスのリングでよく使う操作をすばやく呼び出せます。スクリーンショット、画面録画、クリップボード履歴、翻訳も内蔵。登録なしですぐに使えます。',
     download: 'Mac 版をダウンロード',
     source: 'GitHub でスター',
-    requirement: 'macOS 13+ · Apple シリコン / Intel 対応 · アカウント不要',
+    requirement: 'macOS 13+ · Apple シリコン / Intel 対応',
     demoLabel: 'Typeflux デモ',
     scenes: {
       agent: {

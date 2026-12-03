@@ -46,14 +46,16 @@ export default function CookieConsent() {
       aria-label={t('cookie.bannerLabel')}
     >
       <div className={styles.card}>
-        <div className={styles.content}>
+        <div className={styles.heading}>
           <p className={styles.eyebrow}>{t('cookie.eyebrow')}</p>
           <h2 className={styles.title}>{t('cookie.title')}</h2>
-          <p className={styles.message}>{t('cookie.message')}</p>
+        </div>
+        <p className={styles.message}>
+          {t('cookie.message')}{' '}
           <a className={styles.inlineLink} href={localizedPath(lang, '/privacy')}>
             {t('cookie.learnMore')}
           </a>
-        </div>
+        </p>
         <div className={styles.actions}>
           <button type="button" className={styles.rejectBtn} onClick={() => updateConsent('essential-only')}>
             {t('cookie.reject')}

@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding: calc(var(--header-height) + 52px) 0 72px;
+  padding: clamp(28px, 4vw, 52px) 0 72px;
   overflow: hidden;
 }
 .hero::before {
@@ -20,7 +20,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 860px;
+  max-width: 1000px;
   margin: 0 auto;
   text-align: center;
 }
@@ -125,7 +125,7 @@
 .visual {
   position: relative;
   max-width: 1120px;
-  margin: 48px auto 0;
+  margin: 32px auto 0;
 }
 
 .tabs {
@@ -279,6 +279,16 @@
 }
 
 @media (max-width: 640px) {
+  .eyebrow {
+    margin-bottom: 16px;
+  }
+  .title {
+    margin-bottom: 16px;
+    font-size: 36px;
+  }
+  .actions {
+    margin-top: 24px;
+  }
   .tabs {
     justify-content: flex-start;
   }
@@ -287,6 +297,12 @@
   }
   .stage {
     border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  :global(html[lang^="zh"]) .title {
+    font-size: clamp(23px, 7.4vw, 36px);
   }
 }
 

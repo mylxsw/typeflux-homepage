@@ -2,10 +2,10 @@ export default {
   hero: {
     eyebrow: '开源免费 · 为 Mac 打造',
     title: '从超级搜索框开始，\n搞定 Mac 上的日常工作。',
-    subtitle: '像呼出 Spotlight 一样按下 ⌘Space，在超级搜索框里找文件、跑命令、用小工具，或直接让 AI 助手动手干活。还内置了语音输入、截图录屏、剪贴板历史、翻译和圆环菜单。',
+    subtitle: '用超级搜索找文件、跑命令，用鼠标圆环快速调用常用操作。内置截图录屏、剪贴板历史和翻译，无需注册，打开即用。',
     download: '下载 Mac 版',
     source: '查看源码',
-    requirement: '支持 macOS 13 及以上版本 · 支持 Apple 芯片和 Intel · 无需注册即可开始使用',
+    requirement: '支持 macOS 13 及以上版本 · 支持 Apple 芯片和 Intel',
     demoLabel: 'Typeflux 演示',
     scenes: {
       agent: {

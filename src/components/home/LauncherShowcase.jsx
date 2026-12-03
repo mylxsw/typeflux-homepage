@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import Heading, { Reveal } from './Heading'
+import { useScrollAnimation } from '../../hooks/useScrollAnimation'
+import Heading from './Heading'
 import Icon from './Icon'
 import { ENTRANCES, LAUNCHER_CAPABILITIES, LAUNCHER_DEMOS, tabKeyIndex } from './homeModel'
 import { useAutoCycle, usePrefersReducedMotion } from './homeHooks'
@@ -12,7 +13,8 @@ const DEMO_INTERVAL = 5500
 export default function LauncherShowcase({ copy, ui, lang }) {
   const reduced = usePrefersReducedMotion()
   const [held, setHeld] = useState(false)
-  const [index, select] = useAutoCycle(LAUNCHER_DEMOS.length, { interval: DEMO_INTERVAL, paused: reduced || held })
+  const [stageRef, stageVisible] = useScrollAnimation()
+  const [index, select] = useAutoCycle(LAUNCHER_DEMOS.length, { interval: DEMO_INTERVAL, paused: !stageVisible || reduced || held })
   const tabRefs = useRef([])
   const active = LAUNCHER_DEMOS[index]
 
@@ -28,8 +30,9 @@ export default function LauncherShowcase({ copy, ui, lang }) {
     <section className={`${styles.section} ${styles.tinted}`} id="launcher" data-accent="launcher">
       <div className="container">
         <Heading badge={copy.badge} keys={launcherEntrance} title={copy.title} subtitle={copy.subtitle} />
-        <Reveal
-          className={styles.launcherStage}
+        <div
+          ref={stageRef}
+          className={`${styles.launcherStage} animate-hidden ${stageVisible ? 'animate-visible' : ''}`}
           onMouseEnter={() => setHeld(true)}
           onMouseLeave={() => setHeld(false)}
           onFocus={() => setHeld(true)}
@@ -59,7 +62,7 @@ export default function LauncherShowcase({ copy, ui, lang }) {
               <LauncherDemo id={active} ui={ui} placeholder={copy.placeholder} showLunar={lang.startsWith('zh')} />
             </div>
           </div>
-        </Reveal>
+        </div>
         <ul className={styles.featureGrid}>
           {LAUNCHER_CAPABILITIES.map(({ id, icon }) => (
             <li key={id} className={styles.capability}>

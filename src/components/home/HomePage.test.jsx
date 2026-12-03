@@ -2,6 +2,8 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage from './HomePage'
+import FormsGallery from './FormsGallery'
+import { Scenarios } from './Sections'
 import { HOME_COPY } from './homeCopy'
 import { LAUNCHER_DEMOS, TERMINAL_LINES } from './homeModel'
 import { mount } from '../account/testUtils'
@@ -13,9 +15,19 @@ globalThis.React = React
 const en = HOME_COPY.en
 let view
 let reducedMotion = false
+let revealLauncher
 
 class StubObserver {
-  observe() {}
+  constructor(callback) {
+    this.callback = callback
+  }
+
+  observe(node) {
+    if (node.querySelector('#launcher-demo')) {
+      revealLauncher = () => act(() => this.callback([{ isIntersecting: true }]))
+    }
+  }
+
   unobserve() {}
   disconnect() {}
 }
@@ -61,6 +73,7 @@ function keyEvent(node, type, value) {
 
 beforeEach(() => {
   reducedMotion = false
+  revealLauncher = null
   vi.useFakeTimers()
   vi.stubGlobal('IntersectionObserver', StubObserver)
   vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
@@ -78,15 +91,17 @@ afterEach(() => {
 })
 
 describe('HomePage', () => {
-  it('renders every section of the new information architecture without pricing', async () => {
+  it('renders the focused homepage sections in order without pricing', async () => {
     view = await mount(<HomePage />).render()
-    for (const id of ['features', 'agent', 'launcher', 'forms', 'voice', 'capture', 'clipboard', 'ring', 'more', 'custom', 'scenarios', 'privacy', 'faq', 'ios']) {
-      expect(view.container.querySelector(`#${id}`), id).toBeTruthy()
-    }
+    const sections = [...view.container.querySelector('main').children]
+    const sectionIds = sections.map((section) => section.id || section.querySelector('h1, #replaces-title, #ios')?.id)
+    expect(sectionIds).toEqual(['', 'replaces-title', 'launcher', 'ring', 'capture', 'clipboard', 'more', 'agent', 'custom', 'voice', 'privacy', 'faq', 'ios'])
     expect(view.container.querySelector('#pricing')).toBeNull()
     expect(view.text()).not.toMatch(/Pro plan|Pricing/)
     expect(view.container.querySelector('h1').textContent).toContain('one keystroke from done')
     expect(view.text()).toContain(en.replaces.title)
+    const categories = [...sections[1].querySelectorAll('li')].map((item) => item.textContent)
+    expect(categories).toEqual(['launcher', 'capture', 'recorder', 'clipboard', 'translator', 'chat', 'dictation'].map((id) => en.replaces.items[id]))
     expect(view.text()).toContain(en.ios.title)
     expect(view.text()).toContain(en.custom.demo.result)
     expect(view.find('a', en.closing.download).getAttribute('href')).toBe('/releases')
@@ -146,7 +161,7 @@ describe('HomePage', () => {
     view = await mount(<HomePage />).render()
     expect(view.container.querySelector('h1').textContent).toBe(HOME_COPY['zh-CN'].hero.title.replace('\n', ''))
     expect(view.text()).toContain(HOME_COPY['zh-CN'].ios.title)
-    expect(view.text()).toContain(HOME_COPY['zh-CN'].forms.capsule.notch.name)
+    expect(view.text()).toContain(HOME_COPY['zh-CN'].hero.subtitle)
     expect(view.find('a', HOME_COPY['zh-CN'].hero.download).getAttribute('href')).toBe('/zh-CN/releases')
   })
 
@@ -174,43 +189,46 @@ describe('HomePage', () => {
   it('switches hero scenes by click and keyboard', async () => {
     view = await mount(<HomePage />).render()
     const tabs = [...view.container.querySelectorAll('[role="tab"][id^="hero-tab-"]')]
-    expect(tabs).toHaveLength(4)
-    expect(scene().dataset.scene).toBe('agent')
-    expect(scene().textContent).toContain(en.agent.demo.answer)
+    expect(tabs.map((tab) => tab.dataset.accent)).toEqual(['launcher', 'ring', 'agent', 'voice'])
+    expect(scene().dataset.scene).toBe('launcher')
+    expect(scene().textContent).toContain(en.ui.apps.items[0])
     expect(scene().textContent).toContain(en.ui.desktop.clock)
 
     await view.click(tabs[1])
-    expect(scene().dataset.scene).toBe('launcher')
-    expect(scene().textContent).toContain(en.ui.apps.items[0])
+    expect(scene().dataset.scene).toBe('ring')
+    expect(scene().textContent).toContain(en.hero.scenes.ring.hint)
+    expect(scene().textContent).toContain(en.ui.ring.actionsCount)
     expect(tabs[1].getAttribute('aria-selected')).toBe('true')
     expect(tabs[1].tabIndex).toBe(0)
     expect(tabs[0].tabIndex).toBe(-1)
 
-    key(tabs[1], 'End')
-    expect(scene().dataset.scene).toBe('ring')
+    key(tabs[1], 'ArrowRight')
+    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().textContent).toContain(en.agent.demo.answer)
+
+    key(tabs[2], 'End')
+    expect(scene().dataset.scene).toBe('voice')
     expect(document.activeElement).toBe(tabs[3])
-    expect(scene().textContent).toContain(en.hero.scenes.ring.hint)
-    expect(scene().textContent).toContain(en.ui.ring.actionsCount)
 
     key(tabs[3], 'ArrowRight')
-    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().dataset.scene).toBe('launcher')
     key(tabs[0], 'Enter')
-    expect(scene().dataset.scene).toBe('agent')
+    expect(scene().dataset.scene).toBe('launcher')
   })
 
   it('autoplays scenes and pauses while the visitor interacts', async () => {
     view = await mount(<HomePage />).render()
     await advance(6000)
-    expect(scene().dataset.scene).toBe('launcher')
+    expect(scene().dataset.scene).toBe('ring')
 
-    const tab = view.container.querySelector('#hero-tab-launcher')
+    const tab = view.container.querySelector('#hero-tab-ring')
     act(() => tab.focus())
     await advance(20000)
-    expect(scene().dataset.scene).toBe('launcher')
+    expect(scene().dataset.scene).toBe('ring')
 
     act(() => tab.blur())
     await advance(6000)
-    expect(scene().dataset.scene).toBe('voice')
+    expect(scene().dataset.scene).toBe('agent')
   })
 
   it('types the voice demo next to the listening capsule', async () => {
@@ -231,21 +249,25 @@ describe('HomePage', () => {
   it('stays still when the visitor prefers reduced motion', async () => {
     reducedMotion = true
     view = await mount(<HomePage />).render()
+    revealLauncher()
     await advance(30000)
-    expect(scene().dataset.scene).toBe('agent')
-    expect(demo().dataset.demo).toBe('apps')
-    expect(demo().textContent).toContain(en.ui.apps.items[0])
+    expect(scene().dataset.scene).toBe('launcher')
+    expect(demo().dataset.demo).toBe('files')
+    expect(demo().textContent).toContain(en.ui.files.contentItem[0])
   })
 
   it('cycles launcher demos and lets visitors pick one', async () => {
     view = await mount(<HomePage />).render()
     const launcherTabs = [...view.container.querySelectorAll('#launcher [role="tab"]')]
     expect(launcherTabs.map((tab) => tab.textContent)).toEqual(LAUNCHER_DEMOS.map((id) => en.launcher.demos[id]))
-    expect(demo().dataset.demo).toBe('apps')
-
-    await advance(5500)
+    await advance(20000)
     expect(demo().dataset.demo).toBe('files')
     expect(demo().textContent).toContain(en.ui.files.contentItem[0])
+
+    revealLauncher()
+    await advance(5500)
+    expect(demo().dataset.demo).toBe('apps')
+    expect(demo().textContent).toContain(en.ui.apps.items[0])
 
     const pick = async (id) => {
       await view.click(launcherTabs[LAUNCHER_DEMOS.indexOf(id)])
@@ -291,7 +313,7 @@ describe('HomePage', () => {
   })
 
   it('switches the display forms between the voice capsule and the chat', async () => {
-    view = await mount(<HomePage />).render()
+    view = await mount(<FormsGallery copy={en.forms} ui={en.ui} agentDemo={en.agent.demo} />).render()
     const section = view.container.querySelector('#forms')
     const panel = () => section.querySelector('[role="tabpanel"]')
     const labels = () => [...panel().querySelectorAll('[data-variant]')].map((node) => node.getAttribute('aria-label'))
@@ -368,7 +390,7 @@ describe('HomePage', () => {
   })
 
   it('switches scenario tabs by click and keyboard', async () => {
-    view = await mount(<HomePage />).render()
+    view = await mount(<Scenarios copy={en.scenarios} />).render()
     const section = view.container.querySelector('#scenarios')
     const panel = () => section.querySelector('[role="tabpanel"]')
     expect(panel().textContent).toContain(en.scenarios.tabs.developer.steps[0])

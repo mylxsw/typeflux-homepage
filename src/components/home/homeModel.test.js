@@ -21,7 +21,7 @@ import {
 
 describe('entrances', () => {
   it('ships the app default shortcuts in a fixed order', () => {
-    expect(HERO_SCENES).toEqual(['agent', 'launcher', 'voice', 'ring'])
+    expect(HERO_SCENES).toEqual(['launcher', 'ring', 'agent', 'voice'])
     expect(ENTRANCES.find((e) => e.id === 'voice').keys).toEqual(['Fn'])
     expect(ENTRANCES.find((e) => e.id === 'launcher').keys).toEqual(['⌘', 'Space'])
     expect(ENTRANCES.find((e) => e.id === 'agent')).toMatchObject({ keys: ['⌘', 'Space'], then: '↩' })

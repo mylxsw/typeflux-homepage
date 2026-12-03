@@ -5,10 +5,10 @@ export default {
   hero: {
     eyebrow: 'Free & open source · for macOS',
     title: 'Your Mac,\none keystroke from done.',
-    subtitle: 'A full AI agent, a launcher that finds and runs anything, voice typing, screenshots and clipboard history. One app, one keystroke away, right where you are working.',
+    subtitle: 'Find files and run commands with Launcher. Flick the Ring for quick actions. Screenshots, screen recording, clipboard history, and translation are built in, with no sign-up required.',
     download: 'Download for Mac',
     source: 'Star on GitHub',
-    requirement: 'macOS 13+ · Apple silicon & Intel · works without an account',
+    requirement: 'macOS 13+ · Apple silicon & Intel',
     demoLabel: 'Typeflux demo',
     scenes: {
       agent: {

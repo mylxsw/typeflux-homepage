@@ -4,16 +4,16 @@
 // Default shortcuts as shipped by the macOS app. The agent is reached by asking
 // in the launcher and pressing Return, so it shares the launcher shortcut.
 export const ENTRANCES = [
-  { id: 'agent', keys: ['⌘', 'Space'], then: '↩', icon: 'sparkles' },
   { id: 'launcher', keys: ['⌘', 'Space'], icon: 'search' },
-  { id: 'voice', keys: ['Fn'], icon: 'mic' },
   { id: 'ring', keys: ['⌃', '⌥', 'Space'], icon: 'ring' },
+  { id: 'agent', keys: ['⌘', 'Space'], then: '↩', icon: 'sparkles' },
+  { id: 'voice', keys: ['Fn'], icon: 'mic' },
 ]
 
 export const HERO_SCENES = ENTRANCES.map((entrance) => entrance.id)
 
 // Product categories Typeflux covers, shown under the hero.
-export const REPLACES = ['dictation', 'launcher', 'chat', 'capture', 'recorder', 'clipboard', 'translator']
+export const REPLACES = ['launcher', 'capture', 'recorder', 'clipboard', 'translator', 'chat', 'dictation']
 
 // What the agent can do in a conversation (see Ask/AskLocalTools and the
 // Agent settings overview in the app).
@@ -42,7 +42,7 @@ export const FORMS = {
   chat: ['launcher', 'compact', 'quick', 'workspace'],
 }
 
-export const LAUNCHER_DEMOS = ['apps', 'files', 'cmd', 'translate', 'quickAsk', 'calendar', 'monitor', 'system']
+export const LAUNCHER_DEMOS = ['files', 'apps', 'cmd', 'translate', 'quickAsk', 'calendar', 'monitor', 'system']
 
 // Invented, privacy-safe data for the redrawn app interfaces.
 export const APP_ICONS = [

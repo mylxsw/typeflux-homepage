@@ -115,7 +115,7 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
   const currentLang = languages.find(l => l.code === lang) || languages[0]
 
   // The main features, shown under "Product".
-  const productLinks = ['agent', 'launcher', 'voice', 'capture', 'clipboard', 'ring', 'custom'].map((id) => ({
+  const productLinks = ['launcher', 'ring', 'capture', 'clipboard', 'agent', 'voice', 'custom'].map((id) => ({
     href: toHomeAnchor(`#${id}`),
     label: t(`nav.${id}`),
   }))
