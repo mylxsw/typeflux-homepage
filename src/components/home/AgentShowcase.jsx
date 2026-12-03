@@ -13,7 +13,7 @@ export default function AgentShowcase({ copy, ui }) {
   return (
     <section className={styles.section} id="agent" data-accent="agent">
       <div className="container">
-        <Heading badge={copy.badge} keys={agentEntrance} title={copy.title} subtitle={copy.subtitle} />
+        <Heading badge={copy.badge} keys={agentEntrance} title={copy.title} />
         <Reveal className={styles.wide}>
           <ChatWorkspace ui={ui} demo={copy.demo} />
         </Reveal>

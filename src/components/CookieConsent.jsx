@@ -47,7 +47,6 @@ export default function CookieConsent() {
     >
       <div className={styles.card}>
         <div className={styles.content}>
-          <p className={styles.eyebrow}>{t('cookie.eyebrow')}</p>
           <h2 className={styles.title}>{t('cookie.title')}</h2>
           <p className={styles.message}>{t('cookie.message')}</p>
           <a className={styles.inlineLink} href={localizedPath(lang, '/privacy')}>

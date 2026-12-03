@@ -111,7 +111,6 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie consent notice',
-      eyebrow: 'Privacy Choices',
       title: 'Choose your cookies',
       message: 'We use cookies to keep the site working and understand usage.',
       learnMore: 'Learn more in our Privacy Policy',
@@ -278,7 +277,6 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie 同意提示',
-      eyebrow: '隐私选项',
       title: '选择 Cookie 设置',
       message: '使用 Cookie 维持运行并了解访问情况。',
       learnMore: '在隐私政策中了解更多',
@@ -443,7 +441,6 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie 同意提示',
-      eyebrow: '隱私選項',
       title: '選擇 Cookie 設定',
       message: '我們使用 Cookie 維持網站運作並了解使用情況。',
       learnMore: '在隱私政策中了解更多',
@@ -608,7 +605,6 @@ const translations = {
     },
     cookie: {
       bannerLabel: 'Cookie 同意のお知らせ',
-      eyebrow: 'プライバシー設定',
       title: 'Cookie を選択してください',
       message: 'サイトの運営と利用状況の把握に Cookie を使います。',
       learnMore: 'プライバシーポリシーを見る',
@@ -773,7 +769,6 @@ const translations = {
     },
     cookie: {
       bannerLabel: '쿠키 동의 안내',
-      eyebrow: '개인정보 선택',
       title: '쿠키 설정을 선택해 주세요',
       message: '사이트 운영과 이용 현황 파악에 쿠키를 사용합니다.',
       learnMore: '개인정보 처리방침에서 자세히 보기',

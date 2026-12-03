@@ -1,15 +1,14 @@
 export default {
   hero: {
-    eyebrow: '無料・オープンソース · macOS アプリ',
+    eyebrow: '無料・オープンソース · Mac 向け',
     title: 'ワンキーで、\nMac の作業が楽に',
-    subtitle: 'ランチャーでファイル検索やコマンド実行、リングからツールを起動。画面キャプチャ、クリップボード履歴、AI も内蔵。',
     download: 'Mac 版をダウンロード',
     source: 'GitHub でスター',
     requirement: 'macOS 13 以降 · Apple シリコン／Intel',
     demoLabel: 'Typeflux デモ',
     scenes: {
       agent: {
-        label: 'AI エージェント',
+        label: 'AI アシスタント',
       },
       launcher: {
         label: 'ランチャー',
@@ -40,7 +39,7 @@ export default {
     title: 'キー、マウス、声で。',
     items: {
       agent: {
-        name: 'AI エージェント',
+        name: 'AI アシスタント',
         desc: '調べもの、ファイル編集、コマンド実行を任せる。',
       },
       launcher: {
@@ -56,12 +55,10 @@ export default {
         desc: 'ポインタのそばで開き、使う項目に向けて離す。',
       },
     },
-    more: '詳しく見る',
   },
   agent: {
-    badge: 'AI エージェント',
-    title: '本当に仕事を片づけてくれる AI エージェント',
-    subtitle: '調べもの、ファイル編集、コマンド実行、アプリ操作まで任せられます。',
+    badge: 'AI アシスタント',
+    title: '作業まで任せられる',
     capabilities: {
       chat: {
         title: '会話',
@@ -76,8 +73,8 @@ export default {
         desc: 'サイドバーで閲覧・フォーム入力',
       },
       files: {
-        title: 'あなたのファイル',
-        desc: '許可したフォルダの読み書き',
+        title: '自分のファイル',
+        desc: '許可したフォルダだけを読み書き',
       },
       commands: {
         title: 'コマンド実行',
@@ -92,24 +89,24 @@ export default {
         desc: 'プロジェクトを直してプレビュー',
       },
       images: {
-        title: '画像生成',
-        desc: '好みの画像生成サービスに接続',
+        title: '画像を作る',
+        desc: '好みの画像生成サービスを使える',
       },
       memory: {
         title: 'メモリとノート',
         desc: '好みを記憶し、回答をノートに保存',
       },
       skills: {
-        title: 'Skills',
-        desc: 'GitHub からスキルを追加',
+        title: 'スキルを追加',
+        desc: 'GitHub からすぐ使えるスキルを追加',
       },
       mcp: {
-        title: 'MCP',
-        desc: '外部ツールやデータに接続',
+        title: '外部ツール',
+        desc: 'ほかのツールやデータをつなぐ',
       },
       models: {
-        title: 'どのモデルでも',
-        desc: 'Cloud、自前の API、Ollama',
+        title: 'モデルを選ぶ',
+        desc: 'クラウド、自分のキー、ローカルモデル',
       },
     },
     examplesTitle: 'こんなふうに聞いてみて',
@@ -125,15 +122,15 @@ export default {
     modes: {
       strict: {
         name: '毎回確認',
-        desc: 'ツールを使うたびに確認',
+        desc: '操作のたびに確認',
       },
       standard: {
         name: '標準',
-        desc: '読み取りは自動、変更前は確認',
+        desc: '読み取りは自動、変更前に確認',
       },
       auto: {
         name: '全自動',
-        desc: '任せたい作業を自動で実行',
+        desc: '任せた作業を自動で完了',
       },
     },
     demo: {
@@ -154,21 +151,20 @@ export default {
       ],
       approve: '許可',
       answer: '202 ファイルを 5 つのフォルダに整理しました。インストーラ 12 個の削除はあなたの確認待ちです。',
-      agentLabel: 'Typeflux Agent',
+      agentLabel: 'Typeflux AI アシスタント',
     },
   },
   launcher: {
     badge: 'ランチャー',
     title: '数文字打って、探す・実行する',
-    subtitle: 'アプリや書類を探す、コマンドを実行する、⌘↩ で AI に質問する。',
     capabilities: {
       files: {
         title: 'すべてのファイル',
-        desc: 'ピンインやパスでも検索',
+        desc: '名前、ピンイン、フォルダで探す',
       },
       content: {
         title: '書類の中身',
-        desc: 'PDF などの本文検索（Apple シリコン）',
+        desc: 'PDF やノートの本文を検索',
       },
       commands: {
         title: 'どんなコマンドも',
@@ -218,37 +214,29 @@ export default {
     capsule: {
       bottom: {
         name: '下部カプセル',
-        desc: '視線を下げて入力状態を確認',
       },
       orb: {
         name: 'オーブカプセル',
-        desc: '声に反応し、カーソルを重ねると操作表示',
       },
       corner: {
         name: 'コーナーカード',
-        desc: '画面の隅でリアルタイムに文字表示',
       },
       notch: {
         name: 'ノッチアイランド',
-        desc: 'MacBook のノッチに沿って開く',
       },
     },
     chat: {
       launcher: {
         name: 'フルランチャー',
-        desc: '中央または前回の位置に表示',
       },
       compact: {
         name: '検索バー',
-        desc: '入力するまでは一行だけ',
       },
       quick: {
         name: 'クイック回答',
-        desc: 'ランチャー内に回答を表示',
       },
       workspace: {
         name: 'ワークスペース',
-        desc: '履歴、ウェブ、ファイルを一画面で',
       },
     },
     sample: {
@@ -258,7 +246,7 @@ export default {
   voice: {
     badge: '音声入力',
     title: '考えるスピードで、どのアプリにも入力',
-    subtitle: 'Fn を押しながら話し、離すとカーソル位置に入力。',
+    subtitle: '押しながら話し、離すとカーソル位置に入力。',
     points: [
       {
         title: 'どのアプリでも',
@@ -273,22 +261,8 @@ export default {
         desc: 'メールやチャットごとに文体とキーを設定',
       },
       {
-        title: 'ローカルとクラウド',
-        desc: 'Whisper や SenseVoice はオフライン対応',
-      },
-    ],
-    stats: [
-      {
-        value: '~200',
-        label: '語 / 分',
-      },
-      {
-        value: '60+',
-        label: '言語',
-      },
-      {
-        value: '100%',
-        label: 'オフライン対応',
+        title: 'オフライン対応',
+        desc: 'オフラインでも使え、クラウドなら 60 以上の言語に対応',
       },
     ],
     demo: {
@@ -301,7 +275,6 @@ export default {
   capture: {
     badge: 'スクリーンショット',
     title: 'スクリーンショットも画面録画も',
-    subtitle: '範囲や長いページを撮影し、画面を GIF に。文字認識、目隠し、AI への質問も。',
     modes: {
       region: {
         name: '範囲',
@@ -330,7 +303,6 @@ export default {
   clipboard: {
     badge: 'クリップボード',
     title: 'コピーしたものがすぐ見つかる。',
-    subtitle: '{shortcut} で開き、リストとカード棚を切り替えられます。',
     points: [
       {
         title: '保存期間を選ぶ',
@@ -345,8 +317,6 @@ export default {
         desc: 'よく使う住所や返信をすぐ呼び出し',
       },
     ],
-    retentionTitle: '履歴の保存期間',
-    retention: ['1 日', '1 週間', '1 か月', '1 年', '無期限'],
     cards: {
       text: {
         kind: 'テキスト',
@@ -379,8 +349,8 @@ export default {
   ring: {
     badge: 'リング',
     title: 'ポインタのすぐそばにアクションリング',
-    subtitle: 'ポインタのそばに最大 8 項目を表示。使うアプリに合わせて切り替わります。',
-    tryTitle: '下のデスクトップを長押し',
+    subtitle: '使っているアプリに合わせて、よく使う操作が切り替わります。',
+    tryTitle: '下の画面を長押しし、使いたい項目に向けて離してみよう',
     centerTitle: 'Typeflux',
     ran: '「{action}」を実行しました',
     actions: {
@@ -391,13 +361,7 @@ export default {
       screenshotText: '画面の文字を取得',
       clipboard: 'クリップボード履歴',
     },
-    label: 'リングのデモ。押したままにするとポインタの位置にリングが開きます。',
-    steps: [
-      ['長押し', 'で開く（下の画面かスペースキー）'],
-      ['移動', 'して使う項目を選ぶ'],
-      ['離す', 'と実行。中央に戻すとキャンセル'],
-      ['軽く押す', 'と開いたまま。1–6 で選ぶ'],
-    ],
+    label: 'リングのデモ。スペースキーで開き、矢印キーと Enter で選択。数字キーの 1〜6 でも実行でき、Esc で閉じます。',
     holding: '押しています…',
     effects: {
       dictation: 'カーソル位置で音声入力を開始',
@@ -439,7 +403,7 @@ export default {
       },
       notebook: {
         name: 'ノート',
-        desc: '会話や抜粋を Markdown で保存',
+        desc: '会話や抜粋をノートに保存',
       },
       emoji: {
         name: '絵文字',
@@ -453,24 +417,23 @@ export default {
   },
   custom: {
     badge: 'カスタマイズ',
-    title: '欲しい機能がない？1 分で作れます。',
-    subtitle: 'AI にツール作りを頼むか、自分のスクリプトでランチャーを拡張できます。',
+    title: '欲しいツールを追加',
     items: {
       aiBuild: {
         title: 'AI に作らせる',
         desc: '要望を伝え、試してから追加',
       },
       workflows: {
-        title: 'どの言語でもワークフロー',
-        desc: 'Python、Node、Shell をキーワードで実行',
+        title: 'スクリプトをツールに',
+        desc: 'Python、Node、Shell が使えます',
       },
       gallery: {
         title: 'すぐ使えるワークフロー 18 個',
         desc: '時刻変換や QR コード作成を追加',
       },
       alfred: {
-        title: 'Alfred 互換の出力',
-        desc: 'Script Filter の出力をそのまま利用',
+        title: 'Alfred に対応',
+        desc: '今あるワークフローを使えます',
       },
       aiCommands: {
         title: '自分だけの AI コマンド',
@@ -481,17 +444,17 @@ export default {
         desc: '好きなキーワードに共通ショートカット',
       },
       skills: {
-        title: 'エージェントのスキル',
-        desc: 'GitHub からタスク用スキルを追加',
+        title: 'スキルを追加',
+        desc: 'GitHub からすぐ使えるスキルを追加',
       },
       mcp: {
-        title: 'MCP サーバー',
-        desc: '自分のツールやデータを接続',
+        title: '外部ツールをつなぐ',
+        desc: 'いつものサービスやデータを利用',
       },
     },
     demo: {
       user: 'ツールを作って：ts と Unix タイムスタンプを入力したら日付を表示して。',
-      steps: ['Python でワークフロー「ts」を作成', '1760000000 でテスト済み', '保存できます'],
+      steps: ['ワークフロー「ts」ができました', '動作確認済み', 'ランチャーに追加できます'],
       result: 'ts 1760000000 → 2025-10-09 17:53:20（日本時間）',
       save: 'ランチャーに保存',
     },
@@ -539,31 +502,30 @@ export default {
   },
   privacy: {
     title: '高機能でも、主導権はあなたに',
-    subtitle: '処理先、ファイルのアクセス範囲、操作の許可を設定できます。',
     items: [
       {
         title: '端末内の音声認識',
-        desc: 'オフライン認識なら音声は Mac の中だけ。',
+        desc: 'オフライン認識なら、音声は Mac の中だけ。',
       },
       {
         title: '自分のモデル',
-        desc: 'OpenAI 互換 API、Anthropic、Ollama などに対応。',
+        desc: '自分のモデルやローカルサービスを使えます。',
       },
       {
         title: 'プライベートな会話',
-        desc: 'プライベートな会話履歴はこの Mac に保存。',
+        desc: 'プライベートな会話の履歴は Mac に残ります。',
       },
       {
         title: '操作の許可',
-        desc: 'フォルダを許可し、標準では変更前に確認。',
+        desc: 'フォルダは自分で許可し、標準では変更前に確認します。',
       },
       {
         title: 'クラウド処理',
-        desc: 'クラウドの処理は選んだサービスが担当。',
+        desc: 'クラウドを使うときは、選んだサービスが内容を処理します。',
       },
       {
         title: 'オープンソース',
-        desc: 'AGPL-3.0 で公開。誰でもコードを確認できます。',
+        desc: 'コードはすべて公開。いつでも確認できます。',
       },
     ],
   },
@@ -574,7 +536,6 @@ export default {
   },
   closing: {
     title: 'ワンキーで、用事を片づけよう',
-    subtitle: 'ファイルを探す、リングを使う、長いページを撮る。AI に頼むのもすぐ。',
     download: 'Typeflux を無料ダウンロード',
     github: 'GitHub でスター',
   },

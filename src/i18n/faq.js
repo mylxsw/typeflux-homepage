@@ -8,7 +8,6 @@ export const FAQ_GROUP_IDS = ['basics', 'agent', 'voice', 'privacy', 'compare']
 export const FAQ_COPY = {
   en: {
     title: 'Frequently asked questions',
-    subtitle: 'What Typeflux does, where data goes, and how it compares.',
     jump: 'Topics',
     help: {
       title: 'Still have a question?',
@@ -22,7 +21,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'What is Typeflux?',
-            a: 'Typeflux is a free, open-source Mac app with an AI agent, Launcher, voice input, a ring of actions at your pointer, screenshots, recording, clipboard history, translation and a calendar. Open them with shortcuts.',
+            a: 'Typeflux is a free, open-source Mac app with an AI assistant, Launcher, voice input, a ring of actions at your pointer, screenshots, recording, clipboard history, translation and a calendar. Open them with shortcuts.',
           },
           {
             q: 'Is Typeflux free to use?',
@@ -40,11 +39,11 @@ export const FAQ_COPY = {
       },
       {
         id: 'agent',
-        title: 'AI agent and launcher',
+        title: 'AI assistant and launcher',
         items: [
           {
-            q: 'Can the AI agent change things on my Mac without asking?',
-            a: 'By default the agent reads approved folders and asks before editing files, running commands or operating apps. Per chat, choose approval every time or full auto.',
+            q: 'Can the AI assistant change things on my Mac without asking?',
+            a: 'By default the assistant reads approved folders and asks before editing files, running commands or operating apps. Per chat, choose approval every time or full auto.',
           },
           {
             q: 'Which AI models can I use?',
@@ -52,7 +51,7 @@ export const FAQ_COPY = {
           },
           {
             q: 'Can I add my own tools and workflows?',
-            a: 'Ask the agent to build a tool, or write Python, Node or Shell workflows. Alfred Script Filter output, GitHub Skills, MCP and global shortcuts are supported.',
+            a: 'Ask the assistant to build a tool, or write Python, Node or Shell workflows. Workflows can use Alfred’s script output format. You can add skills from GitHub, connect external tools, and set global shortcuts.',
           },
         ],
       },
@@ -98,7 +97,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Does Typeflux replace Raycast or Alfred?',
-            a: 'Launcher finds apps, files and browser tabs, runs commands and accepts Alfred Script Filter workflows. An AI agent is built in, and you can use both apps side by side.',
+            a: 'Launcher finds apps, files and browser tabs, runs commands and runs compatible Alfred workflows. It includes an AI assistant and works alongside either app.',
           },
           {
             q: 'Is Typeflux a free alternative to Wispr Flow, SuperWhisper or Typeless?',
@@ -110,7 +109,7 @@ export const FAQ_COPY = {
           },
           {
             q: 'How is Typeflux different from the ChatGPT or Claude desktop apps?',
-            a: 'Pick your own model, including local ones. Open the agent from Launcher and let it edit files, run commands, operate apps or browse within the permissions you grant.',
+            a: 'Pick your own model, including local ones. Open the assistant from Launcher and let it edit files, run commands, operate apps or browse within the permissions you grant.',
           },
           {
             q: 'Do I still need CleanShot X, Paste or Maccy?',
@@ -122,7 +121,6 @@ export const FAQ_COPY = {
   },
   'zh-CN': {
     title: '常见问题',
-    subtitle: '功能、数据处理与常用应用对比。',
     jump: '分类',
     help: {
       title: '还有其他问题？',
@@ -166,7 +164,7 @@ export const FAQ_COPY = {
           },
           {
             q: '可以添加自己的工具和工作流吗？',
-            a: '可请助手编写、测试并添加工具，或用 Python、Node、Shell 写工作流。支持 Alfred Script Filter、GitHub 技能、MCP 与全局快捷键。',
+            a: '可请助手编写、测试并添加工具，或用 Python、Node、Shell 写工作流。兼容 Alfred 的脚本输出，也能添加 GitHub 技能、连接外部工具和设置全局快捷键。',
           },
         ],
       },
@@ -202,7 +200,7 @@ export const FAQ_COPY = {
           },
           {
             q: '我的对话和剪贴板历史保存在哪里？',
-            a: '剪贴板历史存入 Mac 的本地数据库，保留期从一天到永久。每次对话可单独选择 Typeflux Cloud，或使用自有模型并将私密对话记录留在本机。',
+            a: '剪贴板历史保存在本机，保留期从一天到永久。每次对话可单独选择 Typeflux Cloud，或使用自有模型并将私密对话记录留在本机。',
           },
         ],
       },
@@ -212,7 +210,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux 能替代 Raycast 或 Alfred 吗？',
-            a: '超级搜索按关键词找应用、文件正文、浏览器标签与书签，也能运行命令、翻译和计算。工作流兼容 Alfred Script Filter，AI 助手内置，可和 Raycast 或 Alfred 同时使用。',
+            a: '超级搜索按关键词找应用、文件正文、浏览器标签与书签，也能运行命令、翻译和计算。可复用兼容的 Alfred 工作流，AI 助手内置，可和 Raycast 或 Alfred 同时使用。',
           },
           {
             q: 'Typeflux 可以作为 Wispr Flow、SuperWhisper 或 Typeless 的免费替代品吗？',
@@ -224,7 +222,7 @@ export const FAQ_COPY = {
           },
           {
             q: 'Typeflux 和 ChatGPT、Claude 的桌面应用有什么区别？',
-            a: 'Typeflux 支持自选模型（含本地模型）。从超级搜索框打开 Agent 后，可在授权范围内读写文件、跑命令、操作应用和浏览网页。',
+            a: 'Typeflux 支持自选模型（含本地模型）。从超级搜索框打开 AI 助手后，可在授权范围内读写文件、跑命令、操作应用和浏览网页。',
           },
           {
             q: '有了 Typeflux，还需要 CleanShot X、Paste 或 Maccy 吗？',
@@ -236,7 +234,6 @@ export const FAQ_COPY = {
   },
   'zh-TW': {
     title: '常見問題',
-    subtitle: 'Typeflux 功能、資料處理與 App 比較。',
     jump: '分類',
     help: {
       title: '還有其他問題？',
@@ -268,10 +265,10 @@ export const FAQ_COPY = {
       },
       {
         id: 'agent',
-        title: 'AI Agent 與超級搜尋',
+        title: 'AI 助理與超級搜尋',
         items: [
           {
-            q: 'AI Agent 會不會未經允許就改動我的 Mac？',
+            q: 'AI 助理會不會未經允許就改動我的 Mac？',
             a: '預設會自動讀取授權資料夾，修改檔案、執行指令或操作 App 之前會先問。也可為各段對話選擇每步確認或全自動。',
           },
           {
@@ -280,7 +277,7 @@ export const FAQ_COPY = {
           },
           {
             q: '可以加入自己的工具和工作流程嗎？',
-            a: '可請 AI 寫工具，或用 Python、Node、Shell 寫工作流程。支援 Alfred Script Filter、GitHub 技能、MCP 與全域快捷鍵。',
+            a: '可請 AI 寫工具，或用 Python、Node、Shell 寫工作流程。相容 Alfred 的指令稿輸出，也支援 GitHub 技能、外部工具與全域快捷鍵。',
           },
         ],
       },
@@ -326,7 +323,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux 能取代 Raycast 或 Alfred 嗎？',
-            a: '超級搜尋可找 App、檔案與分頁、下指令和計算，相容 Alfred Script Filter 並內建 AI 助理，也能和 Raycast 或 Alfred 並用。',
+            a: '超級搜尋可找 App、檔案與分頁、下指令和計算，內建 AI 助理，可沿用相容的 Alfred 工作流程，也能和 Raycast 或 Alfred 並用。',
           },
           {
             q: 'Typeflux 可以作為 Wispr Flow、SuperWhisper 或 Typeless 的免費替代品嗎？',
@@ -350,7 +347,6 @@ export const FAQ_COPY = {
   },
   ja: {
     title: 'よくある質問',
-    subtitle: '機能とデータの扱い、ほかの Mac アプリとの違い。',
     jump: 'トピック',
     help: {
       title: 'ほかに質問がありますか？',
@@ -364,7 +360,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux とは何ですか？',
-            a: 'Typeflux は無料でオープンソースの Mac アプリです。AI エージェント、ランチャー、音声入力、ポインタのそばに開くリングに加え、画面撮影・録画、クリップボード履歴、翻訳、カレンダーが使えます。',
+            a: 'Typeflux は無料でオープンソースの Mac アプリです。AI アシスタント、ランチャー、音声入力、ポインタのそばに開くリングに加え、画面撮影・録画、クリップボード履歴、翻訳、カレンダーが使えます。',
           },
           {
             q: 'Typeflux は無料ですか？',
@@ -382,10 +378,10 @@ export const FAQ_COPY = {
       },
       {
         id: 'agent',
-        title: 'AI エージェントとランチャー',
+        title: 'AI アシスタントとランチャー',
         items: [
           {
-            q: 'AI エージェントが許可なく Mac を変更することはありますか？',
+            q: 'AI アシスタントが許可なく Mac を変更することはありますか？',
             a: '標準では許可したフォルダの読み取りは自動で、ファイルの変更、コマンド実行、アプリ操作の前に確認します。会話ごとに毎回確認や全自動に切り替えられます。',
           },
           {
@@ -394,7 +390,7 @@ export const FAQ_COPY = {
           },
           {
             q: '自分のツールやワークフローを追加できますか？',
-            a: 'AI に作成とテストを頼んでランチャーに追加するか、Python、Node、Shell で書けます。Alfred Script Filter、GitHub のスキル、MCP、共通ショートカットにも対応します。',
+            a: 'AI に作成とテストを頼んでランチャーに追加するか、Python、Node、Shell で書けます。Alfred のスクリプト出力を使えます。GitHub のスキル、外部ツール、共通ショートカットにも対応します。',
           },
         ],
       },
@@ -440,7 +436,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux は Raycast や Alfred の代わりになりますか？',
-            a: 'ランチャーでアプリや書類の本文、タブやブックマークを探し、翻訳・計算・コマンド実行ができます。Alfred Script Filter に対応し、AI エージェントも内蔵。既存のアプリと併用できます。',
+            a: 'ランチャーでアプリや書類の本文、タブやブックマークを探し、翻訳・計算・コマンド実行ができます。互換性のある Alfred ワークフローも使え、AI アシスタントも内蔵。既存のアプリと併用できます。',
           },
           {
             q: 'Typeflux は Wispr Flow、SuperWhisper、Typeless の無料の代替になりますか？',
@@ -452,7 +448,7 @@ export const FAQ_COPY = {
           },
           {
             q: 'ChatGPT や Claude のデスクトップアプリとはどう違いますか？',
-            a: 'ローカルを含むモデルを自由に選べます。ランチャーから AI エージェントを開けば、許可した範囲でファイルの読み書き、コマンド実行、アプリ操作、ウェブ閲覧を任せられます。',
+            a: 'ローカルを含むモデルを自由に選べます。ランチャーから AI アシスタントを開けば、許可した範囲でファイルの読み書き、コマンド実行、アプリ操作、ウェブ閲覧を任せられます。',
           },
           {
             q: 'CleanShot X、Paste、Maccy はまだ必要ですか？',
@@ -464,7 +460,6 @@ export const FAQ_COPY = {
   },
   ko: {
     title: '자주 묻는 질문',
-    subtitle: 'Typeflux 기능, 데이터 처리, 다른 앱과의 차이.',
     jump: '주제',
     help: {
       title: '다른 질문이 있으신가요?',
@@ -478,7 +473,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux는 무엇인가요?',
-            a: 'Typeflux는 무료 오픈 소스 Mac 앱입니다. AI 에이전트, 런처, 음성 입력, 포인터 옆의 동작 링, 화면 캡처와 녹화, 클립보드 기록, 번역, 캘린더를 제공합니다.',
+            a: 'Typeflux는 무료 오픈 소스 Mac 앱입니다. AI 비서, 런처, 음성 입력, 포인터 옆의 동작 링, 화면 캡처와 녹화, 클립보드 기록, 번역, 캘린더를 제공합니다.',
           },
           {
             q: 'Typeflux는 무료인가요?',
@@ -496,10 +491,10 @@ export const FAQ_COPY = {
       },
       {
         id: 'agent',
-        title: 'AI 에이전트와 런처',
+        title: 'AI 비서와 런처',
         items: [
           {
-            q: 'AI 에이전트가 허락 없이 Mac을 변경할 수 있나요?',
+            q: 'AI 비서가 허락 없이 Mac을 변경할 수 있나요?',
             a: '기본 모드에서는 허용한 폴더를 자동으로 읽고, 파일 수정·명령 실행·앱 조작 전에 확인합니다. 대화마다 매번 확인이나 완전 자동을 고를 수 있습니다.',
           },
           {
@@ -508,7 +503,7 @@ export const FAQ_COPY = {
           },
           {
             q: '나만의 도구와 워크플로를 추가할 수 있나요?',
-            a: 'AI에 제작을 맡기거나 Python, Node, Shell로 작성하세요. Alfred Script Filter, GitHub 스킬, MCP, 전역 단축키도 지원합니다.',
+            a: 'AI에 제작을 맡기거나 Python, Node, Shell로 작성하세요. Alfred 스크립트 출력을 지원하며, GitHub 스킬과 외부 도구를 추가하고 전역 단축키를 설정할 수 있습니다.',
           },
         ],
       },
@@ -554,7 +549,7 @@ export const FAQ_COPY = {
         items: [
           {
             q: 'Typeflux가 Raycast나 Alfred를 대신할 수 있나요?',
-            a: '런처로 앱, 파일, 탭을 찾고 명령을 실행하세요. Alfred Script Filter를 지원하고 AI 에이전트가 내장되어 있으며, 다른 앱과 함께 쓸 수 있습니다.',
+            a: '런처로 앱, 파일, 탭을 찾고 명령을 실행하세요. 호환되는 Alfred 워크플로를 쓸 수 있고 AI 비서가 내장되어 있으며, 다른 앱과 함께 쓸 수 있습니다.',
           },
           {
             q: 'Typeflux는 Wispr Flow, SuperWhisper, Typeless의 무료 대안인가요?',

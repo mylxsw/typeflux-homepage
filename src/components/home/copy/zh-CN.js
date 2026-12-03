@@ -2,7 +2,6 @@ export default {
   hero: {
     eyebrow: '开源免费 · 为 Mac 打造',
     title: '从超级搜索框开始，\n搞定 Mac 上的日常工作。',
-    subtitle: '用超级搜索找文件、跑命令，用圆环调工具；内置截图录屏、剪贴板与 AI 助手。',
     download: '下载 Mac 版',
     source: '查看源码',
     requirement: 'macOS 13+ · Apple 芯片与 Intel',
@@ -32,7 +31,7 @@ export default {
       chat: 'AI 助手',
       capture: '截图',
       recorder: '录屏',
-      clipboard: '剪贴板历史',
+      clipboard: '剪贴板',
       translator: '翻译',
     },
   },
@@ -56,12 +55,10 @@ export default {
         desc: '鼠标旁选操作，一划执行。',
       },
     },
-    more: '了解更多',
   },
   agent: {
-    badge: 'AI 助手（Agent）',
+    badge: 'AI 助手',
     title: '能聊，也能动手做。',
-    subtitle: '查资料、改文件、跑命令、操作应用，直接把事办完。',
     capabilities: {
       chat: {
         title: '对话',
@@ -77,7 +74,7 @@ export default {
       },
       files: {
         title: '你的文件',
-        desc: '读写授权文件夹',
+        desc: '只读写你允许的文件夹',
       },
       commands: {
         title: '执行命令',
@@ -93,23 +90,23 @@ export default {
       },
       images: {
         title: '生成图片',
-        desc: '接入自定义生图服务',
+        desc: '可用你自己的图片生成服务',
       },
       memory: {
         title: '记忆与笔记',
         desc: '记住偏好，回答存笔记',
       },
       skills: {
-        title: '技能（Skills）',
-        desc: '从 GitHub 安装技能',
+        title: '扩展技能',
+        desc: '从 GitHub 安装现成玩法',
       },
       mcp: {
-        title: '连接外部工具（MCP）',
-        desc: '连接外部工具与数据',
+        title: '外部工具',
+        desc: '接入第三方工具和数据',
       },
       models: {
-        title: '选择模型',
-        desc: 'Cloud、自有 API 或 Ollama',
+        title: '自由选模型',
+        desc: '云端、自有密钥或本地模型',
       },
     },
     examplesTitle: '试着这样问',
@@ -125,15 +122,15 @@ export default {
     modes: {
       strict: {
         name: '每步都问',
-        desc: '每次调用前先确认',
+        desc: '每次动手前先问你',
       },
       standard: {
         name: '标准',
-        desc: '读取自动，改动前确认',
+        desc: '查看自动，改动前先问你',
       },
       auto: {
         name: '全自动',
-        desc: '信任任务自动执行',
+        desc: '信任的任务自动完成',
       },
     },
     demo: {
@@ -160,19 +157,18 @@ export default {
   launcher: {
     badge: '超级搜索',
     title: '想找什么、做什么，敲几个字。',
-    subtitle: '找应用、搜文档正文、跑命令，按 ⌘↩ 问 AI。',
     capabilities: {
       files: {
         title: '查找文件',
-        desc: '支持拼音与路径匹配',
+        desc: '按名字、拼音或目录秒找',
       },
       content: {
         title: '文档内容',
-        desc: '搜 PDF 等正文（Apple 芯片）',
+        desc: '直接搜 PDF 和笔记正文',
       },
       commands: {
         title: '运行命令',
-        desc: '用悬浮终端或 iTerm',
+        desc: '内置终端直跑，也支持 iTerm',
       },
       ask: {
         title: '一键问 AI',
@@ -218,37 +214,29 @@ export default {
     capsule: {
       bottom: {
         name: '底部胶囊',
-        desc: '底部中央，随时看状态',
       },
       orb: {
         name: '光球胶囊',
-        desc: '随声律动，悬停显按钮',
       },
       corner: {
         name: '顶角卡片',
-        desc: '顶角浮现，实时出字',
       },
       notch: {
         name: '刘海岛',
-        desc: '贴合 MacBook 刘海展开',
       },
     },
     chat: {
       launcher: {
         name: '完整模式',
-        desc: '居中或记住上次位置',
       },
       compact: {
         name: '简约模式',
-        desc: '输入前只占一行',
       },
       quick: {
         name: '快速回答',
-        desc: '结果就地显示，不切窗',
       },
       workspace: {
         name: '工作区',
-        desc: '同窗看历史、网页与文件',
       },
     },
     sample: {
@@ -258,7 +246,7 @@ export default {
   voice: {
     badge: '语音输入',
     title: '懒得打字，就直接说。',
-    subtitle: '按住 Fn 说话，松开后文字落在光标处。',
+    subtitle: '按住说话，松开后文字落在光标处。',
     points: [
       {
         title: '全应用通用',
@@ -273,22 +261,8 @@ export default {
         desc: '邮件、聊天各配语气与快捷键',
       },
       {
-        title: '本地与云端',
-        desc: '离线跑 Whisper 或 SenseVoice',
-      },
-    ],
-    stats: [
-      {
-        value: '按住说话',
-        label: '语音输入',
-      },
-      {
-        value: '60+',
-        label: '云端识别语言',
-      },
-      {
-        value: '支持离线',
-        label: '本地语音识别',
+        title: '支持离线',
+        desc: '断网也能识别，云端支持 60 多种语言',
       },
     ],
     demo: {
@@ -301,7 +275,6 @@ export default {
   capture: {
     badge: '截图录屏',
     title: '截图、截长图、录屏，都在这里。',
-    subtitle: '框选、截长图、录屏转 GIF，截完直接取字、打码或问 AI。',
     modes: {
       region: {
         name: '框选截图',
@@ -330,7 +303,6 @@ export default {
   clipboard: {
     badge: '剪贴板',
     title: '复制过的，随时找回。',
-    subtitle: '按 {shortcut} 呼出，列表与卡片架随时切换。',
     points: [
       {
         title: '保留期自定',
@@ -345,8 +317,6 @@ export default {
         desc: '常备地址与回复，随取随用',
       },
     ],
-    retentionTitle: '历史保留',
-    retention: ['1 天', '1 周', '1 个月', '1 年', '永久'],
     cards: {
       text: {
         kind: '文本',
@@ -379,8 +349,8 @@ export default {
   ring: {
     badge: '圆环',
     title: '鼠标在哪，操作就在哪',
-    subtitle: '鼠标旁呼出，最多 8 项，可按当前应用自动切换。',
-    tryTitle: '按住下方桌面试试',
+    subtitle: '按当前应用自动切换常用操作。',
+    tryTitle: '按住下方桌面划向目标，松开试试',
     centerTitle: 'Typeflux',
     ran: '已执行「{action}」',
     actions: {
@@ -391,13 +361,7 @@ export default {
       screenshotText: '截图取字',
       clipboard: '剪贴板历史',
     },
-    label: '圆环演示。按住即可在指针处打开圆环。',
-    steps: [
-      ['按住', '桌面任意处或空格呼出'],
-      ['划向', '目标扇区即高亮'],
-      ['松开', '执行；移回圆心取消'],
-      ['轻点', '保持展开，1–6 键直选'],
-    ],
+    label: '圆环演示。按空格打开，用方向键和回车选择，或按 1–6 直接执行。按 Esc 关闭。',
     holding: '按住中…',
     effects: {
       dictation: '在光标处开始语音输入',
@@ -439,7 +403,7 @@ export default {
       },
       notebook: {
         name: '笔记本',
-        desc: '对话与摘录存 Markdown',
+        desc: '对话与摘录随时存笔记',
       },
       emoji: {
         name: '表情',
@@ -454,7 +418,6 @@ export default {
   custom: {
     badge: '自定义',
     title: '少个顺手的工具？自己加一个。',
-    subtitle: '让 AI 写工具，或用脚本扩展超级搜索。',
     items: {
       aiBuild: {
         title: '让 AI 帮你写',
@@ -462,15 +425,15 @@ export default {
       },
       workflows: {
         title: '把脚本变成工具',
-        desc: '用关键词调用 Python、Node 或 Shell',
+        desc: 'Python、Node、Shell 都能用',
       },
       gallery: {
         title: '从现成工作流开始',
         desc: '装上时间戳、JSON 或二维码工具',
       },
       alfred: {
-        title: '兼容 Alfred 脚本',
-        desc: '直接复用 Script Filter 输出',
+        title: '兼容 Alfred',
+        desc: '现有工作流直接复用',
       },
       aiCommands: {
         title: '自定义 AI 指令',
@@ -481,17 +444,17 @@ export default {
         desc: '为任意关键词绑全局快捷键',
       },
       skills: {
-        title: 'AI 技能（Skills）',
-        desc: '从 GitHub 安装任务技能',
+        title: '扩展技能',
+        desc: '从 GitHub 安装现成玩法',
       },
       mcp: {
-        title: '连接外部工具（MCP）',
-        desc: '接入你配置的工具与数据',
+        title: '连接外部工具',
+        desc: '接入你常用的服务与数据',
       },
     },
     demo: {
       user: '帮我做个工具：输入 ts 加一个 Unix 时间戳，就显示对应的日期。',
-      steps: ['已用 Python 写好工作流「ts」', '已用 1760000000 测试通过', '可以保存了'],
+      steps: ['已生成工作流「ts」', '测试通过', '可添加到超级搜索'],
       result: 'ts 1760000000 → 2025-10-09 16:53:20（北京时间）',
       save: '保存到超级搜索',
     },
@@ -539,31 +502,30 @@ export default {
   },
   privacy: {
     title: '数据怎么用，操作谁来批，你决定。',
-    subtitle: '本地或云端，文件和操作权限由你定。',
     items: [
       {
         title: '本机语音',
-        desc: '本机模型离线识别，音频留在设备上。',
+        desc: '本地离线识别，声音不离开 Mac。',
       },
       {
         title: '自有模型',
-        desc: '支持 OpenAI、Anthropic 和 Ollama 等服务。',
+        desc: '支持接入自己的模型或本地服务。',
       },
       {
         title: '私密对话',
-        desc: '私密对话的聊天记录只留在本机。',
+        desc: '私密对话记录只留在本地。',
       },
       {
         title: '操作权限',
-        desc: '文件夹由你授权，默认改动前先确认。',
+        desc: '文件夹由你授权，默认改动前先问你。',
       },
       {
         title: '云端处理',
-        desc: '云端功能将内容交给所选服务处理。',
+        desc: '使用云端服务时，内容会发给该服务处理。',
       },
       {
         title: '开源',
-        desc: '源码按 AGPL-3.0 公开，可审计。',
+        desc: '代码全部开源，随时可查。',
       },
     ],
   },
@@ -574,7 +536,6 @@ export default {
   },
   closing: {
     title: '下载试试，从一件小事开始。',
-    subtitle: '搜文件、划圆环、截长图，或直接交给 AI。',
     download: '免费下载 Typeflux',
     github: '查看 GitHub 项目',
   },
@@ -703,7 +664,7 @@ export default {
         ['周末出游计划', '10月18日'],
         ['帮我改写这个标题', '10月18日'],
       ],
-      composer: '输入问题，/ 调用命令',
+      composer: '输入问题，按 / 选命令',
       user: 'Alex',
       empty: '有什么想问的？',
       emptyHint: '随时按 ⌘Space 唤起 · 按住 Fn 语音输入',

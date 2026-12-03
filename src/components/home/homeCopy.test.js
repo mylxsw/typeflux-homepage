@@ -70,7 +70,6 @@ describe('home copy', () => {
     for (const { id } of CUSTOM_ITEMS) expect(copy.custom.items[id].title).toBeTruthy()
     for (const tab of SCENARIO_TABS) expect(copy.scenarios.tabs[tab].steps).toHaveLength(4)
     expect(copy.privacy.items).toHaveLength(PRIVACY_ICONS.length)
-    expect(copy.clipboard.subtitle).toContain('{shortcut}')
     expect(copy.ring.ran).toContain('{action}')
     expect(copy.ui.system.nav).toHaveLength(8)
     expect(copy.ui.system.tiles).toHaveLength(6)

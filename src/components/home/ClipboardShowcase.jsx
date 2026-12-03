@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import FeatureSection from './FeatureSection'
-import { formatCopy } from './homeCopy'
 import { CLIPBOARD_KEYS } from './homeModel'
 import { Scaled } from './ui/ScaledDesktop'
 import { ClipboardList, ClipboardShelf } from './ui/Surfaces'
@@ -10,10 +9,9 @@ const FORMS = ['list', 'shelf']
 
 export default function ClipboardShowcase({ copy, ui }) {
   const [form, setForm] = useState('shelf')
-  const subtitle = formatCopy(copy.subtitle, { shortcut: CLIPBOARD_KEYS.keys.join('') })
 
   return (
-    <FeatureSection id="clipboard" entrance={CLIPBOARD_KEYS} copy={{ ...copy, subtitle }} accent="launcher" tinted>
+    <FeatureSection id="clipboard" entrance={CLIPBOARD_KEYS} copy={copy} accent="launcher" tinted>
       <div className={styles.clipboardVisual}>
         <div className={styles.miniSegmented} role="group" aria-label={copy.badge}>
           {FORMS.map((id, i) => (
@@ -36,14 +34,6 @@ export default function ClipboardShowcase({ copy, ui }) {
                 <ClipboardShelf ui={ui} cards={copy.cards} search={copy.search} />
               </Scaled>
             )}
-        </div>
-        <div className={styles.retention}>
-          <span className={styles.retentionTitle}>{copy.retentionTitle}</span>
-          <ul className={styles.retentionOptions}>
-            {copy.retention.map((option, i) => (
-              <li key={option} className={i === copy.retention.length - 1 ? styles.retentionActive : ''}>{option}</li>
-            ))}
-          </ul>
         </div>
       </div>
     </FeatureSection>

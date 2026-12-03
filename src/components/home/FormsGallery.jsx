@@ -51,7 +51,6 @@ export default function FormsGallery({ copy, ui, agentDemo }) {
                 <li key={variant} className={styles.formCard}>
                   <MiniScreen variant={variant} sample={copy.sample} ui={ui} demo={agentDemo} label={item.name} />
                   <strong>{item.name}</strong>
-                  <p>{item.desc}</p>
                 </li>
               )
             })}

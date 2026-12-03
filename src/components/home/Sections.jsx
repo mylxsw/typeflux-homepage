@@ -21,10 +21,6 @@ export function Entrances({ copy }) {
                 <span className={styles.entranceName}>{item.name}</span>
                 <Keys keys={entrance.keys} then={entrance.then} className={styles.entranceKeys} />
                 <span className={styles.entranceDesc}>{item.desc}</span>
-                <span className={styles.entranceMore}>
-                  {copy.more}
-                  <Icon name="arrowRight" size={16} />
-                </span>
               </a>
             )
           })}
@@ -94,7 +90,7 @@ export function PrivacySection({ copy }) {
   return (
     <section className={styles.section} id="privacy">
       <div className="container">
-        <Heading title={copy.title} subtitle={copy.subtitle} />
+        <Heading title={copy.title} />
         <ul className={styles.privacyGrid}>
           {copy.items.map((item, i) => (
             <li key={item.title} className={styles.privacyItem}>
@@ -125,7 +121,6 @@ export function Closing({ copy, iosCopy, lang }) {
         </Reveal>
         <Reveal className={styles.cta}>
           <h2 className={styles.ctaTitle}>{copy.title}</h2>
-          <p className={styles.ctaSubtitle}>{copy.subtitle}</p>
           <div className={styles.ctaActions}>
             <a href={localizedPath(lang, '/releases')} className="btn btn-primary btn-xl">{copy.download}</a>
             <a

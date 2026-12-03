@@ -103,7 +103,6 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, vers
         <div className={styles.content}>
           <span className={styles.eyebrow}>{copy.eyebrow}</span>
           <h1 className={styles.title}><MultilineTitle text={copy.title} /></h1>
-          <p className={styles.subtitle}>{copy.subtitle}</p>
           <div className={styles.actions}>
             <a href={releasesHref} className="btn btn-primary btn-lg">
               <DownloadIcon />

@@ -34,7 +34,7 @@ export default function FeatureSection({ id, entrance, copy, reverse = false, ti
               <Keys keys={entrance.keys} then={entrance.then} className={styles.keys} />
             </div>
             <h2 className="section-title">{copy.title}</h2>
-            <p className="section-subtitle">{copy.subtitle}</p>
+            {copy.subtitle ? <p className="section-subtitle">{copy.subtitle}</p> : null}
             {copy.points?.length ? (
               <ul className={styles.points}>
                 {copy.points.map((point) => (

@@ -41,7 +41,7 @@ export function CustomSection({ copy }) {
   return (
     <section className={styles.section} id="custom" data-accent="ring">
       <div className="container">
-        <Heading badge={copy.badge} title={copy.title} subtitle={copy.subtitle} />
+        <Heading badge={copy.badge} title={copy.title} />
         <div className={styles.customLayout}>
           <ul className={styles.customGrid}>
             {CUSTOM_ITEMS.map(({ id, icon }) => (

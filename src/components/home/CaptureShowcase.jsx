@@ -24,7 +24,7 @@ export default function CaptureShowcase({ copy, ui }) {
   return (
     <section className={styles.section} id="capture" data-accent="voice">
       <div className="container">
-        <Heading badge={copy.badge} keys={CAPTURE_KEYS} title={copy.title} subtitle={copy.subtitle} />
+        <Heading badge={copy.badge} keys={CAPTURE_KEYS} title={copy.title} />
         <Reveal className={styles.captureLayout}>
           <div className={styles.modeList} role="tablist" aria-orientation="vertical" aria-label={copy.badge}>
             {CAPTURE_MODES.map((id, i) => (

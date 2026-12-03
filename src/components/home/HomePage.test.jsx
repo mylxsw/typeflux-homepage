@@ -99,7 +99,7 @@ describe('HomePage', () => {
     expect(screen.getAttribute('aria-label')).toContain(en.voice.demo.draft)
     expect(screen.textContent).toContain(en.voice.demo.persona)
     expect(screen.textContent).toContain(en.ui.desktop.clock)
-    expect(voice.querySelectorAll('dl > div')).toHaveLength(en.voice.stats.length)
+    expect(voice.querySelector('.section-subtitle').textContent).toBe(en.voice.subtitle)
   })
 
   it('keeps the agent composer docked below the conversation', async () => {
@@ -358,7 +358,6 @@ describe('HomePage', () => {
     expect(form().querySelectorAll('li')).toHaveLength(5)
     expect(form().textContent).toContain(en.clipboard.cards.code.body)
     expect([...section.querySelectorAll('kbd')].map((key) => key.textContent)).toEqual(['⌥', '⌘', 'O'])
-    expect(section.querySelector('.section-subtitle').textContent).toContain('⌥⌘O')
 
     await view.click(list)
     expect(form().dataset.form).toBe('list')
@@ -366,9 +365,6 @@ describe('HomePage', () => {
     expect(form().textContent).toContain(en.ui.clipboard.count)
     await view.click(shelf)
     expect(form().dataset.form).toBe('shelf')
-
-    const active = section.querySelector('[class*="retentionActive"]')
-    expect(active.textContent).toBe(en.clipboard.retention.at(-1))
   })
 
   it('switches scenario tabs by click and keyboard', async () => {

@@ -27,12 +27,6 @@
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
-.subtitle {
-  margin-top: 14px;
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--color-text-secondary);
-}
 
 .topics {
   display: flex;
