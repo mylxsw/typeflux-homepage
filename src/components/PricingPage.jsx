@@ -200,39 +200,37 @@ export default function PricingPage() {
 
       <section className={styles.openSourceSection} id="open-source">
         <div className="container">
-          <div className={styles.openSourceBox}>
-            <div className={styles.sectionHead}>
-              {copy.openSource.eyebrow ? <span className={styles.sectionEyebrow}>{copy.openSource.eyebrow}</span> : null}
-              <h2>{copy.openSource.title}</h2>
-            </div>
-            <div className={styles.byokGrid}>
-              {copy.openSource.cards.map((card) => {
-                const isGithub = card.kind === 'github'
-                const href = isGithub
-                  ? apiURL('/go/github/repository?placement=pricing_opensource')
-                  : localizedPath(offlineGuideLang, '/blog/local-models-offline-voice-typing')
-                return (
-                  <div key={card.title} className={styles.byokCard}>
-                    <h3>{card.title}</h3>
-                    <p>{card.desc}</p>
-                    <a
-                      href={href}
-                      className={styles.byokLink}
-                      {...(isGithub
-                        ? {
-                            target: '_blank',
-                            rel: 'noopener',
-                            onClick: (event) => trackedRedirect(event, 'github_click', '/go/github/repository', 'pricing_opensource', { asset_key: 'repository' }),
-                          }
-                        : {})}
-                    >
-                      {card.linkLabel}
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                )
-              })}
-            </div>
+          <div className={styles.sectionHead}>
+            {copy.openSource.eyebrow ? <span className={styles.sectionEyebrow}>{copy.openSource.eyebrow}</span> : null}
+            <h2>{copy.openSource.title}</h2>
+          </div>
+          <div className={styles.byokGrid}>
+            {copy.openSource.cards.map((card) => {
+              const isGithub = card.kind === 'github'
+              const href = isGithub
+                ? apiURL('/go/github/repository?placement=pricing_opensource')
+                : localizedPath(offlineGuideLang, '/blog/local-models-offline-voice-typing')
+              return (
+                <div key={card.title} className={styles.byokCard}>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                  <a
+                    href={href}
+                    className={styles.byokLink}
+                    {...(isGithub
+                      ? {
+                          target: '_blank',
+                          rel: 'noopener',
+                          onClick: (event) => trackedRedirect(event, 'github_click', '/go/github/repository', 'pricing_opensource', { asset_key: 'repository' }),
+                        }
+                      : {})}
+                  >
+                    {card.linkLabel}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
