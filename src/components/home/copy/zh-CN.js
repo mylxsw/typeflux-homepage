@@ -2,7 +2,7 @@ export default {
   hero: {
     eyebrow: '开源免费 · 为 Mac 打造',
     title: '从超级搜索框开始，\n搞定 Mac 上的日常工作。',
-    subtitle: '用超级搜索找文件、跑命令，用圆环调工具；内置语音输入、截图录屏、剪贴板和 AI 助手。',
+    subtitle: '用超级搜索找文件、跑命令，用圆环调工具；内置截图录屏、剪贴板与 AI 助手。',
     download: '下载 Mac 版',
     source: '查看源码',
     requirement: 'macOS 13+ · Apple 芯片与 Intel',
@@ -45,7 +45,7 @@ export default {
       },
       launcher: {
         name: '超级搜索',
-        desc: '搜应用和文档，跑命令或问 AI。',
+        desc: '搜应用文档，跑命令或问 AI。',
       },
       voice: {
         name: '语音输入',

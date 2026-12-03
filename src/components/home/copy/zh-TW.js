@@ -2,7 +2,7 @@ export default {
   hero: {
     eyebrow: '開源免費 · macOS App',
     title: '一個快捷鍵，\nMac 上的事就搞定。',
-    subtitle: '用超級搜尋找檔案、下指令，用圓環開工具；還有語音輸入、截圖錄影、剪貼簿和 AI 助理。',
+    subtitle: '用超級搜尋找檔案、下指令，用圓環開工具；內建截圖錄影、剪貼簿與 AI 助理。',
     download: '下載 Mac 版',
     source: '在 GitHub 上按 Star',
     requirement: 'macOS 13+ · Apple 晶片與 Intel',

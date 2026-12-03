@@ -2,7 +2,7 @@ export default {
   hero: {
     eyebrow: '無料・オープンソース · macOS アプリ',
     title: 'ワンキーで、\nMac の作業が楽に',
-    subtitle: 'ランチャーでファイルを探し、リングからツールを実行。音声入力、画面キャプチャ、クリップボード履歴、AI も使えます。',
+    subtitle: 'ランチャーでファイル検索やコマンド実行、リングからツールを起動。画面キャプチャ、クリップボード履歴、AI も内蔵。',
     download: 'Mac 版をダウンロード',
     source: 'GitHub でスター',
     requirement: 'macOS 13 以降 · Apple シリコン／Intel',

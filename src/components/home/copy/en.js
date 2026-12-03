@@ -5,7 +5,7 @@ export default {
   hero: {
     eyebrow: 'Free & open source · for macOS',
     title: 'Your Mac,\none keystroke from done.',
-    subtitle: 'Find files and run commands in Launcher, flick the ring to use tools, or reach for voice typing, capture, clipboard history and AI.',
+    subtitle: 'Find files and run commands in Launcher, flick the Ring for tools — plus capture, clipboard history and AI.',
     download: 'Download for Mac',
     source: 'Star on GitHub',
     requirement: 'macOS 13+ · Apple silicon and Intel',

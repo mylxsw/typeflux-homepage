@@ -2,7 +2,7 @@ export default {
   hero: {
     eyebrow: '무료 오픈 소스 · macOS 앱',
     title: '키 하나로,\nMac의 일을 끝내세요.',
-    subtitle: '런처로 파일을 찾고 명령을 실행하거나, 링에서 도구를 골라 쓰세요. 음성 입력, 화면 캡처, 클립보드, AI도 한곳에 있습니다.',
+    subtitle: '런처로 파일 검색과 명령 실행, 링으로 도구 호출까지. 화면 캡처, 클립보드, AI도 함께 들어 있습니다.',
     download: 'Mac용 다운로드',
     source: 'GitHub에서 Star',
     requirement: 'macOS 13 이상 · Apple 실리콘 및 Intel',
