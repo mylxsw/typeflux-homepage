@@ -1,5 +1,3 @@
-// A macOS desktop in em units: wallpaper, menu bar and an optional notch.
-// The hero uses it full size; the form illustrations shrink it by font size.
 import { useId } from 'react'
 import styles from './Desktop.module.css'
 
@@ -26,8 +24,7 @@ function TypefluxStatusIcon() {
   )
 }
 
-// `island` renders flush with the top edge, over the menu bar (the notch island).
-export default function Desktop({ desktop, app, notch = false, island, className = '', children, ...rest }) {
+export default function Desktop({ desktop, app, className = '', children, ...rest }) {
   return (
     <div className={`${styles.desktop} ${className}`} {...rest}>
       <div className={styles.menubar} aria-hidden="true">
@@ -36,7 +33,6 @@ export default function Desktop({ desktop, app, notch = false, island, className
           <b>{app}</b>
           {desktop.menus.map((menu) => <span key={menu}>{menu}</span>)}
         </span>
-        {notch ? <span className={styles.notch} /> : null}
         <span className={styles.menuRight}>
           <TypefluxStatusIcon />
           <span className={styles.wifi} />
@@ -44,7 +40,6 @@ export default function Desktop({ desktop, app, notch = false, island, className
           <span>{desktop.clock}</span>
         </span>
       </div>
-      {island ? <div className={styles.island}>{island}</div> : null}
       <div className={styles.stage}>{children}</div>
     </div>
   )

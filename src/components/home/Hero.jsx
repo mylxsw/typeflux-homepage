@@ -49,7 +49,7 @@ function writeCachedStars(count) {
   }
 }
 
-export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, version }) {
+export default function Hero({ copy, ringCopy, ui, demo, lang, version }) {
   const reduced = usePrefersReducedMotion()
   const [hovered, setHovered] = useState(false)
   const [stars, setStars] = useState(null)
@@ -101,7 +101,6 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, vers
     <section className={styles.hero}>
       <div className="container">
         <div className={styles.content}>
-          <span className={styles.eyebrow}>{copy.eyebrow}</span>
           <h1 className={styles.title}><MultilineTitle text={copy.title} /></h1>
           <p className={styles.subtitle}>{copy.subtitle}</p>
           <div className={styles.actions}>
@@ -126,7 +125,12 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, vers
             </a>
           </div>
           <p className={styles.requirement}>
-            {version ? <a href={releasesHref} className={styles.versionTag}>{version}</a> : null}
+            {version ? (
+              <>
+                <a href={releasesHref} className={styles.versionTag}>{version}</a>
+                <span aria-hidden="true">·</span>
+              </>
+            ) : null}
             <span>{copy.requirement}</span>
           </p>
         </div>
@@ -174,7 +178,7 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, vers
               initialScale={1.04}
             >
               <div key={scene} className={styles.sceneLayer}>
-                <HeroScene scene={scene} copy={{ ...copy.scenes[scene], placeholder }} ringCopy={ringCopy} ui={ui} demo={demo} animate={!reduced} />
+                <HeroScene scene={scene} copy={copy.scenes[scene]} ringCopy={ringCopy} ui={ui} demo={demo} animate={!reduced} />
               </div>
             </ScaledDesktop>
           </div>
@@ -185,8 +189,8 @@ export default function Hero({ copy, ringCopy, ui, demo, placeholder, lang, vers
 }
 
 function HeroScene({ scene, copy, ringCopy, ui, demo, animate }) {
-  if (scene === 'agent') return <ChatScene variant="workspace" ui={ui} demo={demo} placeholder={copy.placeholder} />
-  if (scene === 'launcher') return <ChatScene variant="launcher" ui={ui} placeholder={copy.placeholder} />
+  if (scene === 'agent') return <ChatScene variant="workspace" ui={ui} demo={demo} />
+  if (scene === 'launcher') return <ChatScene variant="launcher" ui={ui} />
   if (scene === 'voice') return <VoiceScene copy={copy} ui={ui} animate={animate} />
   return (
     <>

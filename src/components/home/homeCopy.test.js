@@ -8,14 +8,11 @@ import {
   CLIPBOARD_CARDS,
   CUSTOM_ITEMS,
   ENTRANCES,
-  FORMS,
-  LAUNCHER_CAPABILITIES,
   LAUNCHER_DEMOS,
   MORE_TOOLS,
   PRIVACY_ICONS,
   REPLACES,
   RING_ACTIONS,
-  SCENARIO_TABS,
 } from './homeModel'
 
 // Describes a value's structure: object keys, array lengths and leaf types.
@@ -50,27 +47,14 @@ describe('home copy', () => {
 
   it.each(LANG_CODES)('%s names every id the page renders', (lang) => {
     const copy = HOME_COPY[lang]
-    for (const { id } of ENTRANCES) {
-      expect(copy.entrances.items[id].name).toBeTruthy()
-      expect(copy.hero.scenes[id].label).toBeTruthy()
-    }
-    for (const id of REPLACES) expect(copy.replaces.items[id]).toBeTruthy()
-    for (const { id } of AGENT_CAPABILITIES) expect(copy.agent.capabilities[id].title).toBeTruthy()
-    for (const id of AGENT_MODES) expect(copy.agent.modes[id].name).toBeTruthy()
-    for (const id of LAUNCHER_DEMOS) expect(copy.launcher.demos[id]).toBeTruthy()
-    for (const { id } of LAUNCHER_CAPABILITIES) expect(copy.launcher.capabilities[id].title).toBeTruthy()
-    for (const [group, variants] of Object.entries(FORMS)) {
-      expect(copy.forms.tabs[group]).toBeTruthy()
-      for (const variant of variants) expect(copy.forms[group][variant].name).toBeTruthy()
-    }
     for (const id of CAPTURE_MODES) expect(copy.capture.modes[id].name).toBeTruthy()
     for (const { id } of CLIPBOARD_CARDS) expect(copy.clipboard.cards[id].body).toBeTruthy()
     for (const { id } of RING_ACTIONS) expect(copy.ring.actions[id]).toBeTruthy()
     for (const { id } of MORE_TOOLS) expect(copy.more.items[id].name).toBeTruthy()
     for (const { id } of CUSTOM_ITEMS) expect(copy.custom.items[id].title).toBeTruthy()
-    for (const tab of SCENARIO_TABS) expect(copy.scenarios.tabs[tab].steps).toHaveLength(4)
     expect(copy.privacy.items).toHaveLength(PRIVACY_ICONS.length)
     expect(copy.ring.ran).toContain('{action}')
+    expect(copy.clipboard.subtitle).toContain('{shortcut}')
     expect(copy.ui.system.nav).toHaveLength(8)
     expect(copy.ui.system.tiles).toHaveLength(6)
     expect(copy.ui.calendar.weekdays).toHaveLength(7)

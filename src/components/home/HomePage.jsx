@@ -28,7 +28,6 @@ export default function HomePage() {
         ringCopy={copy.ring}
         ui={copy.ui}
         demo={copy.agent.demo}
-        placeholder={copy.launcher.placeholder}
         lang={lang}
         version={latestVersion}
       />

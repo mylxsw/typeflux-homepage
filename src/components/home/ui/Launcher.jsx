@@ -39,11 +39,10 @@ function Chip({ icon, children }) {
 
 // The launcher frame: header input, a body and a footer. `footer` is 'model'
 // (toolbar and hints), 'hints' (hints only, as in plugin panels) or 'hidden';
-// `bare` drops the body, leaving the slim search bar. Plugin panels (with a
-// chip) show the drag handle and window button the app shows.
-export function LauncherFrame({ chip, chipIcon = 'sparkles', query, placeholder, hints, footer = 'model', footerRight, bare = false, ui, children, className = '' }) {
+// Plugin panels with a chip show the app's drag handle and window button.
+function LauncherFrame({ chip, chipIcon = 'sparkles', query, placeholder, hints, footer = 'model', footerRight, ui, children }) {
   return (
-    <div className={`${styles.launcher} ${bare ? styles.bare : ''} ${className}`}>
+    <div className={styles.launcher}>
       {chip ? <span className={styles.handle} aria-hidden="true" /> : null}
       <div className={styles.launcherHeader}>
         {chip ? <Chip icon={chipIcon}>{chip}</Chip> : null}
@@ -57,7 +56,7 @@ export function LauncherFrame({ chip, chipIcon = 'sparkles', query, placeholder,
           <svg className={styles.returnIcon} viewBox="0 0 24 24"><path d="M20 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4" /></svg>
         </span>
       </div>
-      {bare ? null : <div className={styles.launcherBody}>{children}</div>}
+      <div className={styles.launcherBody}>{children}</div>
       {footer === 'hidden' ? null : footer === 'model' ? (
         <div className={styles.launcherFooter}>
           <span className={styles.footerTools} aria-hidden="true">
@@ -81,12 +80,12 @@ export function LauncherFrame({ chip, chipIcon = 'sparkles', query, placeholder,
   )
 }
 
-export function AppsPanel({ ui, placeholder, rows = 7 }) {
+function AppsPanel({ ui, placeholder }) {
   return (
     <LauncherFrame ui={ui} placeholder={placeholder}>
       <p className={styles.group}>{ui.launcher.appsGroup}</p>
       <ul className={styles.list}>
-        {ui.apps.items.slice(0, rows).map((name, i) => (
+        {ui.apps.items.slice(0, 7).map((name, i) => (
           <li key={name} className={i === 0 ? styles.rowActive : ''}>
             <AppIcon index={i} />
             <span className={styles.rowTitle}>{name}</span>
@@ -107,21 +106,26 @@ function DocIcon({ kind }) {
   )
 }
 
-export function FilesPanel({ ui }) {
+export function FilesPanel({ ui, compact = false }) {
   const { files } = ui
+  const items = compact ? files.items.slice(0, 1) : files.items
   return (
     <LauncherFrame ui={ui} query={files.query}>
-      <p className={styles.group}>{ui.launcher.aiGroup}</p>
-      <ul className={styles.list}>
-        <li>
-          <span className={styles.aiIcon}><Icon name="sparkles" size={16} /></span>
-          <span className={styles.rowTitle}>{ui.launcher.askAi} <span className={styles.dim}>“{files.query}”</span></span>
-          <span className={styles.rowMeta}>⌘↩</span>
-        </li>
-      </ul>
+      {compact ? null : (
+        <>
+          <p className={styles.group}>{ui.launcher.aiGroup}</p>
+          <ul className={styles.list}>
+            <li>
+              <span className={styles.aiIcon}><Icon name="sparkles" size={16} /></span>
+              <span className={styles.rowTitle}>{ui.launcher.askAi} <span className={styles.dim}>“{files.query}”</span></span>
+              <span className={styles.rowMeta}>⌘↩</span>
+            </li>
+          </ul>
+        </>
+      )}
       <p className={styles.group}>{ui.launcher.filesGroup}</p>
       <ul className={styles.list}>
-        {files.items.map(([name, path], i) => (
+        {items.map(([name, path], i) => (
           <li key={name} className={i === 0 ? styles.rowActive : ''}>
             <DocIcon kind={name.split('.').pop().toUpperCase()} />
             <span className={styles.rowTitle}><Highlight text={name} term={files.query} /></span>
@@ -329,10 +333,10 @@ export function TranslatePanel({ ui }) {
   )
 }
 
-export function QuickAskPanel({ ui, compact = false }) {
+function QuickAskPanel({ ui }) {
   const q = ui.quickAsk
   return (
-    <LauncherFrame ui={ui} chip={q.chip} chipIcon="chat" query={q.query} footer="hidden" className={compact ? styles.compact : ''}>
+    <LauncherFrame ui={ui} chip={q.chip} chipIcon="chat" query={q.query} footer="hidden">
       <div className={styles.answer}>
         <p className={styles.answerModel}>Typeflux Cloud</p>
         <h4>{q.query}</h4>

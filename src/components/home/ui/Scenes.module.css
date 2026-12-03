@@ -59,30 +59,13 @@
   filter: brightness(0.92);
 }
 
-.capsule {
+.launcherPanel {
   position: absolute;
-  font-size: 11px;
-}
-.capsule_bottom,
-.capsule_orb {
-  left: 50%;
-  bottom: 7%;
-  transform: translateX(-50%);
-}
-.capsule_corner {
-  right: 16px;
-  top: 10px;
-}
-
-.panel {
-  position: absolute;
+  top: 2%;
   left: 50%;
   width: 600px;
   transform: translateX(-50%);
 }
-.panel_launcher { top: 9%; }
-.panel_compact { top: 22%; }
-.panel_quick { top: 5%; }
 
 .workspace {
   position: absolute;

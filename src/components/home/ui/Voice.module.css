@@ -34,11 +34,6 @@
   background: radial-gradient(circle at 45% 40%, rgba(255, 255, 255, 0.35), transparent 60%);
   filter: blur(0.15em);
 }
-.orbSmall {
-  width: 1.5em;
-  height: 1.5em;
-  box-shadow: 0 0 0 0.08em rgba(10, 10, 12, 0.9), inset 0 -0.15em 0.3em rgba(30, 20, 70, 0.5);
-}
 
 @keyframes breathe {
   50% { transform: scale(1.05); filter: saturate(1.05) hue-rotate(18deg); }
@@ -50,10 +45,6 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   color: rgb(var(--app-n-a1a1aa));
-}
-.timerLarge {
-  font-size: 2.4em;
-  color: rgb(var(--app-n-d4d4d8));
 }
 
 .dots {
@@ -143,84 +134,6 @@
 .cornerText span {
   font-size: 1.45em;
   color: rgb(var(--app-n-a1a1aa));
-}
-
-/* Notch island: black, flush with the top, concave corners where it meets
-   the bezel, and the first row split around the camera. Sized at the
-   desktop's own scale so the first row matches the menu bar height. */
-.notch {
-  position: relative;
-  flex-direction: column;
-  align-items: stretch;
-  width: 34em;
-  padding: 0 1.1em 0.95em;
-  border-radius: 0 0 1.5em 1.5em;
-  background: #000;
-  box-shadow: 0 0.9em 2em rgba(0, 0, 0, 0.45);
-}
-.notch::before,
-.notch::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  width: 0.8em;
-  height: 0.8em;
-}
-.notch::before {
-  left: -0.8em;
-  background: radial-gradient(circle at 0 100%, transparent 0.78em, #000 0.8em);
-}
-.notch::after {
-  right: -0.8em;
-  background: radial-gradient(circle at 100% 100%, transparent 0.78em, #000 0.8em);
-}
-.notchRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 2em;
-}
-.notchLeft {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-  font-size: 0.85em;
-  color: #a1a1aa;
-}
-.notchLeft .orbSmall {
-  width: 1.15em;
-  height: 1.15em;
-}
-.notchRow .dots {
-  gap: 0.22em;
-}
-.notchRow .dots i {
-  width: 0.2em;
-  height: 0.2em;
-}
-.notchText {
-  margin-top: 0.35em;
-  font-size: 1.05em;
-  white-space: normal;
-}
-.notchActions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.4em;
-  margin-top: 0.3em;
-  font-size: 0.82em;
-  font-weight: 700;
-}
-.notchActions span {
-  padding: 0.35em 0.95em;
-  border-radius: 999px;
-  color: #e4e4e7;
-  background: #232326;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.notchActions .primary {
-  color: #18181b;
-  background: #fafafa;
 }
 
 @media (prefers-reduced-motion: reduce) {

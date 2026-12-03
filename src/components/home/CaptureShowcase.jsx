@@ -9,7 +9,7 @@ import styles from './Showcase.module.css'
 const CAPTURE_KEYS = { keys: ['⌥', '⌘', 'A'] }
 
 export default function CaptureShowcase({ copy, ui }) {
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(CAPTURE_MODES.indexOf('scrolling'))
   const tabRefs = useRef([])
   const mode = CAPTURE_MODES[index]
 
@@ -41,8 +41,7 @@ export default function CaptureShowcase({ copy, ui }) {
                 onClick={() => setIndex(i)}
                 onKeyDown={handleKeyDown}
               >
-                <strong>{copy.modes[id].name}</strong>
-                <span>{copy.modes[id].desc}</span>
+                {copy.modes[id].name}
               </button>
             ))}
           </div>
@@ -53,12 +52,6 @@ export default function CaptureShowcase({ copy, ui }) {
               </Scaled>
             </div>
           </div>
-        </Reveal>
-        <Reveal className={styles.toolsRow}>
-          <span className={styles.toolsTitle}>{copy.toolsTitle}</span>
-          <ul className={styles.chips}>
-            {copy.tools.map((tool) => <li key={tool}>{tool}</li>)}
-          </ul>
         </Reveal>
       </div>
     </section>

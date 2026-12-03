@@ -2,17 +2,19 @@ import { useState } from 'react'
 import FeatureSection from './FeatureSection'
 import { Scaled } from './ui/ScaledDesktop'
 import { ClipboardList, ClipboardShelf } from './ui/Surfaces'
+import { formatCopy } from './homeCopy'
 import styles from './Showcase.module.css'
 
-// Default clipboard shortcut in the app (the clipboard shelf design).
-const CLIPBOARD_KEYS = { keys: ['⇧', '⌘', 'V'] }
+// The app registers HotkeyBinding.defaultHistory when no custom shortcut is set.
+const CLIPBOARD_KEYS = ['⌥', '⌘', 'O']
 const FORMS = ['list', 'shelf']
 
 export default function ClipboardShowcase({ copy, ui }) {
-  const [form, setForm] = useState('list')
+  const [form, setForm] = useState('shelf')
+  const subtitle = formatCopy(copy.subtitle, { shortcut: CLIPBOARD_KEYS.join('') })
 
   return (
-    <FeatureSection id="clipboard" entrance={CLIPBOARD_KEYS} copy={copy} accent="launcher" tinted>
+    <FeatureSection id="clipboard" copy={{ ...copy, subtitle }} accent="launcher" tinted>
       <div className={styles.clipboardVisual}>
         <div className={styles.miniSegmented} role="group" aria-label={copy.badge}>
           {FORMS.map((id, i) => (

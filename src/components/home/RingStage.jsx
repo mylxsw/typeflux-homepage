@@ -231,6 +231,7 @@ export default function RingStage({ copy, ui }) {
         role="application"
         aria-roledescription="ring menu"
         aria-label={copy.label}
+        aria-describedby="ring-demo-hint"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

@@ -86,26 +86,7 @@
   transform: translateY(-50%);
 }
 
-.notch {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 13em;
-  height: var(--menubar);
-  border-radius: 0 0 0.75em 0.75em;
-  background: #000;
-  transform: translateX(-50%);
-}
-
 .stage {
   position: absolute;
   inset: var(--menubar) 0 0;
-}
-
-.island {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  z-index: 3;
-  transform: translateX(-50%);
 }

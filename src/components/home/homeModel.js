@@ -4,10 +4,10 @@
 // Default shortcuts as shipped by the macOS app. The agent is reached by asking
 // in the launcher and pressing Return, so it shares the launcher shortcut.
 export const ENTRANCES = [
-  { id: 'launcher', keys: ['⌘', 'Space'], icon: 'search' },
-  { id: 'ring', keys: ['⌃', '⌥', 'Space'], icon: 'ring' },
-  { id: 'agent', keys: ['⌘', 'Space'], then: '↩', icon: 'sparkles' },
-  { id: 'voice', keys: ['Fn'], icon: 'mic' },
+  { id: 'launcher', keys: ['⌘', 'Space'] },
+  { id: 'ring', keys: ['⌃', '⌥', 'Space'] },
+  { id: 'agent', keys: ['⌘', 'Space'], then: '↩' },
+  { id: 'voice', keys: ['Fn'] },
 ]
 
 export const HERO_SCENES = ENTRANCES.map((entrance) => entrance.id)
@@ -35,12 +35,6 @@ export const AGENT_CAPABILITIES = [
 // AskPermissionMode: strict asks for everything, standard runs reads on its
 // own and asks before changes, auto runs every step.
 export const AGENT_MODES = ['strict', 'standard', 'auto']
-
-// How the voice capsule and the chat appear on screen.
-export const FORMS = {
-  capsule: ['bottom', 'orb', 'corner', 'notch'],
-  chat: ['launcher', 'compact', 'quick', 'workspace'],
-}
 
 export const LAUNCHER_DEMOS = ['files', 'apps', 'cmd', 'translate', 'quickAsk', 'calendar', 'monitor', 'system']
 
@@ -130,17 +124,6 @@ export function sparkline(points, width = 100, height = 24) {
   return points.map((v, i) => `${Math.round(i * step * 10) / 10},${Math.round((height - ((v - min) / span) * height) * 10) / 10}`).join(' ')
 }
 
-export const LAUNCHER_CAPABILITIES = [
-  { id: 'files', icon: 'folder' },
-  { id: 'content', icon: 'scanText' },
-  { id: 'commands', icon: 'terminal' },
-  { id: 'ask', icon: 'sparkles' },
-  { id: 'apps', icon: 'grid' },
-  { id: 'system', icon: 'cpu' },
-  { id: 'web', icon: 'globe' },
-  { id: 'calc', icon: 'calculator' },
-]
-
 export const CAPTURE_MODES = ['region', 'fullScreen', 'scrolling', 'recording', 'gif']
 
 export const CLIPBOARD_CARDS = [
@@ -183,9 +166,7 @@ export const RING_ACTIONS = [
   { id: 'clipboard', icon: 'clipboard' },
 ]
 
-export const SCENARIO_TABS = ['developer', 'writer', 'student', 'global']
-
-export const PRIVACY_ICONS = ['laptop', 'key', 'lock', 'check', 'eyeOff', 'code']
+export const PRIVACY_ICONS = ['laptop', 'key', 'lock', 'check', 'code']
 
 // Maps a key press to a ring command: run a numbered slot, move the
 // selection with the arrow keys, run the selection, or cancel.

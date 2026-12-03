@@ -138,9 +138,6 @@
   height: 1px;
   background: var(--ui-line);
 }
-.bare .launcherHeader::after {
-  display: none;
-}
 .chip {
   display: inline-flex;
   flex-shrink: 0;
@@ -1008,10 +1005,6 @@
 }
 .answerActions b {
   font-weight: 500;
-}
-.compact .answer {
-  max-height: 360px;
-  overflow: hidden;
 }
 
 /* Terminal */

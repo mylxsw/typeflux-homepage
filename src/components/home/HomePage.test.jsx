@@ -2,8 +2,6 @@
 import React, { act } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HomePage from './HomePage'
-import FormsGallery from './FormsGallery'
-import { Scenarios } from './Sections'
 import { HOME_COPY } from './homeCopy'
 import { LAUNCHER_DEMOS, TERMINAL_LINES } from './homeModel'
 import { mount } from '../account/testUtils'
@@ -114,7 +112,6 @@ describe('HomePage', () => {
     expect(screen.getAttribute('aria-label')).toContain(en.voice.demo.draft)
     expect(screen.textContent).toContain(en.voice.demo.persona)
     expect(screen.textContent).toContain(en.ui.desktop.clock)
-    expect(voice.querySelectorAll('dl > div')).toHaveLength(en.voice.stats.length)
   })
 
   it('keeps the agent composer docked below the conversation', async () => {
@@ -191,7 +188,8 @@ describe('HomePage', () => {
     const tabs = [...view.container.querySelectorAll('[role="tab"][id^="hero-tab-"]')]
     expect(tabs.map((tab) => tab.dataset.accent)).toEqual(['launcher', 'ring', 'agent', 'voice'])
     expect(scene().dataset.scene).toBe('launcher')
-    expect(scene().textContent).toContain(en.ui.apps.items[0])
+    expect(scene().textContent).toContain(en.ui.files.items[0][0])
+    expect(scene().textContent).toContain(en.ui.files.contentItem[0])
     expect(scene().textContent).toContain(en.ui.desktop.clock)
 
     await view.click(tabs[1])
@@ -312,37 +310,19 @@ describe('HomePage', () => {
     expect(demo().querySelector('[class*="dayToday"]').textContent).toContain('21')
   })
 
-  it('switches the display forms between the voice capsule and the chat', async () => {
-    view = await mount(<FormsGallery copy={en.forms} ui={en.ui} agentDemo={en.agent.demo} />).render()
-    const section = view.container.querySelector('#forms')
-    const panel = () => section.querySelector('[role="tabpanel"]')
-    const labels = () => [...panel().querySelectorAll('[data-variant]')].map((node) => node.getAttribute('aria-label'))
-    expect(panel().dataset.group).toBe('capsule')
-    expect(labels()).toEqual(['bottom', 'orb', 'corner', 'notch'].map((id) => en.forms.capsule[id].name))
-    expect(panel().querySelector('[data-variant="notch"]').textContent).toContain(en.ui.voice.transcript)
-    expect(panel().querySelector('[data-variant="corner"]').textContent).toContain(en.ui.voice.app)
-
-    const [capsuleTab, chatTab] = section.querySelectorAll('[role="tab"]')
-    await view.click(chatTab)
-    expect(panel().dataset.group).toBe('chat')
-    expect(labels()).toEqual(['launcher', 'compact', 'quick', 'workspace'].map((id) => en.forms.chat[id].name))
-    expect(panel().querySelector('[data-variant="workspace"]').textContent).toContain(en.ui.chat.search)
-    expect(panel().querySelector('[data-variant="quick"]').textContent).toContain(en.ui.quickAsk.title)
-
-    key(chatTab, 'ArrowLeft')
-    expect(panel().dataset.group).toBe('capsule')
-    expect(document.activeElement).toBe(capsuleTab)
-  })
-
   it('shows each capture mode', async () => {
     view = await mount(<HomePage />).render()
     const section = view.container.querySelector('#capture')
     const panel = () => section.querySelector('[role="tabpanel"]')
     const ui = en.ui.capture
-    expect(panel().dataset.mode).toBe('region')
-    expect(panel().textContent).toContain(ui.size)
+    expect(panel().dataset.mode).toBe('scrolling')
+    expect(panel().textContent).toContain(ui.scrolling)
 
     const tabs = [...section.querySelectorAll('[role="tab"]')]
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true')
+    await view.click(tabs[0])
+    expect(panel().dataset.mode).toBe('region')
+    expect(panel().textContent).toContain(ui.size)
     await view.click(tabs[1])
     expect(panel().querySelector('[class*="flash"]')).toBeTruthy()
     await view.click(tabs[2])
@@ -356,7 +336,6 @@ describe('HomePage', () => {
     key(tabs[3], 'End')
     expect(panel().textContent).toContain(ui.saveGif)
     expect(panel().textContent).toContain(ui.trimStart)
-    for (const tool of en.capture.tools) expect(section.textContent).toContain(tool)
   })
 
   it('lets visitors compare agent permission modes', async () => {
@@ -365,7 +344,6 @@ describe('HomePage', () => {
     expect(radios.map((radio) => radio.getAttribute('aria-checked'))).toEqual(['false', 'true', 'false'])
     await view.click(radios[2])
     expect(radios.map((radio) => radio.getAttribute('aria-checked'))).toEqual(['false', 'false', 'true'])
-    for (const example of en.agent.examples) expect(view.text()).toContain(example)
   })
 
   it('switches the clipboard between the list and the shelf', async () => {
@@ -373,38 +351,21 @@ describe('HomePage', () => {
     const section = view.container.querySelector('#clipboard')
     const form = () => section.querySelector('[data-form]')
     const [list, shelf] = section.querySelectorAll('[aria-pressed]')
-    expect(form().dataset.form).toBe('list')
-    expect(form().textContent).toContain(en.ui.clipboard.items[0][0])
-    expect(form().textContent).toContain(en.ui.clipboard.count)
-
-    await view.click(shelf)
+    expect(section.querySelector('.section-subtitle').textContent).toContain('⌥⌘O')
     expect(shelf.getAttribute('aria-pressed')).toBe('true')
     expect(form().dataset.form).toBe('shelf')
     expect(form().querySelectorAll('li')).toHaveLength(5)
     expect(form().textContent).toContain(en.clipboard.cards.code.body)
+
     await view.click(list)
     expect(form().dataset.form).toBe('list')
+    expect(form().textContent).toContain(en.ui.clipboard.items[0][0])
+    expect(form().textContent).toContain(en.ui.clipboard.count)
+    await view.click(shelf)
+    expect(form().dataset.form).toBe('shelf')
 
     const active = section.querySelector('[class*="retentionActive"]')
     expect(active.textContent).toBe(en.clipboard.retention.at(-1))
-  })
-
-  it('switches scenario tabs by click and keyboard', async () => {
-    view = await mount(<Scenarios copy={en.scenarios} />).render()
-    const section = view.container.querySelector('#scenarios')
-    const panel = () => section.querySelector('[role="tabpanel"]')
-    expect(panel().textContent).toContain(en.scenarios.tabs.developer.steps[0])
-
-    const writer = [...section.querySelectorAll('[role="tab"]')].find((tab) => tab.textContent === en.scenarios.tabs.writer.name)
-    await view.click(writer)
-    expect(panel().textContent).toContain(en.scenarios.tabs.writer.steps[1])
-    expect(panel().getAttribute('aria-labelledby')).toBe('scenario-tab-writer')
-
-    key(writer, 'End')
-    expect(panel().textContent).toContain(en.scenarios.tabs.global.steps[0])
-    expect(document.activeElement.id).toBe('scenario-tab-global')
-    key(document.activeElement, 'x')
-    expect(panel().getAttribute('aria-labelledby')).toBe('scenario-tab-global')
   })
 
   it('opens the ring at the pointer, follows the flick and runs on release', async () => {

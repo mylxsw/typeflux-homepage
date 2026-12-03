@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react'
 import { useScrollAnimation } from '../../hooks/useScrollAnimation'
 import Heading from './Heading'
-import Icon from './Icon'
-import { ENTRANCES, LAUNCHER_CAPABILITIES, LAUNCHER_DEMOS, tabKeyIndex } from './homeModel'
+import { ENTRANCES, LAUNCHER_DEMOS, tabKeyIndex } from './homeModel'
 import { useAutoCycle, usePrefersReducedMotion } from './homeHooks'
 import { LauncherDemo } from './ui/Launcher'
 import styles from './Showcase.module.css'
@@ -63,15 +62,6 @@ export default function LauncherShowcase({ copy, ui, lang }) {
             </div>
           </div>
         </div>
-        <ul className={styles.featureGrid}>
-          {LAUNCHER_CAPABILITIES.map(({ id, icon }) => (
-            <li key={id} className={styles.capability}>
-              <span className={styles.capabilityIcon}><Icon name={icon} size={20} /></span>
-              <strong>{copy.capabilities[id].title}</strong>
-              <p>{copy.capabilities[id].desc}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   )

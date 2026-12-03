@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  padding: clamp(28px, 4vw, 52px) 0 72px;
+  padding: clamp(24px, 3vw, 40px) 0 52px;
   overflow: hidden;
 }
 .hero::before {
@@ -25,38 +25,17 @@
   text-align: center;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  margin-bottom: 26px;
-  font-size: 13.5px;
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-bg) 80%, transparent);
-  backdrop-filter: blur(8px);
-}
-.eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
-}
-
 .title {
-  font-size: clamp(42px, 6.6vw, 80px);
+  font-size: clamp(38px, 5.2vw, 64px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.045em;
-  margin-bottom: 24px;
+  margin-bottom: 14px;
 }
 
 .subtitle {
-  max-width: 660px;
+  max-width: 920px;
+  text-wrap: balance;
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.6;
   color: var(--color-text-secondary);
@@ -67,7 +46,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 34px;
+  margin-top: 20px;
 }
 
 .requirement {
@@ -76,27 +55,13 @@
   align-items: center;
   justify-content: center;
   gap: 6px 8px;
-  margin-top: 16px;
+  margin-top: 10px;
   font-size: 13px;
-  color: var(--color-text-tertiary);
+  color: var(--color-text-secondary);
 }
 .versionTag {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 8px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  font-size: 12px;
-  font-weight: 600;
-  transition: border-color var(--transition), color var(--transition);
-}
-.versionTag:hover {
-  border-color: var(--color-text-tertiary);
-  color: var(--color-text);
+  color: inherit;
+  text-underline-offset: 2px;
 }
 .starPill {
   display: inline-flex;
@@ -114,7 +79,7 @@
 :global(html[lang^="zh"]) .title,
 :global(html[lang="ja"]) .title,
 :global(html[lang="ko"]) .title {
-  font-size: clamp(36px, 5.6vw, 68px);
+  font-size: clamp(36px, 4.6vw, 56px);
   line-height: 1.12;
   letter-spacing: -0.02em;
 }
@@ -125,7 +90,7 @@
 .visual {
   position: relative;
   max-width: 1120px;
-  margin: 32px auto 0;
+  margin: 18px auto 0;
 }
 
 .tabs {
@@ -134,7 +99,7 @@
   gap: 6px;
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 18px;
+  margin: 0 auto 12px;
   padding: 5px;
   border-radius: 16px;
   border: 1px solid var(--color-border);
@@ -279,15 +244,12 @@
 }
 
 @media (max-width: 640px) {
-  .eyebrow {
-    margin-bottom: 16px;
-  }
   .title {
     margin-bottom: 16px;
     font-size: 36px;
   }
   .actions {
-    margin-top: 24px;
+    margin-top: 16px;
   }
   .tabs {
     justify-content: flex-start;

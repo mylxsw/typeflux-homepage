@@ -6,12 +6,10 @@ import {
   CLIPBOARD_CARDS,
   CUSTOM_ITEMS,
   ENTRANCES,
-  FORMS,
   HERO_SCENES,
   lunarDayName,
   octoberGrid,
   sparkline,
-  LAUNCHER_CAPABILITIES,
   MORE_TOOLS,
   RING_ACTIONS,
   ringKeyCommand,
@@ -28,15 +26,13 @@ describe('entrances', () => {
     expect(ENTRANCES.find((e) => e.id === 'ring').keys).toEqual(['⌃', '⌥', 'Space'])
   })
 
-  it('lists every capsule style, chat form and capture mode the app ships', () => {
-    expect(FORMS.capsule).toEqual(['bottom', 'orb', 'corner', 'notch'])
-    expect(FORMS.chat).toEqual(['launcher', 'compact', 'quick', 'workspace'])
+  it('lists the capture and agent permission modes', () => {
     expect(CAPTURE_MODES).toEqual(['region', 'fullScreen', 'scrolling', 'recording', 'gif'])
     expect(AGENT_MODES).toEqual(['strict', 'standard', 'auto'])
   })
 
   it('keeps ids unique within each list', () => {
-    for (const list of [AGENT_CAPABILITIES, LAUNCHER_CAPABILITIES, MORE_TOOLS, CUSTOM_ITEMS, CLIPBOARD_CARDS]) {
+    for (const list of [AGENT_CAPABILITIES, MORE_TOOLS, CUSTOM_ITEMS, CLIPBOARD_CARDS]) {
       const ids = list.map((item) => item.id)
       expect(new Set(ids).size).toBe(ids.length)
     }
