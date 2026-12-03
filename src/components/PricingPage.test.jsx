@@ -46,11 +46,13 @@ describe('PricingPage', () => {
     expect(text).toContain('10 Credits / month')
     expect(text).toContain('400 Credits / month')
     expect(text).toContain('1,000 Credits / month')
-    expect(text).toContain('BYOK')
+    expect(text).toContain('Bring your own API keys')
+    expect(text).toContain('No credit card required')
     expect(text).toContain('AGPL-3.0')
     expect(text).toContain('$2.50')
     expect(text).toContain('$30/year')
     expect(view.container.querySelector('a[href="/releases"]')).toBeTruthy()
+    expect([...view.container.querySelectorAll('article ul')].map((list) => list.children.length)).toEqual([3, 3, 3])
 
     const proLink = view.find('a', 'Choose Pro')
     expect(proLink.getAttribute('href')).toBe('/login?next=%2Fbilling%2Fplans')
@@ -71,6 +73,9 @@ describe('PricingPage', () => {
     expect(view.text()).toContain('自带 API Key')
     expect(view.text()).toContain('¥17.5')
     expect(view.text()).toContain('¥210/年')
+    expect(view.text()).toContain('¥1,360')
+    expect(view.find('h2', '专业版').textContent).toBe('专业版')
+    expect(view.find('h2', '旗舰版').textContent).toBe('旗舰版')
 
     expect(view.find('a', '选择专业版').getAttribute('href')).toBe('/zh-CN/billing/plans')
     expect(view.find('a', '前往购买额度包').getAttribute('href')).toBe('/zh-CN/billing/plans?tab=credits')
@@ -78,10 +83,14 @@ describe('PricingPage', () => {
     await view.click(view.find('button', '月付'))
     expect(view.text()).toContain('¥35')
     expect(view.text()).toContain('¥70')
+    expect(view.text()).toContain('按月购买 · 不自动续费')
+    expect(view.text()).not.toContain('按月计费 · 随时取消')
 
     await view.click(view.find('button', 'USD ($)'))
     expect(view.text()).toContain('$5')
     expect(view.text()).toContain('$10')
+    expect(view.text()).toContain('按月计费 · 随时取消')
+    expect(view.text()).not.toContain('按月购买 · 不自动续费')
   })
 
   it.each(LANG_CODES)('builds localized SEO tags and BreadcrumbList JSON-LD for %s /pricing', (lang) => {
