@@ -2,10 +2,10 @@ export default {
   hero: {
     eyebrow: '開源免費 · macOS App',
     title: '一個快捷鍵，\nMac 上的事就搞定。',
-    subtitle: '按下 ⌘Space，在超級搜尋框裡找檔案、執行指令、使用小工具，或直接請 AI Agent 幫忙。也內建語音輸入、截圖錄影和剪貼簿紀錄。',
+    subtitle: '用超級搜尋找檔案、下指令，用圓環開工具；還有語音輸入、截圖錄影、剪貼簿和 AI 助理。',
     download: '下載 Mac 版',
     source: '在 GitHub 上按 Star',
-    requirement: 'macOS 13+ · 支援 Apple 晶片與 Intel · 不需註冊即可使用',
+    requirement: 'macOS 13+ · Apple 晶片與 Intel',
     demoLabel: 'Typeflux 示範',
     scenes: {
       agent: {
@@ -20,7 +20,7 @@ export default {
       },
       ring: {
         label: '圓環',
-        hint: '按住呼出圓環，移向操作放開即執行',
+        hint: '按住開啟，滑向操作再放開',
       },
     },
   },
@@ -29,36 +29,31 @@ export default {
     items: {
       dictation: '語音輸入',
       launcher: '超級搜尋',
-      chat: 'AI 聊天',
-      capture: '截圖工具',
+      chat: 'AI 助理',
+      capture: '截圖',
       recorder: '螢幕錄影',
-      clipboard: '剪貼簿管理',
-      translator: '翻譯工具',
+      clipboard: '剪貼簿記錄',
+      translator: '翻譯',
     },
   },
   entrances: {
-    title: '四個入口，都只差一個快捷鍵',
-    subtitle: '每個入口都在你目前的位置打開，不用切換 App。所有快捷鍵都可以在設定中修改。',
+    title: '用鍵盤、滑鼠或語音，隨手開啟。',
     items: {
       agent: {
         name: 'AI Agent',
-        action: '對話',
-        desc: '能聊天、搜尋、瀏覽網頁、執行指令、處理你的檔案。',
+        desc: '查資料、改檔案、執行指令。',
       },
       launcher: {
         name: '超級搜尋',
-        action: '輸入就能找到、辦到',
-        desc: '叫出超級搜尋框，就能找 App、搜尋文件內容、執行指令，或直接問 AI。',
+        desc: '找 App、搜文件、下指令或問 AI。',
       },
       voice: {
         name: '語音輸入',
-        action: '按住說話',
-        desc: '在任何輸入框裡說話打字，或選取文字後說出要怎麼改。',
+        desc: '開口就能輸入，選取文字也能用說的改。',
       },
       ring: {
         name: '圓環',
-        action: '滑鼠旁快捷選單',
-        desc: '常用操作排成一圈，在滑鼠下方彈出，移向目標放開即執行。',
+        desc: '游標旁選操作，放開執行。',
       },
     },
     more: '了解更多',
@@ -66,79 +61,79 @@ export default {
   agent: {
     badge: 'AI Agent',
     title: '真正能幫你把事做完的 AI Agent',
-    subtitle: '不只是聊天框。Typeflux 會聊天、上網搜尋、開啟網頁、讀寫檔案、執行指令，還能操作 App，直到把事情做完。讓它幫你整理「下載項目」資料夾、查出 Mac 為什麼慢，或把會議紀錄改成週報。',
+    subtitle: '查資料、改檔案、執行指令、操作 App，直接把事做完。',
     capabilities: {
       chat: {
         title: '對話',
-        desc: '支援長對話、歷史紀錄、附件、截圖和圖表。',
+        desc: '長對話、附件與圖表',
       },
       web: {
         title: '上網搜尋',
-        desc: '幫你查資料，並註明資訊來源。',
+        desc: '搜尋資料並附上來源',
       },
       browser: {
         title: '內建瀏覽器',
-        desc: '在側邊欄開啟網站、讀取頁面、填寫表單。',
+        desc: '在側欄瀏覽網頁、填表',
       },
       files: {
         title: '你的檔案',
-        desc: '在你授權的資料夾裡讀寫檔案。',
+        desc: '讀寫已授權的資料夾',
       },
       commands: {
         title: '執行指令',
-        desc: '在你的 Mac 上執行終端機指令和腳本。',
+        desc: '執行終端機指令和腳本',
       },
       computer: {
         title: '操作 App',
-        desc: '看螢幕、點擊、輸入，替你完成操作。',
+        desc: '看畫面、點選與輸入',
       },
       code: {
         title: '程式碼與專案',
-        desc: '執行程式碼、修改專案，並預覽做出來的東西。',
+        desc: '修改專案並預覽結果',
       },
       images: {
         title: '產生圖片',
-        desc: '用你選擇的服務商產生圖片。',
+        desc: '接上自己的生圖服務',
       },
       memory: {
         title: '記憶與筆記',
-        desc: '記住你的偏好，把回答存進筆記本。',
+        desc: '記住偏好，把回答存成筆記',
       },
       skills: {
         title: 'Skills',
-        desc: '從 GitHub 安裝技能，教它做新的事。',
+        desc: '從 GitHub 安裝技能',
       },
       mcp: {
         title: 'MCP',
-        desc: '連接外部工具和資料來源。',
+        desc: '連接外部工具與資料',
       },
       models: {
         title: '任何模型',
-        desc: 'Typeflux Cloud，或你自己的 OpenAI、Anthropic、Ollama。',
+        desc: 'Cloud、自訂 API 或 Ollama',
       },
     },
     examplesTitle: '試著這樣問',
     examples: [
-      '把「下載項目」資料夾依檔案類型整理一下',
-      '我的 Mac 為什麼這麼燙？',
-      '總結這三份 PDF，把重點存進筆記',
-      '看看 GitHub 上的未讀通知，整理成待辦',
-      '幫我做一個時間戳轉換的小工具',
-      '依拍攝日期替這些照片重新命名',
+      '按類型整理下載資料夾',
+      '查查 Mac 為何過熱',
+      '摘要三份 PDF 並存成筆記',
+      '把 GitHub 通知整理成待辦',
+      '做個時間戳記轉換工具',
+      '依拍攝日期重新命名照片',
     ],
-    modesTitle: '它能自己做多少，由你決定',
+    modesTitle: '操作權限由你決定',
     modes: {
       strict: {
         name: '每步都問',
-        desc: '每次呼叫工具都要你核准。',
+        desc: '每次使用工具前先確認',
       },
       standard: {
         name: '標準',
-        desc: '讀取類操作自動進行，修改前先問你。',
+        desc: '自動讀取，修改前先問',
       },
       auto: {
         name: '全自動',
-        desc: '每一步都自動執行，適合放心交給它的長任務。',
+        desc: '信任的任務自動執行',
       },
     },
     demo: {
@@ -165,39 +160,39 @@ export default {
   launcher: {
     badge: '超級搜尋',
     title: '打幾個字，什麼都找得到、都能執行',
-    subtitle: '在超級搜尋框裡找 Mac 上的 App 和檔案、搜尋文件內容、執行終端機指令，或直接問 AI。超級搜尋框可以在螢幕中央開啟，也可以停在你上次拖到的位置。',
+    subtitle: '找 App、搜文件內文、下指令，按 ⌘↩ 問 AI。',
     capabilities: {
       files: {
         title: '任何檔案',
-        desc: '全碟檔名秒搜，支援拼音和路徑比對。',
+        desc: '支援拼音與路徑比對',
       },
       content: {
         title: '文件內容',
-        desc: '在本機搜尋 PDF、Markdown、文字檔裡的內容（Apple 晶片）。',
+        desc: '搜尋 PDF 等內文（Apple 晶片）',
       },
       commands: {
         title: '任何指令',
-        desc: '在浮動終端機裡執行，或交給「終端機」和 iTerm。',
+        desc: '用浮動終端機或 iTerm',
       },
       ask: {
         title: '一鍵問 AI',
-        desc: '輸入任何內容後按 ⌘↩，直接開始對話。',
+        desc: '輸入後按 ⌘↩ 提問',
       },
       apps: {
         title: 'App 與視窗',
-        desc: '開啟、切換、結束 App，不用碰滑鼠。',
+        desc: '開啟、切換或結束 App',
       },
       system: {
         title: '系統控制',
-        desc: '睡眠、深色模式、藍牙、系統資訊和即時監控。',
+        desc: '睡眠、深色模式、藍牙與監控',
       },
       web: {
         title: '網頁與瀏覽器',
-        desc: '搜尋網頁，或直接跳到已開啟的分頁和書籤。',
+        desc: '直達開啟的分頁與書籤',
       },
       calc: {
         title: '即時結果',
-        desc: '邊輸入邊出結果：計算、進位轉換、翻譯、日期。',
+        desc: '邊打邊算、換算或翻譯',
       },
     },
     demos: {
@@ -216,7 +211,6 @@ export default {
   forms: {
     badge: '形態',
     title: '照你喜歡的樣子出現',
-    subtitle: '語音膠囊出現在哪裡、聊天以什麼形態打開，都由你選。不用的時候，它們從不打擾你。',
     tabs: {
       capsule: '語音膠囊',
       chat: '聊天與超級搜尋',
@@ -224,37 +218,37 @@ export default {
     capsule: {
       bottom: {
         name: '底部膠囊',
-        desc: '螢幕底部置中的小膠囊，輕巧不打擾，適合所有顯示器。',
+        desc: '在下方隨時確認輸入狀態',
       },
       orb: {
         name: '光球膠囊',
-        desc: '光球隨聲音律動，滑鼠停留時才顯示按鈕。',
+        desc: '隨聲音跳動，游標移近顯示按鈕',
       },
       corner: {
         name: '頂角卡片',
-        desc: '像 Siri 一樣出現在選單列下方的左上角或右上角，即時顯示轉寫。',
+        desc: '在螢幕上角即時顯示文字',
       },
       notch: {
         name: '瀏海島',
-        desc: '從 MacBook 瀏海中長出來，視線不必離開螢幕頂端。',
+        desc: '沿著 MacBook 瀏海展開',
       },
     },
     chat: {
       launcher: {
         name: '完整模式',
-        desc: '超級搜尋框會置中顯示，或停在你上次拖到的位置。',
+        desc: '置中，或記住上次的位置',
       },
       compact: {
         name: '簡約模式',
-        desc: '輸入前，超級搜尋框只顯示一行。',
+        desc: '輸入前只佔一列',
       },
       quick: {
         name: '快速回答',
-        desc: '答案直接顯示在超級搜尋框裡，不用開新視窗。',
+        desc: '就地看回答，免切視窗',
       },
       workspace: {
         name: '工作區',
-        desc: '歷史對話、聊天區，以及放瀏覽器和預覽的側邊欄。',
+        desc: '同個視窗看記錄、網頁和檔案',
       },
     },
     sample: {
@@ -264,23 +258,23 @@ export default {
   voice: {
     badge: '語音輸入',
     title: '想到哪說到哪，任何 App 都能輸入',
-    subtitle: '按住快捷鍵，自然地說，放開。帶標點的文字直接出現在游標處，瀏覽器、編輯器、終端機、聊天軟體都一樣。比打字快約四倍。',
+    subtitle: '按住 Fn 說話，放開即在游標處輸入。',
     points: [
       {
-        title: '能打字的地方都能用',
-        desc: '不需要外掛或整合。只要有輸入框，Typeflux 就能寫進去。',
+        title: '各 App 通用',
+        desc: '不用外掛，有輸入欄就能說',
       },
       {
-        title: '用語音改寫',
-        desc: '選取文字，說「再精簡一點」或「翻成英文」，結果直接取代選取內容。',
+        title: '選取後開口改',
+        desc: '選取後說「縮短」或「翻譯」',
       },
       {
-        title: '不同情境，不同人設',
-        desc: '工作信件、筆記、聊天各用一套語氣和詞彙；還能替第二個快捷鍵單獨設定人設。',
+        title: '依情境設定語氣',
+        desc: '郵件、聊天各設語氣與快捷鍵',
       },
       {
-        title: '本機或雲端引擎',
-        desc: 'SenseVoice、Whisper、Qwen3-ASR 可離線執行；也可以用支援 60 多種語言的雲端即時辨識。',
+        title: '本機與雲端',
+        desc: 'Whisper 或 SenseVoice 可離線用',
       },
     ],
     stats: [
@@ -307,48 +301,48 @@ export default {
   capture: {
     badge: '截圖錄影',
     title: '截圖、長截圖、螢幕錄影，一個就夠',
-    subtitle: '框選一塊區域、截下整個螢幕，或把一直往下捲的長頁面拼成一張圖。錄影可以帶上系統聲音和攝影機，匯出 MP4 或 GIF，再標註、分享。',
+    subtitle: '框選、截長圖、錄影轉 GIF，截完就能取字、打碼或問 AI。',
     modes: {
       region: {
         name: '框選截圖',
-        desc: '拖出想要的區域，放大鏡幫你對齊到像素。',
+        desc: '用放大鏡對準像素',
       },
       fullScreen: {
         name: '全螢幕截圖',
-        desc: '一鍵截下整個螢幕。',
+        desc: '一鍵擷取整個螢幕',
       },
       scrolling: {
         name: '長截圖',
-        desc: '自動幫你捲動頁面，拼成一張完整的長圖。',
+        desc: '自動捲動並拼接頁面',
       },
       recording: {
         name: '螢幕錄影',
-        desc: '支援系統聲音、麥克風和攝影機子母畫面，可以暫停和裁剪。',
+        desc: '收音、錄鏡頭，也能裁剪',
       },
       gif: {
         name: 'GIF',
-        desc: '把一段短錄影變成隨處可播的 GIF。',
+        desc: '短片轉成動圖',
       },
     },
-    toolsTitle: '截完之後，還能',
-    tools: ['箭頭、形狀和標註框', '序號步驟', '馬賽克', '辨識並遮蓋手機號碼', '美化背景', '釘選到螢幕', '截圖取字', '截圖翻譯', '截圖問 AI'],
+    toolsTitle: '截完直接處理',
+    tools: ['箭頭與標註', '步驟編號', '馬賽克', '手機號碼遮蔽', '美化背景', '釘選到螢幕', '截圖取字', '截圖翻譯', '截圖問 AI'],
   },
   clipboard: {
     badge: '剪貼簿',
-    title: '拷貝過的一切，想保留多久就多久',
-    subtitle: '按 ⌥⌘O，剪貼簿紀錄以卡片形式從螢幕底部滑出：文字、連結、程式碼、圖片，都能搜尋、隨時貼上。',
+    title: '複製過的，隨時找回。',
+    subtitle: '按 {shortcut} 開啟，清單與卡片架隨時切換。',
     points: [
       {
-        title: '保留一天，或者永久',
-        desc: '紀錄保留多久由你決定。釘選的項目和片段永不過期。',
+        title: '自訂保留期限',
+        desc: '一天到永久，重要項目可釘選',
       },
       {
-        title: '一秒找到',
-        desc: '全文搜尋，依 App 篩選，或按 ⌘1–9 直接貼上。',
+        title: '搜尋後直接貼上',
+        desc: '全文搜尋、依 App 篩選，⌘1–9 可貼上',
       },
       {
         title: '常用片段',
-        desc: '把地址、常用回覆存成片段，在哪裡都能貼上。',
+        desc: '存好地址與常用回覆，隨時取用',
       },
     ],
     retentionTitle: '紀錄保留',
@@ -385,8 +379,8 @@ export default {
   ring: {
     badge: '圓環',
     title: '滑鼠在哪，操作就在哪',
-    subtitle: '按住快捷鍵，圓環在滑鼠下方彈出。劃向一個操作後放開就會執行，移回中間再放開就取消。最多 8 格，可以放 Typeflux 功能、App、網址、資料夾、組合鍵、捷徑或系統開關。',
-    tryTitle: '在這裡試一下',
+    subtitle: '在游標旁開啟，最多 8 項，可隨使用中的 App 切換。',
+    tryTitle: '按住下方桌面試試',
     centerTitle: 'Typeflux',
     ran: '已執行「{action}」',
     actions: {
@@ -399,10 +393,10 @@ export default {
     },
     label: '圓環示範。按住即可在指標處打開圓環。',
     steps: [
-      ['按住', '下方桌面任意位置（或按住空白鍵）：圓環出現在指標處。'],
-      ['朝一個方向劃動', '，扇區隨之高亮；越過外圈時，邊緣會被拉向指標。'],
-      ['放開', '即執行；移回中心再放開則取消。'],
-      ['只點一下', '（或輕按空白鍵）圓環保持打開，可點擊扇區、按 1–6 或方向鍵加 Return。'],
+      ['按住', '桌面任一處或空白鍵開啟'],
+      ['滑向', '要用的扇區就會亮起'],
+      ['放開', '執行，移回圓心可取消'],
+      ['輕點', '保持展開，按 1–6 選取'],
     ],
     holding: '按住中…',
     effects: {
@@ -422,78 +416,77 @@ export default {
   },
   more: {
     title: '還有許多每天都用得到的小功能',
-    subtitle: '在超級搜尋框裡輸入一個關鍵詞就能打開。',
     items: {
       translate: {
         name: '翻譯',
-        desc: '多個翻譯引擎並排比較，選取文字或螢幕區域都能翻。',
+        desc: '多引擎對照，選字或截圖就能翻',
       },
       wordBook: {
         name: '單字本',
-        desc: '查過的字存下來，隨時複習。',
+        desc: '查過的單字隨手存',
       },
       calendar: {
         name: '行事曆',
-        desc: '月曆、假日、農曆和你的行程。',
+        desc: '月曆、農曆、假日與行程',
       },
       monitor: {
         name: '系統監控',
-        desc: 'CPU、記憶體、磁碟、網路和處理程序。',
+        desc: 'CPU、記憶體、磁碟與程序',
       },
       terminal: {
         name: '終端機',
-        desc: '在小型浮動終端機裡執行一次性指令。',
+        desc: '輕巧的浮動終端機',
       },
       notebook: {
         name: '筆記本',
-        desc: '對話、AI 結果、截圖文字都能存成 Markdown 筆記。',
+        desc: '對話和摘錄存成 Markdown',
       },
       emoji: {
         name: '表情符號',
-        desc: '依名稱搜尋並貼上表情符號。',
+        desc: '依名稱找表情符號並貼上',
       },
       tabs: {
         name: '分頁與書籤',
-        desc: '支援 Safari、Chrome、Arc、Edge 和 Dia。',
+        desc: '支援 Safari、Chrome 等瀏覽器',
       },
     },
   },
   custom: {
     badge: '自訂',
-    title: '少了個功能？一分鐘做一個。',
-    subtitle: 'Typeflux 不是一份固定的功能清單，而是一個平台。讓 Agent 幫你做工具、自己寫工作流程，或是裝上 Skills、接入 MCP。',
+    title: '少個工具？自己加。',
+    subtitle: '請 AI 寫新工具，或用自己的腳本擴充超級搜尋。',
     items: {
       aiBuild: {
         title: '讓 AI 幫你做',
-        desc: '在聊天裡描述你想要的工具，Agent 會寫好、測試好，並加到超級搜尋裡。',
+        desc: '描述需求，測試後加入搜尋',
       },
       workflows: {
         title: '用任何語言寫工作流程',
-        desc: 'Python、Node、Shell 都行：一個資料夾，一份清單，一個關鍵詞。',
+        desc: '用關鍵字呼叫 Python、Node 或 Shell',
       },
       gallery: {
         title: '18 個現成工作流程',
-        desc: '時間戳、JSON、QR Code、UUID、匯率、Cron 等等。',
+        desc: '裝好時間戳記、JSON 或 QR Code 工具',
       },
       alfred: {
         title: '相容 Alfred 腳本',
-        desc: '支援 Alfred Script Filter 的 JSON 輸出格式，現有腳本可以直接沿用。',
+        desc: '直接沿用 Script Filter 輸出',
       },
       aiCommands: {
         title: '自訂 AI 指令',
-        desc: '把一段提示詞變成關鍵詞，例如 rw 潤飾、sum 摘要。',
+        desc: '用關鍵字觸發潤飾或摘要',
       },
       hotkeys: {
         title: '任何功能都能綁快捷鍵',
-        desc: '替任何關鍵詞綁定全域快捷鍵，按下就直接執行。',
+        desc: '任一關鍵字都能綁全域快捷鍵',
       },
       skills: {
         title: 'Agent 技能',
-        desc: '從 GitHub 安裝 Skills，教 Agent 做新的事。',
+        desc: '從 GitHub 安裝任務技能',
       },
       mcp: {
         title: 'MCP 服務',
-        desc: '把 Agent 接到你自己的工具和資料上。',
+        desc: '接上你設定的工具與資料',
       },
     },
     demo: {
@@ -505,69 +498,83 @@ export default {
   },
   scenarios: {
     title: '從早到晚，一個 App 就夠了',
-    subtitle: '看看不同的人怎麼用它。',
     tabs: {
       developer: {
         name: '開發者',
         steps: [
-          '在超級搜尋框裡輸入 > git status，不用打開終端機。',
-          '讓 Agent 讀取日誌檔，解釋測試為什麼失敗。',
-          '直接在編輯器裡口述 commit 訊息或程式碼審查意見。',
-          '用長截圖截下整個出錯頁面，貼進 Issue。',
+          '在超級搜尋框執行 > git status。',
+          '請 AI 看記錄，找出測試失敗原因。',
+          '在編輯器口述提交訊息和審查意見。',
+          '把錯誤頁面截成長圖貼到 Issue。',
         ],
       },
       writer: {
         name: '寫作與行銷',
-        steps: ['讓 Agent 在瀏覽器裡查資料，並把重點存成筆記。', '憑裡面的一句話，找到上一季的報告。', '全速口述初稿，再說一句「再緊湊一點」。', '從剪貼簿卡片裡找回之前拷貝的片段。'],
+        steps: [
+          '請 AI 找資料，把重點存成筆記。',
+          '搜報告裡的一句話，找回原檔。',
+          '先口述想法，再把草稿整理成文。',
+          '從剪貼簿卡片找回之前的摘錄。',
+        ],
       },
       student: {
         name: '學生與研究',
-        steps: ['讓 Agent 比較三篇論文，列出差異。', '用截圖取字，從投影片或掃描版 PDF 裡拷貝文字。', '錄一段螢幕操作，匯出 GIF 傳給同學。', '閱讀時把生字存進單字本。'],
+        steps: [
+          '請 AI 比對三篇論文，列出差異。',
+          '從投影片或掃描版 PDF 截圖取字。',
+          '錄下操作，匯出 GIF 給同學。',
+          '邊讀邊把生字收進單字本。',
+        ],
       },
       global: {
         name: '跨語言工作',
-        steps: ['選取一則訊息，在超級搜尋框裡輸入 fy，把它翻成你熟悉的語言。', '用語音回覆，讓翻譯人設幫你寫成對方的語言。', '翻譯螢幕上的任意區域，圖片、影片字幕都可以。', '讓 Agent 用對方的語言草擬一封回信。'],
+        steps: [
+          '選取訊息，輸入 fy 翻成熟悉的語言。',
+          '先用中文口述，再翻成對方的語言。',
+          '框選圖片或影片字幕直接翻譯。',
+          '請 AI 用對方的語言起草回信。',
+        ],
       },
     },
   },
   privacy: {
     title: '能力很強，控制權仍在你手上',
-    subtitle: '每個請求送到哪裡、Agent 能自己做多少，都由你決定。',
+    subtitle: '本機或雲端、檔案範圍與操作權限，都由你設定。',
     items: [
       {
-        title: '在本機執行',
-        desc: '本機語音模型可離線使用，你的聲音不必離開這台裝置。',
+        title: '本機語音',
+        desc: '本機模型離線辨識，音訊留在裝置上。',
       },
       {
-        title: '自帶模型',
-        desc: '支援 OpenAI 相容、Anthropic、Responses 和 Ollama 介面，使用你自己的 Key。',
+        title: '自備模型',
+        desc: '支援 OpenAI、Anthropic、Ollama 等服務。',
       },
       {
         title: '私密對話',
-        desc: 'Agent 對話及其紀錄可以只保存在這台 Mac 上。',
+        desc: '私密對話的聊天記錄只存在本機。',
       },
       {
-        title: '界線由你設定',
-        desc: '預設情況下，修改檔案、執行指令前都會先問你，範圍限定在你授權的資料夾。',
+        title: '操作權限',
+        desc: '自訂授權資料夾，預設修改前會先問。',
       },
       {
-        title: '不留存資料',
-        desc: '我們不收集、不儲存、不分析你的語音和文字。',
+        title: '雲端處理',
+        desc: '雲端功能由所選服務處理資料。',
       },
       {
-        title: '開源',
-        desc: '全部程式碼以 AGPL-3.0 公開，任何人都可以稽核。',
+        title: '開放原始碼',
+        desc: '以 AGPL-3.0 公開原始碼，可供查核。',
       },
     ],
   },
   ios: {
     badge: '即將推出',
-    title: 'Typeflux iPhone 版正在籌備中',
-    desc: '在 iPhone 上繼續你的對話，用語音輸入，使用 Typeflux Cloud 或你自己的模型。我們正在準備上架。',
+    title: 'Typeflux iPhone 版籌備中',
+    desc: '在 iPhone 接著聊、用語音輸入，支援 Cloud 或自訂模型。',
   },
   closing: {
     title: '一個快捷鍵，把事搞定',
-    subtitle: '以 AGPL-3.0 開源、免費。下載後按下 ⌘Space，讓它幫你做點什麼。',
+    subtitle: '找檔案、滑圓環、截長圖，或直接交給 AI。',
     download: '免費下載 Typeflux',
     github: '在 GitHub 上按 Star',
   },

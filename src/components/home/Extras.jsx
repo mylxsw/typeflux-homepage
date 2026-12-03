@@ -21,7 +21,7 @@ export function MoreTools({ copy }) {
   return (
     <section className={`${styles.section} ${styles.tinted}`} id="more">
       <div className="container">
-        <Heading title={copy.title} subtitle={copy.subtitle} />
+        <Heading title={copy.title} />
         <ul className={styles.toolGrid}>
           {MORE_TOOLS.map(({ id, icon }) => (
             <li key={id} className={styles.tool}>

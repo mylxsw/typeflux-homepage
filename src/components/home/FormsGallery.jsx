@@ -23,7 +23,7 @@ export default function FormsGallery({ copy, ui, agentDemo }) {
   return (
     <section className={styles.section} id="forms">
       <div className="container">
-        <Heading badge={copy.badge} title={copy.title} subtitle={copy.subtitle} />
+        <Heading badge={copy.badge} title={copy.title} />
         <div className={styles.segmented} role="tablist" aria-label={copy.title}>
           {GROUPS.map((id, i) => (
             <button

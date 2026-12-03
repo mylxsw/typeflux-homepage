@@ -11,7 +11,7 @@ export function Entrances({ copy }) {
   return (
     <section className={styles.section} id="features">
       <div className="container">
-        <Heading title={copy.title} subtitle={copy.subtitle} />
+        <Heading title={copy.title} />
         <div className={styles.entranceGrid}>
           {ENTRANCES.map((entrance) => {
             const item = copy.items[entrance.id]
@@ -19,7 +19,6 @@ export function Entrances({ copy }) {
               <a key={entrance.id} href={`#${entrance.id}`} className={styles.entranceCard} data-accent={entrance.id}>
                 <span className={styles.entranceIcon}><Icon name={entrance.icon} size={22} /></span>
                 <span className={styles.entranceName}>{item.name}</span>
-                <span className={styles.entranceAction}>{item.action}</span>
                 <Keys keys={entrance.keys} then={entrance.then} className={styles.entranceKeys} />
                 <span className={styles.entranceDesc}>{item.desc}</span>
                 <span className={styles.entranceMore}>
@@ -51,7 +50,7 @@ export function Scenarios({ copy }) {
   return (
     <section className={`${styles.section} ${styles.tinted}`} id="scenarios">
       <div className="container">
-        <Heading title={copy.title} subtitle={copy.subtitle} />
+        <Heading title={copy.title} />
         <Reveal className={styles.scenarios}>
           <div className={styles.scenarioTabs} role="tablist" aria-label={copy.title}>
             {SCENARIO_TABS.map((tab, i) => (
