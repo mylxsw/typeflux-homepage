@@ -29,9 +29,11 @@ function setPreferredBillingTab(tab) {
   }
 }
 
-function formatMoney(amount, currency) {
+function formatMoney(amount, currency, lang) {
   const symbol = currency === 'cny' ? '¥' : '$'
-  const formatted = Number.isInteger(amount) ? String(amount) : amount.toFixed(currency === 'cny' ? 1 : 2)
+  const formatted = Number.isInteger(amount)
+    ? new Intl.NumberFormat(lang).format(amount)
+    : amount.toFixed(currency === 'cny' ? 1 : 2)
   return `${symbol}${formatted}`
 }
 
@@ -79,7 +81,7 @@ export default function PricingPage() {
           <div className={styles.heroInner}>
             <span className={styles.eyebrow}>{copy.eyebrow}</span>
             <h1 className={styles.title}>{copy.title}</h1>
-            <p className={styles.subtitle}>{copy.subtitle}</p>
+            {copy.subtitle ? <p className={styles.subtitle}>{copy.subtitle}</p> : null}
 
             <div className={styles.controls}>
               <div className={styles.segmented} role="group" aria-label={copy.billingLabel}>
@@ -130,14 +132,15 @@ export default function PricingPage() {
               const monthlyEquivalent = plan.paid
                 ? (interval === 'year' ? pricing.year / 12 : pricing.month)
                 : 0
+              const monthlyNote = currency === 'cny' ? copy.billedMonthlyPrepaid : copy.billedMonthly
               const billingNote = !plan.paid
                 ? copy.forever
                 : interval === 'year'
                   ? formatPricingText(copy.billedYearly, {
-                      total: formatMoney(pricing.year, currency),
+                      total: formatMoney(pricing.year, currency, lang),
                       save: pricing.savePercent,
                     })
-                  : copy.billedMonthly
+                  : monthlyNote
 
               const ctaHref = plan.paid ? paidPlanHref : releasesPath
 
@@ -153,13 +156,13 @@ export default function PricingPage() {
                         <span className={styles.popularBadge}>{copy.popularBadge}</span>
                       ) : null}
                     </div>
-                    <p className={styles.planDesc}>{planCopy.desc}</p>
+                    {planCopy.desc ? <p className={styles.planDesc}>{planCopy.desc}</p> : null}
                   </div>
 
                   <div className={styles.priceBlock}>
                     <div className={styles.priceRow}>
                       <span className={styles.priceAmount}>
-                        {plan.paid ? formatMoney(monthlyEquivalent, currency) : copy.freePrice}
+                        {plan.paid ? formatMoney(monthlyEquivalent, currency, lang) : copy.freePrice}
                       </span>
                       {plan.paid ? <span className={styles.priceUnit}>{copy.perMonth}</span> : null}
                     </div>
@@ -176,7 +179,7 @@ export default function PricingPage() {
                     {planCopy.features.map((feature) => (
                       <li key={feature}>
                         <CheckIcon />
-                        <span>{feature}</span>
+                        <span>{lang === 'en' ? feature.replace(/ (?=\S+$)/, '\u00a0') : feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -199,7 +202,7 @@ export default function PricingPage() {
         <div className="container">
           <div className={styles.openSourceBox}>
             <div className={styles.sectionHead}>
-              <span className={styles.sectionEyebrow}>{copy.openSource.eyebrow}</span>
+              {copy.openSource.eyebrow ? <span className={styles.sectionEyebrow}>{copy.openSource.eyebrow}</span> : null}
               <h2>{copy.openSource.title}</h2>
             </div>
             <div className={styles.byokGrid}>
@@ -237,9 +240,9 @@ export default function PricingPage() {
       <section className={styles.packsSection} id="credit-packs">
         <div className="container">
           <div className={styles.sectionHead}>
-            <span className={styles.sectionEyebrow}>{copy.packs.eyebrow}</span>
+            {copy.packs.eyebrow ? <span className={styles.sectionEyebrow}>{copy.packs.eyebrow}</span> : null}
             <h2>{copy.packs.title}</h2>
-            <p>{copy.packs.subtitle}</p>
+            {copy.packs.subtitle ? <p>{copy.packs.subtitle}</p> : null}
           </div>
           <div className={styles.packGrid}>
             {CREDIT_PACK_CATALOG.map((pack) => (
@@ -250,9 +253,9 @@ export default function PricingPage() {
                   })}
                 </div>
                 <div className={styles.packPrice}>
-                  {formatMoney(pack[currency], currency)}
+                  {formatMoney(pack[currency], currency, lang)}
                 </div>
-                <div className={styles.packValidity}>{copy.packs.validity}</div>
+                {copy.packs.validity ? <div className={styles.packValidity}>{copy.packs.validity}</div> : null}
               </div>
             ))}
           </div>
