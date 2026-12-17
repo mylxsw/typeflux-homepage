@@ -8,6 +8,7 @@ import { publishedBlogLanguages } from '../src/lib/blogContent.js'
 import { DEFAULT_LANG, LANG_CODES, localizedPath } from '../src/lib/localePath.js'
 import { LOGIN_ROUTES, PRIVATE_APP_ROUTES, PUBLIC_ROUTES } from '../src/lib/routes.js'
 import { SITE_ORIGIN } from '../src/lib/site.js'
+import { checkRobots } from './lib/robots.mjs'
 import { readBlogPosts } from './lib/blog-files.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
@@ -89,15 +90,6 @@ function hasRobotsDirectives(value) {
   return directives.has('noindex') && directives.has('nofollow')
 }
 
-function checkRobots(text) {
-  const rules = text.split(/\r?\n/).map((line) => line.split('#')[0].trim()).filter(Boolean)
-  check(rules.some((line) => /^user-agent:\s*\*$/i.test(line)), 'robots.txt is missing User-agent: *')
-  check(rules.some((line) => /^allow:\s*\/$/i.test(line)), 'robots.txt is missing Allow: /')
-  check(!rules.some((line) => /^disallow:\s*\S/i.test(line)), 'robots.txt blocks crawling public URLs or private noindex')
-  const sitemaps = rules.filter((line) => /^sitemap:/i.test(line)).map((line) => line.slice('sitemap:'.length).trim())
-  check(sitemaps.length === 1 && sitemaps[0] === `${SITE_ORIGIN}/sitemap.xml`, 'robots.txt advertises the wrong sitemap')
-}
-
 export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } = {}) {
   const target = new URL(origin)
   check(['http:', 'https:'].includes(target.protocol) && target.pathname === '/' && !target.search
@@ -157,7 +149,7 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
     const privatePaths = LANG_CODES.flatMap((lang) => [...LOGIN_ROUTES, ...PRIVATE_APP_ROUTES]
       .map((route) => ({ path: localizedPath(lang, route), login: LOGIN_ROUTES.includes(route) })))
 
-    probe('/robots.txt', async () => checkRobots((await request('/robots.txt', 200, 'text/plain')).body))
+    probe('/robots.txt', async () => checkRobots((await request('/robots.txt', 200, 'text/plain')).body, SITE_ORIGIN))
     probe('/sitemap.xml', async () => {
       const { body } = await request('/sitemap.xml', 200, 'xml')
       checkSitemap(parser.parseFromString(body, 'application/xml'), pages)
