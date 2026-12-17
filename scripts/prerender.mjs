@@ -1,4 +1,4 @@
-// Prerenders every public route in every language to static HTML.
+// Prerenders each public route in its published languages to static HTML.
 // Runs after `vite build` (client) and `vite build --ssr` (server bundle):
 //
 //   vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs

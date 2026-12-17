@@ -16,6 +16,10 @@ const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const blog = fileURLToPath(new URL('../src/content/blog/', import.meta.url))
 const sitemapNS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 const xhtmlNS = 'http://www.w3.org/1999/xhtml'
+const legalTitles = new Map([
+  ['/privacy', 'Privacy Policy for Typeflux'],
+  ['/terms', 'Terms of Service for Typeflux'],
+])
 const legacyQuery = '?seo_check=1&value=a%2Bb'
 export const BILLING_API_PROBE = '/api/v1/billing/plans'
 export const MOCK_BILLING_CODE = 'SEO_CHECK_UNAUTHORIZED'
@@ -29,7 +33,7 @@ function check(condition, message) {
 }
 
 function expectedPages(posts) {
-  const groups = PUBLIC_ROUTES.map((route) => ({ route, languages: LANG_CODES }))
+  const groups = PUBLIC_ROUTES.map((route) => ({ route, languages: legalTitles.has(route) ? [DEFAULT_LANG] : LANG_CODES }))
   if (posts.length) groups.push({ route: '/blog', languages: publishedBlogLanguages(posts) })
   for (const post of posts) {
     groups.push({ route: `/blog/${post.slug}`, languages: post.availableLanguages, post })
@@ -102,9 +106,9 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
   const errors = []
   let requests = 0
 
-  async function request(path, status, type) {
+  async function request(path, status, type, base = target.origin) {
     requests++
-    const response = await httpRequest(target.origin + path, {
+    const response = await httpRequest(base + path, {
       maxRedirections: 0,
       signal: AbortSignal.timeout(15_000),
       headers: {
@@ -156,6 +160,25 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
       checkSitemap(parser.parseFromString(body, 'application/xml'), pages)
     })
 
+    // Use a real plain HTTP connection. A browser can upgrade the URL before
+    // the server receives it, masking the absence of a redirect at the edge.
+    if (target.origin === SITE_ORIGIN) {
+      const plain = new URL(SITE_ORIGIN)
+      plain.protocol = 'http:'
+      for (const path of [...pages.map(page => page.path), '/pricing/', '/sitemap.xml', '/robots.txt']) {
+        probe('HTTP ' + path, async () => {
+          const { headers } = await request(path + legacyQuery, 308, undefined, plain.origin)
+          check(headers.get('Location') === SITE_ORIGIN + path + legacyQuery, 'HTTPS upgrade changed the URL')
+        })
+      }
+    }
+    for (const route of legalTitles.keys()) {
+      for (const lang of LANG_CODES.filter(code => code !== DEFAULT_LANG)) {
+        for (const suffix of ['', '/']) redirect('/' + lang + route + suffix + legacyQuery, route + legacyQuery, 308)
+      }
+    }
+
+    const bodies = new Map()
     for (const page of pages) {
       probe(page.path, async () => {
         const { headers, body } = await request(page.path, 200, 'text/html')
@@ -177,25 +200,35 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
         }))
         const main = html.querySelector('#root main')
         check(main && main.querySelector('h1') && contentText(main).length > 40, 'missing prerendered main content')
-        const mainLanguage = ['/privacy', '/terms'].includes(page.route) ? 'en' : page.lang
-        check((main.lang || html.documentElement.lang) === mainLanguage, `expected main content language ${mainLanguage}`)
-        check(html.title === expected.title && contentText(main) === contentText(expected.querySelector('#root main')),
+        check((main.lang || html.documentElement.lang) === page.lang, 'main language differs from page language')
+        const text = contentText(main)
+        const byText = bodies.get(page.route) || new Map()
+        check(!byText.has(text), 'duplicate main content across languages: ' + byText.get(text))
+        byText.set(text, page.lang)
+        bodies.set(page.route, byText)
+        if (legalTitles.has(page.route)) {
+          check(main.lang === 'en' && main.querySelector('h1').textContent === legalTitles.get(page.route),
+            'expected the English legal document')
+        }
+        check(html.title === expected.title && text === contentText(expected.querySelector('#root main')),
           'prerendered title or body differs from the expected localized build')
 
         const blogPath = localizedPath(page.lang, '/blog')
         const navLinks = Array.from(html.querySelectorAll('header a[href], footer a[href]'))
         check(navLinks.some((link) => link.getAttribute('href') === blogPath) === blogLanguages.includes(page.lang),
           'blog navigation availability differs from the published blog indexes')
-        if (page.title || page.route === '/blog') {
+        check(!navLinks.some(link => /^\/(zh-CN|zh-TW|ja|ko)\/(privacy|terms)\/?$/.test(link.getAttribute('href'))),
+          'navigation links to an unpublished legal translation')
+        if (page.title || page.route === '/blog' || legalTitles.has(page.route)) {
           const expectedOptions = new Map([...page.alternates].filter(([code]) => code !== 'x-default'))
           const seen = new Set()
           for (const option of html.querySelectorAll('a[hreflang]')) {
             const code = option.getAttribute('hreflang')
             check(expectedOptions.get(code) === SITE_ORIGIN + option.getAttribute('href'),
-              'blog language switcher links to an unpublished translation')
+              'language switcher links to an unpublished translation')
             seen.add(code)
           }
-          check(seen.size === expectedOptions.size, 'blog language switcher is missing published translations')
+          check(seen.size === expectedOptions.size, 'language switcher is missing published translations')
         }
 
         if (page.title) {

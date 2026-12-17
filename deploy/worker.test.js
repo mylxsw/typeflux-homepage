@@ -7,7 +7,7 @@ afterEach(() => vi.unstubAllGlobals())
 describe('billing deployment routing', () => {
   it('runs the worker before static assets for billing endpoints', () => {
     const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))
-    expect(config.assets.run_worker_first).toContain('/api/*')
+    expect(config.assets.run_worker_first).toBe(true)
   })
 
   it.each([
@@ -45,16 +45,6 @@ describe('billing deployment routing', () => {
 
 describe('public API and outbound deployment routing', () => {
   const locales = ['', '/zh-CN', '/zh-TW', '/ja', '/ko']
-  it('bypasses static HTML for every API and localized redirect route', () => {
-    const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))
-    expect(config.assets.run_worker_first).toContain('/api/*')
-    for (const locale of locales) {
-      for (const prefix of ['/go/*', '/d/*']) {
-        expect(config.assets.run_worker_first).toContain(`${locale}${prefix}`)
-      }
-    }
-  })
-
   it.each(locales.flatMap((locale) => [
     [`${locale}/go/github/repository`, '/go/github/repository', 'https://github.com/mylxsw/typeflux'],
     [`${locale}/go/github/releases`, '/go/github/releases', 'https://github.com/mylxsw/typeflux/releases'],
@@ -111,7 +101,36 @@ describe('private sign-in routing', () => {
   })
 
   it('returns a 404 for unknown sign-in subpaths', async () => {
-    const response = await worker.fetch(new Request('https://typeflux.app/ja/login/complete/missing'), {})
+    const response = await worker.fetch(new Request('https://typeflux.app/ja/login/complete/missing'), {
+      ASSETS: { fetch: async () => new Response('missing', { status: 404 }) },
+    })
     expect(response.status).toBe(404)
+  })
+})
+
+describe('canonical transport and legal content', () => {
+  it.each(['/', '/ja', '/pricing/', '/api/v1/billing/plans', '/login', '/blog', '/assets/main.js', '/ko/terms'])(
+    'upgrades HTTP before any asset or API operation on %s', async path => {
+      const query = '?one=a%2Bb&one=2'
+      const response = await worker.fetch(new Request('http://typeflux.app' + path + query), {})
+      expect(response.status).toBe(308)
+      expect(response.headers.get('Location')).toBe('https://typeflux.app' + path + query)
+    },
+  )
+
+  it.each(['/ja/privacy/', '/zh-CN/privacy.html', '/ko/terms', '/zh-TW/terms/index.html'])(
+    'keeps legacy links usable for %s', async path => {
+      const response = await worker.fetch(new Request('https://typeflux.app' + path + '?from=a%2Bb'), {})
+      expect(response.status).toBe(308)
+      expect(response.headers.get('Location')).toBe((path.includes('privacy') ? '/privacy' : '/terms') + '?from=a%2Bb')
+    },
+  )
+
+  it('passes asset headers and body through unchanged', async () => {
+    const request = new Request('https://typeflux.app/terms')
+    const asset = new Response('English', { headers: { 'Content-Language': 'en' } })
+    const fetch = vi.fn().mockResolvedValue(asset)
+    expect(await worker.fetch(request, { ASSETS: { fetch } })).toBe(asset)
+    expect(fetch).toHaveBeenCalledWith(request)
   })
 })

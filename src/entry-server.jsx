@@ -8,8 +8,7 @@ import { setSSRPath } from './lib/serverContext'
 import { renderRouteSeoTagsHtml, resolvePageSeo, SITE_ORIGIN } from './lib/seo'
 import { parsePath } from './lib/localePath'
 import { PUBLIC_ROUTES } from './lib/routes'
-import { blogLanguages, getPostLanguages, getPostSlugs } from './lib/posts'
-import { LANG_CODES } from './lib/localePath'
+import { blogLanguages, getPostSlugs } from './lib/posts'
 
 export { SITE_ORIGIN }
 
@@ -24,12 +23,7 @@ export function getPublicRoutes() {
   return [...PUBLIC_ROUTES, '/blog', ...getPostSlugs().map((slug) => `/blog/${slug}`)]
 }
 
-export function getRouteLanguages(route) {
-  if (route === '/blog') return blogLanguages
-  return route.startsWith('/blog/')
-    ? getPostLanguages(route.slice('/blog/'.length))
-    : LANG_CODES
-}
+export { getRouteLanguages } from './lib/blogMeta'
 
 export function getPrivatePageTitle(lang, route) {
   return resolvePageSeo(lang, route).title

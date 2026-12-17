@@ -100,8 +100,12 @@ local `.env` and restart the API.
 
 ## Validation
 
-Cloudflare must route `/api/*`, `/go/*`, and `/d/*` through `deploy/worker.mjs` before
-the static SPA fallback (`assets.run_worker_first` in `wrangler.jsonc`).
+Cloudflare runs the Worker before assets so plain HTTP requests to typeflux.app
+receive a permanent HTTPS redirect with the path and query preserved. This
+uses a Worker invocation for asset requests too. The Worker serves public
+files via the assets binding and returns 404 for missing pages. Legal links
+use the original English documents. Older locale-prefixed legal links redirect
+to the originals. Only published languages belong in the sitemap.
 Locale-prefixed `/go/*` and `/d/*` links are also forwarded without the locale,
 so previously broken links still work. Redirect responses retain their status and
 Location header; the worker must not follow them.

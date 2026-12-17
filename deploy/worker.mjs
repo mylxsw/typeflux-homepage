@@ -1,4 +1,4 @@
-import { localizedPath, parsePath } from '../src/lib/localePath.js'
+import { DEFAULT_LANG, isLegalRoute, localizedPath, parsePath } from '../src/lib/localePath.js'
 import { LOGIN_ROUTES } from '../src/lib/routes.js'
 
 const apiOrigin = 'https://api.typeflux.app'
@@ -17,6 +17,11 @@ function protect(response, headers = {}) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
+    // Redirect before static assets, sign-in or any upstream request.
+    if (url.origin === 'http://typeflux.app') {
+      url.protocol = 'https:'
+      return Response.redirect(url.href, 308)
+    }
     const redirect = url.pathname.match(redirectPath)
     if (url.pathname.startsWith('/api/') || redirect) {
       const upstreamPath = redirect ? `/${redirect[1]}` : url.pathname
@@ -29,6 +34,10 @@ export default {
       return protect(await fetch(forwarded, { redirect: 'manual', cache: 'no-store' }))
     }
     const { lang, route } = parsePath(url.pathname)
+    const legalRoute = route.replace(/(?:\/index)?\.html$/, '')
+    if (lang !== DEFAULT_LANG && isLegalRoute(legalRoute) && ['GET', 'HEAD'].includes(request.method)) {
+      return new Response(null, { status: 308, headers: { Location: legalRoute + url.search } })
+    }
     const loginRoute = route.toLowerCase() === '/auth.html' ? '/auth' : route.toLowerCase()
     if (LOGIN_ROUTES.includes(loginRoute) && (request.method === 'GET' || request.method === 'HEAD')) {
       const canonicalPath = localizedPath(lang, loginRoute)
@@ -45,6 +54,11 @@ export default {
         'X-Robots-Tag': 'noindex, nofollow',
         'X-Content-Type-Options': 'nosniff',
       })
+    }
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const asset = await env.ASSETS.fetch(request)
+      if (asset.status !== 404) return asset
+      await asset.body?.cancel()
     }
     return protect(new Response('Not found', { status: 404 }))
   },

@@ -7,7 +7,7 @@ import { apiURL } from '../lib/api'
 import { buildWebAuthEnabled, webAuthEnabled } from '../lib/authConfig'
 import { localizedPath, parsePath } from '../lib/localePath'
 import { getPathname } from '../lib/serverContext'
-import { blogLanguages, getPostLanguages } from '../lib/blogMeta'
+import { blogLanguages, getRouteLanguages } from '../lib/blogMeta'
 import AccountMenu from './account/AccountMenu'
 import { useAccountSession } from '../contexts/AccountSessionContext.jsx'
 
@@ -29,9 +29,7 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
   const productRef = useRef(null)
   const isInnerPage = isPrivacyPage || isReleasePage || isPricingPage || isComparePage || isContactPage || isTermsPage || isBillingPage || isBlogPage || isAuthPage
   const currentRoute = parsePath(getPathname()).route
-  let availableLanguages = null
-  if (currentRoute === '/blog') availableLanguages = blogLanguages
-  if (currentRoute.startsWith('/blog/')) availableLanguages = getPostLanguages(currentRoute.slice('/blog/'.length))
+  const availableLanguages = getRouteLanguages(currentRoute)
   const languageOptions = availableLanguages?.length
     ? languages.filter(({ code }) => availableLanguages.includes(code))
     : languages
