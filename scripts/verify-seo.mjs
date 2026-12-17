@@ -9,6 +9,7 @@ import { DEFAULT_LANG, LANG_CODES, localizedPath } from '../src/lib/localePath.j
 import { LOGIN_ROUTES, PRIVATE_APP_ROUTES, PUBLIC_ROUTES } from '../src/lib/routes.js'
 import { SITE_ORIGIN } from '../src/lib/site.js'
 import { checkRobots } from './lib/robots.mjs'
+import { responseHeaders } from './lib/response-headers.mjs'
 import { readBlogPosts } from './lib/blog-files.mjs'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
@@ -113,7 +114,7 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
       },
     })
     const body = await response.body.text()
-    const headers = new Headers(response.headers)
+    const headers = responseHeaders(response.headers)
     check(response.statusCode === status, `expected HTTP ${status}, received ${response.statusCode}`)
     check(!type || (headers.get('Content-Type') || '').includes(type), `expected Content-Type matching ${type}`)
     return { headers, body }
