@@ -8,7 +8,7 @@ import { publishedBlogLanguages } from '../src/lib/blogContent.js'
 import { DEFAULT_LANG, LANG_CODES, localizedPath } from '../src/lib/localePath.js'
 import { LOGIN_ROUTES, PRIVATE_APP_ROUTES, PUBLIC_ROUTES } from '../src/lib/routes.js'
 import { SITE_ORIGIN } from '../src/lib/site.js'
-import { checkRobots } from './lib/robots.mjs'
+import { checkRobots, checkRobotsTransport } from './lib/robots.mjs'
 import { responseHeaders } from './lib/response-headers.mjs'
 import { readBlogPosts } from './lib/blog-files.mjs'
 
@@ -119,9 +119,9 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
     })
     const body = await response.body.text()
     const headers = responseHeaders(response.headers)
-    check(response.statusCode === status, `expected HTTP ${status}, received ${response.statusCode}`)
+    check([status].flat().includes(response.statusCode), `expected HTTP ${status}, received ${response.statusCode}`)
     check(!type || (headers.get('Content-Type') || '').includes(type), `expected Content-Type matching ${type}`)
-    return { headers, body }
+    return { status: response.statusCode, headers, body }
   }
 
   const tasks = []
@@ -154,7 +154,16 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
     const privatePaths = LANG_CODES.flatMap((lang) => [...LOGIN_ROUTES, ...PRIVATE_APP_ROUTES]
       .map((route) => ({ path: localizedPath(lang, route), login: LOGIN_ROUTES.includes(route) })))
 
-    probe('/robots.txt', async () => checkRobots((await request('/robots.txt', 200, 'text/plain')).body, SITE_ORIGIN))
+    probe('/robots.txt', async () => {
+      const { body } = await request('/robots.txt', 200, 'text/plain')
+      checkRobots(body, SITE_ORIGIN)
+      if (target.origin === SITE_ORIGIN) {
+        const path = '/robots.txt' + legacyQuery
+        const plain = await request(path, [308, 200], undefined, 'http://' + target.host)
+        checkRobotsTransport(plain, SITE_ORIGIN + path, body)
+        if (plain.status === 200) console.warn('HTTP robots.txt serves the managed Cloudflare policy only (200)')
+      }
+    })
     probe('/sitemap.xml', async () => {
       const { body } = await request('/sitemap.xml', 200, 'xml')
       checkSitemap(parser.parseFromString(body, 'application/xml'), pages)
@@ -165,7 +174,7 @@ export async function verifySEO(origin = SITE_ORIGIN, { mockOutbound = false } =
     if (target.origin === SITE_ORIGIN) {
       const plain = new URL(SITE_ORIGIN)
       plain.protocol = 'http:'
-      for (const path of [...pages.map(page => page.path), '/pricing/', '/sitemap.xml', '/robots.txt']) {
+      for (const path of [...pages.map(page => page.path), '/pricing/', '/sitemap.xml']) {
         probe('HTTP ' + path, async () => {
           const { headers } = await request(path + legacyQuery, 308, undefined, plain.origin)
           check(headers.get('Location') === SITE_ORIGIN + path + legacyQuery, 'HTTPS upgrade changed the URL')
