@@ -29,3 +29,17 @@ export function checkRobots(text, origin) {
     throw new Error('robots.txt advertises the wrong sitemap')
   }
 }
+
+// Cloudflare can replace the HTTP redirect body and status with its own
+// crawler policy. Accept only that exact prefix of the verified HTTPS file.
+export function checkRobotsTransport({ status, headers, body }, url, secureText) {
+  if (headers.get('location') !== url) throw new Error('Invalid robots.txt HTTPS destination')
+  if (status === 308) return
+  if (status !== 200 || !/^text\/plain(?:;|$)/i.test(headers.get('content-type') || '')
+    || !/^# BEGIN Cloudflare Managed content\r?$/im.test(body)
+    || !/# END Cloudflare Managed Content\s*$/i.test(body)
+    || !secureText.startsWith(body) || !/^\s*User-agent:/i.test(secureText.slice(body.length))
+    || !body.split(/\r?\n/).every(line => /^\s*(?:$|#|(?:User-agent|Content-Signal|Allow|Disallow):)/i.test(line))) {
+    throw new Error('Unexpected HTTP robots.txt content')
+  }
+}
