@@ -1,5 +1,3 @@
-// Public routes that get prerendered to static HTML. Everything else
-// (billing, settings, unknown paths) falls back to client-side rendering.
 export const PUBLIC_ROUTES = ['/', '/releases', '/pricing', '/compare', '/contact', '/privacy', '/terms']
 
 // Blog routes are dynamic: /blog plus one page per post slug. They only exist
@@ -9,9 +7,18 @@ export function isPublicRoute(route) {
   return PUBLIC_ROUTES.includes(route) || route === '/blog' || route.startsWith('/blog/')
 }
 
+export const ACCOUNT_ROUTES = ['/account', '/account/usage', '/account/billing', '/account/security']
+export const HANDOFF_ROUTE = '/account/handoff'
+export const LOGIN_ROUTES = ['/login', '/login/complete', '/auth']
+
+const BILLING_RESULTS = new Map([
+  ['/billing/success', 'success'],
+  ['/billing/cancel', 'cancel'],
+  ['/settings/billing', 'portal'],
+])
+
+export const PRIVATE_APP_ROUTES = [...ACCOUNT_ROUTES, HANDOFF_ROUTE, '/billing/plans', ...BILLING_RESULTS.keys()]
+
 export function getBillingPageType(route) {
-  if (route === '/billing/success') return 'success'
-  if (route === '/billing/cancel') return 'cancel'
-  if (route === '/settings/billing') return 'portal'
-  return null
+  return BILLING_RESULTS.get(route) ?? null
 }

@@ -1,7 +1,9 @@
+import { localizedPath, parsePath } from '../src/lib/localePath.js'
+import { LOGIN_ROUTES } from '../src/lib/routes.js'
+
 const apiOrigin = 'https://api.typeflux.app'
-// Public API, download and tracked outbound routes must bypass the SPA.
+// Proxy API, download and tracked outbound requests to the API worker.
 const redirectPath = /^\/(?:zh-CN\/|zh-TW\/|ja\/|ko\/)?((?:go|d)\/.*)$/
-const loginPage = /^\/(?:zh-CN\/|zh-TW\/|ja\/|ko\/)?login(?:\/complete)?\/?$/
 const loginCSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 function protect(response, headers = {}) {
@@ -26,7 +28,16 @@ export default {
       else forwarded.headers.delete('X-Real-IP')
       return protect(await fetch(forwarded, { redirect: 'manual', cache: 'no-store' }))
     }
-    if (loginPage.test(url.pathname)) {
+    const { lang, route } = parsePath(url.pathname)
+    const loginRoute = route.toLowerCase() === '/auth.html' ? '/auth' : route.toLowerCase()
+    if (LOGIN_ROUTES.includes(loginRoute) && (request.method === 'GET' || request.method === 'HEAD')) {
+      const canonicalPath = localizedPath(lang, loginRoute)
+      if (url.pathname !== canonicalPath) {
+        return protect(new Response(null, {
+          status: 307,
+          headers: { Location: canonicalPath + url.search, 'X-Robots-Tag': 'noindex, nofollow' },
+        }))
+      }
       // The assets service exposes auth.html at its canonical extensionless path.
       const response = await env.ASSETS.fetch(new Request(new URL('/auth', url), { method: request.method }))
       return protect(response, {

@@ -4,7 +4,7 @@ import styles from './Footer.module.css'
 import { trackedRedirect } from '../lib/analytics'
 import { apiURL } from '../lib/api'
 import { localizedPath } from '../lib/localePath'
-import { hasPosts } from '../lib/blogMeta'
+import { blogLanguages } from '../lib/blogMeta'
 import { SUPPORT_EMAIL } from '../lib/site'
 
 export default function Footer({ isAuthPage = false }) {
@@ -93,7 +93,7 @@ export default function Footer({ isAuthPage = false }) {
             <div className={styles.col}>
               <h4>{t('footer.explore')}</h4>
               <a href={localizedPath(lang, '/compare')}>{t('footer.compare')}</a>
-              {hasPosts() ? <a href={localizedPath(lang, '/blog')}>{t('nav.blog')}</a> : null}
+              {blogLanguages.includes(lang) ? <a href={localizedPath(lang, '/blog')}>{t('nav.blog')}</a> : null}
               <a href={localizedPath(lang, '/contact')}>{t('footer.contact')}</a>
             </div>
             <div className={styles.col}>

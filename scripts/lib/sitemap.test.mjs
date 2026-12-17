@@ -39,6 +39,6 @@ describe('buildSitemapXml', () => {
     const result = buildSitemapXml('https://typeflux.app', [route], LANG_CODES, () => ['zh-CN'])
     expect(result).toContain('<loc>https://typeflux.app/zh-CN/blog/ai-full-ui-refactor-rollback</loc>')
     expect(result).not.toContain('hreflang="en"')
-    expect(result).not.toContain('hreflang="x-default"')
+    expect(result).toContain('hreflang="x-default" href="https://typeflux.app/zh-CN/blog/ai-full-ui-refactor-rollback"')
   })
 })

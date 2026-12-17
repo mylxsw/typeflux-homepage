@@ -49,10 +49,7 @@ async function mountApp() {
   )
 
   // Prerendered pages (public routes) ship with markup inside #root — hydrate
-  // those. Non-prerendered routes (billing/settings) may still receive the
-  // prerendered home page via the SPA fallback, so render fresh there instead
-  // of hydrating mismatched markup.
-  // The development template contains only an HTML comment, not prerendered UI.
+  // those. Private routes and the development template mount into an empty root.
   if (container.childElementCount > 0 && isPublicRoute(route)) {
     hydrateRoot(container, app)
   } else {

@@ -18,13 +18,39 @@ The site is a React + Vite app, deployed to Cloudflare as static assets
 | `/account` | Web account: membership, credits, usage, security | `src/components/account/` |
 | `/login` | Browser-to-app sign-in (disabled by default) | `src/components/auth/` |
 
-Public routes (`/`, `/releases`, `/compare`, `/privacy`, `/terms`, `/blog/*`) are
-prerendered to static HTML; the rest render on the client. Locale prefixes
-such as `/zh-CN/releases` select the language. API calls (`/api`) go to
+Public pages are prerendered and use extensionless URLs without trailing
+slashes. Only published translations appear in the blog and its language
+switcher. A blog index exists when its language has at least one published
+article. The privacy policy and terms use the original English text and
+declare its language in the page.
+
+Known account, billing and sign-in routes load a client entry and return
+`X-Robots-Tag: noindex, nofollow`. Unknown paths return 404. Locale prefixes
+such as `/zh-CN/releases` select the language. API calls go to
 [typeflux-api](https://github.com/mylxsw/typeflux-api).
 
 When the app's features or default shortcuts change, update `homeModel.js` and
 every locale under `home/copy/` together.
+
+## SEO release checks
+
+With dependencies installed and the release candidate already built, run
+`npm run verify:seo:local`. The command serves the existing `dist` through
+the pinned local Wrangler, checks HTTP responses, and stops Wrangler. Its
+upstream responses are simulated, including tracked download and outbound
+redirects.
+
+After deployment, keep the same checkout and `dist` and run
+`node scripts/verify-seo.mjs --origin https://typeflux.app`. The command uses
+the built HTML to verify that deployed public pages contain the expected
+localized body. It issues read-only requests and does not follow redirects.
+Omitting `--origin` checks `https://typeflux.app`. Any failed check exits
+with a nonzero status.
+
+Blog Markdown needs a title, description, date and body per language. An
+explicit `languages` list limits which complete translations can publish.
+English is the `x-default` when available. Otherwise the first published
+language in site language order is the default.
 
 ## Local development
 
