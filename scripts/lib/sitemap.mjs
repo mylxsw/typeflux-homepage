@@ -1,4 +1,4 @@
-import { LANG_CODES, localizedPath } from '../../src/lib/localePath.js'
+import { LANG_CODES, localizedPath, staticLanguages } from '../../src/lib/localePath.js'
 import { PUBLIC_ROUTES } from '../../src/lib/routes.js'
 import { alternateLanguages } from '../../src/lib/blogContent.js'
 
@@ -8,7 +8,7 @@ export const SITEMAP_ROUTES = PUBLIC_ROUTES
 
 // buildSitemapXml renders a sitemap where every URL lists all of its language
 // alternates, as recommended for multilingual sites.
-export function buildSitemapXml(origin, routes = SITEMAP_ROUTES, langs = LANG_CODES, routeLanguages = () => langs) {
+export function buildSitemapXml(origin, routes = SITEMAP_ROUTES, langs = LANG_CODES, routeLanguages = route => staticLanguages(route, langs)) {
   const entries = []
 
   for (const route of routes) {

@@ -5,14 +5,16 @@ import { buildSitemapXml, SITEMAP_ROUTES } from './sitemap.mjs'
 describe('buildSitemapXml', () => {
   const xml = buildSitemapXml('https://typeflux.app')
 
-  it('includes every route in every language', () => {
+  it('publishes only original legal documents and every translated static page', () => {
     const locCount = (xml.match(/<loc>/g) || []).length
-    expect(locCount).toBe(SITEMAP_ROUTES.length * LANG_CODES.length)
+    expect(locCount).toBe((SITEMAP_ROUTES.length - 2) * LANG_CODES.length + 2)
 
     expect(xml).toContain('<loc>https://typeflux.app/</loc>')
     expect(xml).toContain('<loc>https://typeflux.app/zh-CN/releases</loc>')
-    expect(xml).toContain('<loc>https://typeflux.app/ja/privacy</loc>')
-    expect(xml).toContain('<loc>https://typeflux.app/ko/terms</loc>')
+    for (const route of ['/privacy', '/terms']) {
+      expect(xml).toContain(`<loc>https://typeflux.app${route}</loc>`)
+      for (const code of LANG_CODES.slice(1)) expect(xml).not.toContain(`/${code}${route}`)
+    }
   })
 
   it('adds hreflang alternates and x-default for every URL', () => {

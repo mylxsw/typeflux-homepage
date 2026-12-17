@@ -7,7 +7,7 @@ import { renderPage, getPublicRoutes, getRouteLanguages } from './entry-server'
 
 globalThis.React = React
 
-const combos = PUBLIC_ROUTES.flatMap((route) => LANG_CODES.map((lang) => [lang, route]))
+const combos = PUBLIC_ROUTES.flatMap((route) => getRouteLanguages(route).map((lang) => [lang, route]))
 
 describe('prerender (renderPage)', () => {
   it.each(combos)('renders %s %s with localized markup and head tags', (lang, route) => {
@@ -22,6 +22,15 @@ describe('prerender (renderPage)', () => {
     expect(headTags).toContain('rel="canonical"')
     expect(headTags).toContain(`hreflang="${lang}"`)
     expect(headTags).toContain('hreflang="x-default"')
+  })
+
+  it.each(['/privacy', '/terms'])('publishes the English legal original only at %s', (route) => {
+    expect(getRouteLanguages(route)).toEqual(['en'])
+    window.history.replaceState({}, '', route)
+    const { html, headTags } = renderPage(route)
+    expect(html).toMatch(/<main[^>]*lang="en"/)
+    expect(headTags).not.toMatch(/hreflang="(?:zh-CN|zh-TW|ja|ko)"/)
+    expect(html).not.toMatch(/href="\/(?:zh-CN|zh-TW|ja|ko)\/(?:privacy|terms)"/)
   })
 
   it('renders localized body copy, not just the shell', () => {

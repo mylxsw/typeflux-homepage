@@ -1,4 +1,4 @@
-import { LANG_CODES, localizedPath } from './localePath'
+import { DEFAULT_LANG, isLegalRoute, localizedPath, staticLanguages } from './localePath'
 import { SITE_ORIGIN, SOCIAL_IMAGE } from './site'
 import { buildStructuredData } from './structuredData'
 import { blogLanguages, getPost } from './posts'
@@ -42,7 +42,7 @@ export function resolvePageSeo(lang, route) {
   }
   const staticPage = STATIC_ROUTE_PAGES[route]
   if (staticPage) {
-    return { page: staticPage, ...getSeoCopy(lang, staticPage) }
+    return { page: staticPage, ...getSeoCopy(isLegalRoute(route) ? DEFAULT_LANG : lang, staticPage) }
   }
 
   if (route === '/blog') {
@@ -79,6 +79,7 @@ export function resolvePageSeo(lang, route) {
 // cards, plus JSON-LD structured data. The same data feeds the client-side
 // <Seo> component and the build-time prerenderer, so both stay in sync.
 export function buildSeoTags(lang, route, page, { noindex = NOINDEX_PAGES.has(page), title, description, ogType = 'website', article = null } = {}) {
+  if (isLegalRoute(route)) lang = DEFAULT_LANG
   const copy = page === 'auth' ? { title: authText(lang, 'entryTitle'), description: authText(lang, 'directSub') } : getSeoCopy(lang, page)
   const resolvedTitle = title || copy.title
   const resolvedDescription = description || copy.description
@@ -93,7 +94,7 @@ export function buildSeoTags(lang, route, page, { noindex = NOINDEX_PAGES.has(pa
   }
   if (page === 'auth') tags.push({ tag: 'meta', attrs: { name: 'referrer', content: 'no-referrer' } })
 
-  const availableLanguages = article?.availableLanguages || (route === '/blog' ? blogLanguages : LANG_CODES)
+  const availableLanguages = article?.availableLanguages || (route === '/blog' ? blogLanguages : staticLanguages(route))
   for (const [hreflang, code] of alternateLanguages(availableLanguages)) {
     tags.push({
       tag: 'link',
