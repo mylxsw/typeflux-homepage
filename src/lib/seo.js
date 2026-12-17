@@ -1,7 +1,8 @@
-import { DEFAULT_LANG, LANG_CODES, localizedPath } from './localePath'
+import { LANG_CODES, localizedPath } from './localePath'
 import { SITE_ORIGIN, SOCIAL_IMAGE } from './site'
 import { buildStructuredData } from './structuredData'
-import { getPost } from './posts'
+import { blogLanguages, getPost } from './posts'
+import { alternateLanguages } from './blogContent.js'
 import { getCompareCopy } from '../components/compareCopy'
 import { getContactCopy } from '../components/contactCopy'
 import { getPricingCopy } from '../components/pricingCopy'
@@ -92,18 +93,11 @@ export function buildSeoTags(lang, route, page, { noindex = NOINDEX_PAGES.has(pa
   }
   if (page === 'auth') tags.push({ tag: 'meta', attrs: { name: 'referrer', content: 'no-referrer' } })
 
-  const availableLanguages = article?.availableLanguages || LANG_CODES
-  for (const code of availableLanguages) {
+  const availableLanguages = article?.availableLanguages || (route === '/blog' ? blogLanguages : LANG_CODES)
+  for (const [hreflang, code] of alternateLanguages(availableLanguages)) {
     tags.push({
       tag: 'link',
-      attrs: { rel: 'alternate', hreflang: code, href: `${SITE_ORIGIN}${localizedPath(code, route)}` },
-    })
-  }
-
-  if (availableLanguages.includes(DEFAULT_LANG)) {
-    tags.push({
-      tag: 'link',
-      attrs: { rel: 'alternate', hreflang: 'x-default', href: `${SITE_ORIGIN}${localizedPath(DEFAULT_LANG, route)}` },
+      attrs: { rel: 'alternate', hreflang, href: `${SITE_ORIGIN}${localizedPath(code, route)}` },
     })
   }
 

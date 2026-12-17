@@ -4,52 +4,13 @@ import { resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { parseFrontmatter } from './src/lib/frontmatter.js'
-import { LANG_CODES } from './src/lib/localePath.js'
+import { publishedBlogLanguages } from './src/lib/blogContent.js'
+import { readBlogPosts } from './scripts/lib/blog-files.mjs'
 
 const BLOG_META_VIRTUAL_ID = 'virtual:blog-meta'
 const RESOLVED_BLOG_META_ID = '\0virtual:blog-meta'
 const RELEASE_META_VIRTUAL_ID = 'virtual:release-meta'
 const RESOLVED_RELEASE_META_ID = '\0virtual:release-meta'
-const SUPPORTED_POST_LANGS = new Set(LANG_CODES)
-
-function collectBlogMeta(blogDir) {
-  if (!existsSync(blogDir)) return {}
-
-  const bySlug = new Map()
-  const addFile = (filePath, folderLang) => {
-    const fileName = filePath.split('/').at(-1) || ''
-    if (!fileName.endsWith('.md')) return
-    const slug = fileName.replace(/\.md$/i, '')
-    if (!slug || !SUPPORTED_POST_LANGS.has(folderLang)) return
-    const { data } = parseFrontmatter(readFileSync(filePath, 'utf8'))
-    if (!bySlug.has(slug)) bySlug.set(slug, new Map())
-    bySlug.get(slug).set(folderLang, { date: data.date || '', languages: data.languages || '' })
-  }
-
-  for (const entry of readdirSync(blogDir, { withFileTypes: true })) {
-    const fullPath = resolve(blogDir, entry.name)
-    if (entry.isFile()) {
-      addFile(fullPath, 'en')
-    } else if (entry.isDirectory() && SUPPORTED_POST_LANGS.has(entry.name)) {
-      for (const child of readdirSync(fullPath, { withFileTypes: true })) {
-        if (child.isFile()) addFile(resolve(fullPath, child.name), entry.name)
-      }
-    }
-  }
-
-  const postLanguages = {}
-  for (const [slug, localized] of bySlug) {
-    const base = localized.get('en')
-    const first = base || localized.values().next().value
-    if (!first?.date) continue
-    const configuredLanguages = base?.languages
-      ? base.languages.split(',').map((l) => l.trim()).filter((l) => SUPPORTED_POST_LANGS.has(l))
-      : LANG_CODES
-    postLanguages[slug] = base ? configuredLanguages : Array.from(localized.keys())
-  }
-  return postLanguages
-}
-
 const blogMetaPlugin = {
   name: 'blog-meta',
   resolveId(id) {
@@ -58,11 +19,12 @@ const blogMetaPlugin = {
   },
   load(id) {
     if (id !== RESOLVED_BLOG_META_ID) return null
-    const postLanguages = collectBlogMeta(resolve(cwd(), 'src/content/blog'))
+    const posts = readBlogPosts(resolve(cwd(), 'src/content/blog'))
+    const postLanguages = posts.map(({ slug, availableLanguages }) => [slug, availableLanguages])
     return [
-      `const postLanguages = ${JSON.stringify(postLanguages)}`,
-      `export function hasPosts() { return Object.keys(postLanguages).length > 0 }`,
-      `export function getPostLanguages(slug) { return postLanguages[slug] || [] }`,
+      `const postLanguages = new Map(${JSON.stringify(postLanguages)})`,
+      `export const blogLanguages = ${JSON.stringify(publishedBlogLanguages(posts))}`,
+      `export function getPostLanguages(slug) { return postLanguages.get(slug) || [] }`,
     ].join('\n')
   },
 }

@@ -1,5 +1,6 @@
 import { LANG_CODES, localizedPath } from '../../src/lib/localePath.js'
 import { PUBLIC_ROUTES } from '../../src/lib/routes.js'
+import { alternateLanguages } from '../../src/lib/blogContent.js'
 
 // Routes that should appear in the sitemap. Billing/settings routes are
 // deliberately excluded (noindex, token-gated).
@@ -14,9 +15,8 @@ export function buildSitemapXml(origin, routes = SITEMAP_ROUTES, langs = LANG_CO
     const availableLanguages = routeLanguages(route)
     for (const lang of availableLanguages) {
       const loc = `${origin}${localizedPath(lang, route)}`
-      const alternates = availableLanguages
-        .map((code) => `      <xhtml:link rel="alternate" hreflang="${code}" href="${origin}${localizedPath(code, route)}" />`)
-        .concat(availableLanguages.includes('en') ? [`      <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${localizedPath('en', route)}" />`] : [])
+      const alternates = alternateLanguages(availableLanguages)
+        .map(([hreflang, code]) => `      <xhtml:link rel="alternate" hreflang="${hreflang}" href="${origin}${localizedPath(code, route)}" />`)
         .join('\n')
 
       entries.push(`  <url>\n    <loc>${loc}</loc>\n${alternates}\n  </url>`)
