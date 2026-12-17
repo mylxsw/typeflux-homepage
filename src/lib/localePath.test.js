@@ -40,7 +40,8 @@ describe('localePath', () => {
     expect(localizedPath('zh-CN', '/releases')).toBe('/zh-CN/releases')
     expect(localizedPath('zh-TW', '/')).toBe('/zh-TW')
     expect(localizedPath('ja', '/')).toBe('/ja')
-    expect(localizedPath('ko', '/terms')).toBe('/ko/terms')
+    expect(localizedPath('ko', '/terms')).toBe('/terms')
+    expect(localizedPath('zh-CN', '/privacy')).toBe('/privacy')
   })
 
   it('falls back to the default language for unknown codes', () => {
@@ -49,7 +50,7 @@ describe('localePath', () => {
 
   it('round-trips through parsePath', () => {
     for (const lang of LANG_CODES) {
-      for (const route of ['/', '/releases', '/privacy', '/terms']) {
+      for (const route of ['/', '/releases', '/pricing', '/compare', '/contact']) {
         expect(parsePath(localizedPath(lang, route))).toEqual({ lang, route })
       }
     }

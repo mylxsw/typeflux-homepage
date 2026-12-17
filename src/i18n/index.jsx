@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { DEFAULT_LANG, LANG_CODES, localizedPath, parsePath } from '../lib/localePath'
+import { getRouteLanguages } from '../lib/blogMeta'
 import { getPathname } from '../lib/serverContext'
 import { isAuthRoute } from '../lib/authNavigation'
 import { FAQ_COPY } from './faq'
@@ -880,6 +881,7 @@ export function I18nProvider({ children }) {
     const preferred = detectPreferredLang()
     if (preferred !== DEFAULT_LANG) {
       const { route } = parsePath(pathname)
+      if (!getRouteLanguages(route).includes(preferred)) return
       if (isAuthRoute(route)) {
         window.history.replaceState(null, '', localizedPath(preferred, route))
         return
@@ -891,8 +893,9 @@ export function I18nProvider({ children }) {
   const setLanguage = useCallback((newLang) => {
     if (!translations[newLang]) return
     if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_KEY, newLang)
       const { lang: current, route } = parsePath(window.location.pathname)
+      if (!getRouteLanguages(route).includes(newLang)) return
+      localStorage.setItem(STORAGE_KEY, newLang)
       if (isAuthRoute(route)) {
         window.history.replaceState(null, '', localizedPath(newLang, route))
         setLang(newLang)

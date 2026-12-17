@@ -33,6 +33,15 @@ export function parsePath(pathname) {
   return { lang, route: normalizePathname(rest) }
 }
 
+// The legal documents are published only in their original language.
+export function isLegalRoute(route) {
+  return route === '/privacy' || route === '/terms'
+}
+
+export function staticLanguages(route, languages = LANG_CODES) {
+  return isLegalRoute(route) ? languages.filter(code => code === DEFAULT_LANG) : languages
+}
+
 // localizedPath builds the public URL path for a route in a given language.
 // ('zh-CN', '/releases') -> '/zh-CN/releases'
 // ('en', '/releases')    -> '/releases'
@@ -40,7 +49,7 @@ export function localizedPath(lang, route = '/') {
   const normalizedRoute = normalizePathname(route)
   const code = isSupportedLang(lang) ? lang : DEFAULT_LANG
 
-  if (code === DEFAULT_LANG) {
+  if (code === DEFAULT_LANG || isLegalRoute(normalizedRoute)) {
     return normalizedRoute
   }
 

@@ -45,13 +45,14 @@ describe('seo tags', () => {
     const { tags } = buildSeoTags('ja', '/privacy', 'privacy', { noindex: false })
 
     const ogUrl = attrsOf({ tags }, (tag, attrs) => attrs.property === 'og:url')
-    expect(ogUrl[0].content).toBe(`${SITE_ORIGIN}/ja/privacy`)
+    expect(ogUrl[0].content).toBe(`${SITE_ORIGIN}/privacy`)
 
     const ogImage = attrsOf({ tags }, (tag, attrs) => attrs.property === 'og:image')
     expect(ogImage[0].content).toMatch(/^https:\/\//)
 
     const ogLocale = attrsOf({ tags }, (tag, attrs) => attrs.property === 'og:locale')
-    expect(ogLocale[0].content).toBe('ja')
+    expect(ogLocale[0].content).toBe('en')
+    expect(tags.filter(tag => tag.attrs?.hreflang).map(tag => tag.attrs.hreflang)).toEqual(['en', 'x-default'])
   })
 
   it('marks billing pages as noindex by default', () => {

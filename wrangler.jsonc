@@ -8,18 +8,6 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "none",
-    "run_worker_first": [
-      "/api/*",
-      "/go/*", "/d/*",
-      "/zh-CN/go/*", "/zh-TW/go/*", "/ja/go/*", "/ko/go/*",
-      "/zh-CN/d/*", "/zh-TW/d/*", "/ja/d/*", "/ko/d/*", "/login", "/login/*",
-      "/zh-CN/login", "/zh-CN/login/*", "/zh-TW/login", "/zh-TW/login/*",
-      "/ja/login", "/ja/login/*", "/ko/login", "/ko/login/*",
-      "/auth", "/auth/", "/auth.html",
-      "/zh-CN/auth", "/zh-CN/auth/", "/zh-CN/auth.html",
-      "/zh-TW/auth", "/zh-TW/auth/", "/zh-TW/auth.html",
-      "/ja/auth", "/ja/auth/", "/ja/auth.html",
-      "/ko/auth", "/ko/auth/", "/ko/auth.html"
-    ]
+    "run_worker_first": true
   }
 }
