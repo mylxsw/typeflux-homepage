@@ -5,10 +5,10 @@ import App from './App.jsx'
 import { I18nProvider } from './i18n/index.jsx'
 import { ThemeProvider } from './contexts/ThemeContext.jsx'
 import { setSSRPath } from './lib/serverContext'
-import { renderRouteSeoTagsHtml, SITE_ORIGIN } from './lib/seo'
+import { renderRouteSeoTagsHtml, resolvePageSeo, SITE_ORIGIN } from './lib/seo'
 import { parsePath } from './lib/localePath'
 import { PUBLIC_ROUTES } from './lib/routes'
-import { getPostLanguages, getPostSlugs, hasPosts } from './lib/posts'
+import { blogLanguages, getPostLanguages, getPostSlugs } from './lib/posts'
 import { LANG_CODES } from './lib/localePath'
 
 export { SITE_ORIGIN }
@@ -17,7 +17,7 @@ export { SITE_ORIGIN }
 // prerendered and listed in the sitemap. Blog routes only exist when there is
 // published content.
 export function getPublicRoutes() {
-  if (!hasPosts()) {
+  if (!blogLanguages.length) {
     return [...PUBLIC_ROUTES]
   }
 
@@ -25,9 +25,14 @@ export function getPublicRoutes() {
 }
 
 export function getRouteLanguages(route) {
+  if (route === '/blog') return blogLanguages
   return route.startsWith('/blog/')
     ? getPostLanguages(route.slice('/blog/'.length))
     : LANG_CODES
+}
+
+export function getPrivatePageTitle(lang, route) {
+  return resolvePageSeo(lang, route).title
 }
 
 // renderPage prerenders one localized route to static HTML fragments:

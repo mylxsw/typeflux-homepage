@@ -30,10 +30,13 @@ describe('posts', () => {
     expect(post.contentLanguage).toBe('zh-CN')
   })
 
-  it('falls back to English content for languages without an override', () => {
-    const post = getPost('local-models-offline-voice-typing', 'ja')
-    expect(post.title).toContain('Offline Voice Typing')
-    expect(post.contentLanguage).toBe('en')
+  it('omits absent translations from lists, lookups and the header metadata', async () => {
+    const slug = 'local-models-offline-voice-typing'
+    const meta = await import('./blogMeta')
+    expect(getPost(slug, 'ja')).toBeNull()
+    expect(getAllPosts('ja').map((post) => post.slug)).not.toContain(slug)
+    expect(getPostLanguages(slug)).toEqual(['en', 'zh-CN'])
+    expect(meta.getPostLanguages(slug)).toEqual(getPostLanguages(slug))
   })
 
   it('publishes the refactor retrospective in English and Chinese', () => {

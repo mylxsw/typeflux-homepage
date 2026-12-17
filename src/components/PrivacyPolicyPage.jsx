@@ -84,7 +84,7 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className={styles.page}>
+    <main className={styles.page} lang="en">
       <section className={styles.hero}>
         <div className="container">
           <div className={styles.heroCard}>

@@ -1,9 +1,10 @@
 import { parsePath } from './localePath'
+import { LOGIN_ROUTES } from './routes'
 import { safeNextPath } from './authApi'
 
 export function isAuthRoute(pathname) {
   const { route } = parsePath(pathname)
-  return route.toLowerCase() === '/login' || route.toLowerCase() === '/login/complete'
+  return LOGIN_ROUTES.includes(route.toLowerCase())
 }
 
 // Capture before React (including StrictMode) or language preferences run.

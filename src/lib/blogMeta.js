@@ -1,1 +1,1 @@
-export { hasPosts, getPostLanguages } from 'virtual:blog-meta'
+export { blogLanguages, getPostLanguages } from 'virtual:blog-meta'

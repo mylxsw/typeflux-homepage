@@ -7,7 +7,7 @@ import { apiURL } from '../lib/api'
 import { buildWebAuthEnabled, webAuthEnabled } from '../lib/authConfig'
 import { localizedPath, parsePath } from '../lib/localePath'
 import { getPathname } from '../lib/serverContext'
-import { getPostLanguages, hasPosts } from '../lib/blogMeta'
+import { blogLanguages, getPostLanguages } from '../lib/blogMeta'
 import AccountMenu from './account/AccountMenu'
 import { useAccountSession } from '../contexts/AccountSessionContext.jsx'
 
@@ -29,13 +29,12 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
   const productRef = useRef(null)
   const isInnerPage = isPrivacyPage || isReleasePage || isPricingPage || isComparePage || isContactPage || isTermsPage || isBillingPage || isBlogPage || isAuthPage
   const currentRoute = parsePath(getPathname()).route
-  const languageHref = (code) => {
-    if (currentRoute.startsWith('/blog/')) {
-      const slug = currentRoute.slice('/blog/'.length)
-      if (!getPostLanguages(slug).includes(code)) return localizedPath(code, '/blog')
-    }
-    return localizedPath(code, currentRoute)
-  }
+  let availableLanguages = null
+  if (currentRoute === '/blog') availableLanguages = blogLanguages
+  if (currentRoute.startsWith('/blog/')) availableLanguages = getPostLanguages(currentRoute.slice('/blog/'.length))
+  const languageOptions = availableLanguages?.length
+    ? languages.filter(({ code }) => availableLanguages.includes(code))
+    : languages
   const toHomeAnchor = useCallback((hash) => {
     return isInnerPage ? `${localizedPath(lang, '/')}${hash}` : hash
   }, [isInnerPage, lang])
@@ -122,8 +121,8 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
 
   const navLinks = [
     { href: localizedPath(lang, '/pricing'), label: t('nav.pricing') },
-    // The blog entry only exists when there is published content.
-    ...(hasPosts() ? [{ href: localizedPath(lang, '/blog'), label: t('nav.blog') }] : []),
+    // Link to the blog in languages with published articles.
+    ...(blogLanguages.includes(lang) ? [{ href: localizedPath(lang, '/blog'), label: t('nav.blog') }] : []),
     { href: localizedPath(lang, '/privacy'), label: t('nav.privacy') },
     { href: isAuthPage ? 'https://github.com/mylxsw/typeflux' : apiURL('/go/github/repository?placement=header_nav'), label: t('nav.github'), external: true, tracked: !isAuthPage },
   ]
@@ -195,10 +194,10 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
                   </svg>
                 </button>
                 <div className="lang-dropdown">
-                  {languages.map(l => (
+                  {languageOptions.map(l => (
                     <a
                       key={l.code}
-                      href={languageHref(l.code)}
+                      href={localizedPath(l.code, currentRoute)}
                       className={`lang-option ${l.code === lang ? 'active' : ''}`}
                       hrefLang={l.code}
                       onClick={(event) => {
@@ -294,10 +293,10 @@ export default function Header({ isPrivacyPage = false, isReleasePage = false, i
           <div className={styles.mobileLangSection}>
             <div className={styles.mobileLangTitle}>{t('nav.language')}</div>
             <div className={styles.mobileLangOptions}>
-              {languages.map(l => (
+              {languageOptions.map(l => (
                 <a
                   key={l.code}
-                  href={languageHref(l.code)}
+                  href={localizedPath(l.code, currentRoute)}
                   className={`${styles.mobileLangBtn} ${l.code === lang ? styles.mobileLangActive : ''}`}
                   hrefLang={l.code}
                   onClick={(event) => {

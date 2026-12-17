@@ -87,6 +87,12 @@ describe('prerender (renderPage)', () => {
     expect(getRouteLanguages('/blog/ai-full-ui-refactor-rollback')).toEqual(['en', 'zh-CN'])
   })
 
+  it('only publishes blog indexes in languages with at least one article', () => {
+    const published = new Set(getPublicRoutes().filter((route) => route.startsWith('/blog/')).flatMap(getRouteLanguages))
+    expect(getRouteLanguages('/blog')).toEqual(LANG_CODES.filter((lang) => published.has(lang)))
+    expect(getRouteLanguages('/blog/local-models-offline-voice-typing/extra')).toEqual([])
+  })
+
   it('renders the Chinese article with its own cover and language metadata', () => {
     const path = '/zh-CN/blog/ai-full-ui-refactor-rollback'
     window.history.replaceState({}, '', path)

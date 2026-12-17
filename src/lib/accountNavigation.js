@@ -1,9 +1,7 @@
 import { localizedPath } from './localePath'
 import { handoffRoute, parseHandoffFragment } from './accountApi'
 
-// Language-neutral routes of the signed-in account area.
-export const ACCOUNT_ROUTES = ['/account', '/account/usage', '/account/billing', '/account/security']
-export const HANDOFF_ROUTE = '/account/handoff'
+export { ACCOUNT_ROUTES, HANDOFF_ROUTE } from './routes'
 
 // Read and strip the one-time App handoff code before anything else can observe
 // the URL. The value lives only in this module's memory for the current document.
