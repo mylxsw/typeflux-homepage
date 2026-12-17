@@ -5,7 +5,7 @@ import worker from './worker.mjs'
 afterEach(() => vi.unstubAllGlobals())
 
 describe('billing deployment routing', () => {
-  it('runs the worker before the SPA fallback for billing endpoints', () => {
+  it('runs the worker before static assets for billing endpoints', () => {
     const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'))
     expect(config.assets.run_worker_first).toContain('/api/*')
   })
@@ -85,4 +85,33 @@ describe('public API and outbound deployment routing', () => {
       expect(response.headers.get('Content-Type')).toContain('application/json')
     },
   )
+})
+
+describe('private sign-in routing', () => {
+  it.each(['/login', '/zh-CN/login/complete', '/ko/auth'])('serves the protected auth shell at %s', async (path) => {
+    const fetchAsset = vi.fn().mockResolvedValue(new Response('auth shell'))
+    const response = await worker.fetch(new Request(`https://typeflux.app${path}?synthetic=1`), { ASSETS: { fetch: fetchAsset } })
+    expect(fetchAsset.mock.calls[0][0].url).toBe('https://typeflux.app/auth')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow')
+    expect(response.headers.get('Cache-Control')).toBe('no-store')
+    expect(response.headers.get('Referrer-Policy')).toBe('no-referrer')
+    expect(response.headers.get('Content-Security-Policy')).toContain("frame-ancestors 'none'")
+  })
+
+  it.each([
+    ['/ja/login/complete/', '/ja/login/complete'],
+    ['/zh-TW/auth.html', '/zh-TW/auth'],
+  ])('redirects %s once with the original query', async (path, canonical) => {
+    const query = '?synthetic=a%2Bb'
+    const response = await worker.fetch(new Request(`https://typeflux.app${path}${query}`), {})
+    expect(response.status).toBe(307)
+    expect(response.headers.get('Location')).toBe(canonical + query)
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow')
+  })
+
+  it('returns a 404 for unknown sign-in subpaths', async () => {
+    const response = await worker.fetch(new Request('https://typeflux.app/ja/login/complete/missing'), {})
+    expect(response.status).toBe(404)
+  })
 })

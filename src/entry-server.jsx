@@ -5,7 +5,7 @@ import App from './App.jsx'
 import { I18nProvider } from './i18n/index.jsx'
 import { ThemeProvider } from './contexts/ThemeContext.jsx'
 import { setSSRPath } from './lib/serverContext'
-import { renderRouteSeoTagsHtml, SITE_ORIGIN } from './lib/seo'
+import { renderRouteSeoTagsHtml, resolvePageSeo, SITE_ORIGIN } from './lib/seo'
 import { parsePath } from './lib/localePath'
 import { PUBLIC_ROUTES } from './lib/routes'
 import { blogLanguages, getPostLanguages, getPostSlugs } from './lib/posts'
@@ -29,6 +29,10 @@ export function getRouteLanguages(route) {
   return route.startsWith('/blog/')
     ? getPostLanguages(route.slice('/blog/'.length))
     : LANG_CODES
+}
+
+export function getPrivatePageTitle(lang, route) {
+  return resolvePageSeo(lang, route).title
 }
 
 // renderPage prerenders one localized route to static HTML fragments:

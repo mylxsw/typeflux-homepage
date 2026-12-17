@@ -4,20 +4,20 @@
 //   vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs
 //
 // Output: dist/<lang-prefix?>/<route>/index.html per page, plus dist/sitemap.xml.
-// Cloudflare Workers static assets serve these files directly; the SPA
-// fallback in _routes.json only kicks in for non-prerendered (billing) routes.
+// Known private app routes receive an empty client entry and crawler headers.
 
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { LANG_CODES, localizedPath } from '../src/lib/localePath.js'
+import { PRIVATE_APP_ROUTES } from '../src/lib/routes.js'
 import { buildSitemapXml } from './lib/sitemap.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(rootDir, 'dist')
 
-const { renderPage, getPublicRoutes, getRouteLanguages, SITE_ORIGIN } = await import(
+const { renderPage, getPublicRoutes, getRouteLanguages, getPrivatePageTitle, SITE_ORIGIN } = await import(
   pathToFileURL(path.join(rootDir, 'dist-ssr', 'entry-server.js')).href
 )
 
@@ -87,6 +87,12 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
 }
 
+async function writePage(publicPath, page) {
+  const directory = path.join(distDir, publicPath)
+  await mkdir(directory, { recursive: true })
+  await writeFile(path.join(directory, 'index.html'), page)
+}
+
 let pageCount = 0
 
 for (const route of routes) {
@@ -96,21 +102,36 @@ for (const route of routes) {
     const { lang: renderedLang, html, title, headTags } = renderPage(publicPath)
     const page = template
       .replace('<html lang="en">', `<html lang="${renderedLang}">`)
-      .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
-      .replace('<!--seo-tags-->', headTags)
+      .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(title)}</title>`)
+      .replace('<!--seo-tags-->', () => headTags)
       .replace('</head>', routeAssets ? `${routeAssets}\n</head>` : '</head>')
-      .replace('<!--app-html-->', html)
+      .replace('<!--app-html-->', () => html)
 
-    const outFile = publicPath === '/'
-      ? path.join(distDir, 'index.html')
-      : path.join(distDir, ...publicPath.split('/').filter(Boolean), 'index.html')
-
-    await mkdir(path.dirname(outFile), { recursive: true })
-    await writeFile(outFile, page)
+    await writePage(publicPath, page)
     pageCount++
   }
 }
 
+const privateHeaders = []
+for (const lang of LANG_CODES) {
+  for (const route of PRIVATE_APP_ROUTES) {
+    const publicPath = localizedPath(lang, route)
+    const title = escapeHtml(getPrivatePageTitle(lang, route))
+    const page = template
+      .replace('<html lang="en">', `<html lang="${lang}">`)
+      .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
+      .replace('<!--seo-tags-->', '<meta name="robots" content="noindex, nofollow" data-seo-managed>')
+      .replace('<!--app-html-->', '')
+    await writePage(publicPath, page)
+    privateHeaders.push(`${publicPath}
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+`)
+  }
+}
+
+await writeFile(path.join(distDir, '_headers'), privateHeaders.join('\n'))
 await rm(path.join(distDir, '.vite'), { recursive: true, force: true })
 await writeFile(path.join(distDir, 'sitemap.xml'), buildSitemapXml(SITE_ORIGIN, routes, LANG_CODES, getRouteLanguages))
 
