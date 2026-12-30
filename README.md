@@ -125,6 +125,28 @@ Use `npm ci` to reproduce the lockfile, and `npm audit` plus
 Vitest 4 supplies jsdom storage globals without Node webstorage workarounds.
 Tests use at most two workers to limit jsdom memory and CPU contention in CI.
 
+### BuildBerth for local and agent builds
+
+Put [BuildBerth](https://github.com/mylxsw/buildberth/tree/aaece2a) at revision
+`aaece2a` on `PATH`. Run the following command from the root of a clean Git
+worktree.
+
+```sh
+./scripts/build-with-buildberth.sh
+```
+
+The command runs `npm ci --prefer-offline` from the lockfile, then calls the
+usual `npm run build`, including SSR and prerendering. Worktrees and Typeflux
+Dashboard can reuse the npm download cache shown by `npm config get cache`.
+To choose another location, set `npm_config_cache` to the same absolute path
+for both projects. The homepage slot holds its own `node_modules`, `dist/`
+and `dist-ssr/`. The command prints the `dist/` path on success. The next
+run in that slot regenerates the build output.
+
+BuildBerth uses committed files. Run `npm ci && npm run build` in your
+worktree for uncommitted changes, `.env.local`, or a worktree-local `dist/`
+for preview and SEO checks. Use the existing release workflow for deployment.
+
 ## Browser-to-App sign-in
 
 See [the web authentication deployment guide](docs/web-app-auth.md) for the
