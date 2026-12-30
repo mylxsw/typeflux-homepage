@@ -135,13 +135,18 @@ worktree.
 ./scripts/build-with-buildberth.sh
 ```
 
-The command runs `npm ci --prefer-offline` from the lockfile, then calls the
-usual `npm run build`, including SSR and prerendering. Worktrees and Typeflux
-Dashboard can reuse the npm download cache shown by `npm config get cache`.
-To choose another location, set `npm_config_cache` to the same absolute path
-for both projects. The homepage slot holds its own `node_modules`, `dist/`
-and `dist-ssr/`. The command prints the `dist/` path on success. The next
-run in that slot regenerates the build output.
+The first build runs `npm ci --prefer-offline`. Later worktrees reuse the
+successful install in the homepage slot when the install inputs match.
+Changes to the lockfile, manifest, or Node/npm install environment trigger
+a fresh install. A failed build also triggers a fresh install on the next
+run. Every run calls `npm run build`, including SSR and prerendering.
+The command prints the slot's `dist/` path on success.
+
+Worktrees and Typeflux Dashboard can share the download cache shown by
+`npm config get cache`. To choose another location, set `npm_config_cache`
+to the same absolute path for both projects. To force a clean install and
+run any install audit enabled in npm's configuration, use
+`BUILDBERTH_NPM_CLEAN=1 ./scripts/build-with-buildberth.sh`.
 
 BuildBerth uses committed files. Run `npm ci && npm run build` in your
 worktree for uncommitted changes, `.env.local`, or a worktree-local `dist/`
