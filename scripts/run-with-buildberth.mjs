@@ -44,8 +44,10 @@ function slotEnvironment() {
     checkoutBins.add(join(directory, 'node_modules', '.bin'));
     if (directory === dirname(directory)) break;
   }
+  // npm run can export allow-scripts from npmrc, which npm ci rejects as an environment override.
   const effectiveEnv = Object.fromEntries(Object.entries(env).filter(([key]) =>
-    !/^(?:npm_lifecycle_.*|npm_package_.*|npm_config_local_prefix|npm_command|INIT_CWD)$/i.test(key)));
+    !/^(?:npm_lifecycle_.*|npm_package_.*|npm_config_local_prefix|npm_command|INIT_CWD)$/i.test(key) &&
+    !/^npm_config_allow[-_]scripts$/i.test(key)));
   effectiveEnv.PATH = (env.PATH ?? '').split(delimiter)
     .filter(path => isAbsolute(path) && !checkoutBins.has(path)).join(delimiter);
   return effectiveEnv;
