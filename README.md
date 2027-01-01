@@ -141,7 +141,8 @@ full client, SSR, and prerender pipeline. Both Typeflux sites can share one
 absolute `npm_config_cache`. Set `BUILDBERTH_NPM_CLEAN=1` to reinstall in the slot.
 
 CI, Cloudflare releases, dirty worktrees, local `.env` files, missing BuildBerth,
-and `BUILDBERTH_NPM=0` use the native commands. Tests with local dependencies or
+and `BUILDBERTH_NPM=0` use the native commands. Git index entries marked
+`assume-unchanged` or `skip-worktree` also select the native path. Tests with local dependencies or
 arguments also use the native path, for example `npm test -- deploy/worker.test.js`.
 Run `npm ci` before native commands. Use `npm run build` to create a worktree-local
 `dist/` for preview and SEO checks. Use `npm run dev` for hot reload.

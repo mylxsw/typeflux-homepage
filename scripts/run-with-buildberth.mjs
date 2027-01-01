@@ -27,6 +27,13 @@ function fallbackReason(slotEnv) {
   const status = spawnSync('git', ['--no-optional-locks', 'status', '--porcelain', '--untracked-files=normal',
     '--ignore-submodules=none'], { encoding: 'utf8', env: slotEnv });
   if (status.status !== 0 || status.stdout) return 'dirty or unavailable Git checkout';
+
+  // Git status can omit files with assume-unchanged or skip-worktree bits.
+  // Inspect the entire index, including when npm runs from a nested app.
+  const index = spawnSync('git', ['--no-optional-locks', 'ls-files', '-v', '-z', '--', ':/'],
+    { encoding: 'utf8', env: slotEnv });
+  if (index.status !== 0) return 'unavailable Git index';
+  if (/(?:^|\0)[a-zS] /.test(index.stdout)) return 'Git index hides tracked files';
 }
 
 // npm adds paths from the calling checkout and sets its own lifecycle metadata.
