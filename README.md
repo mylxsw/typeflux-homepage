@@ -127,30 +127,25 @@ Tests use at most two workers to limit jsdom memory and CPU contention in CI.
 
 ### BuildBerth for local and agent builds
 
-Put [BuildBerth](https://github.com/mylxsw/buildberth/tree/aaece2a) at revision
-`aaece2a` on `PATH`. Run the following command from the root of a clean Git
-worktree.
+On a Linux or macOS development host with [BuildBerth](https://github.com/mylxsw/buildberth)
+on PATH, run these commands in a clean worktree.
 
 ```sh
-./scripts/build-with-buildberth.sh
+npm test              # Uses the slot when the worktree has no node_modules
+npm run build:cached  # Builds committed HEAD and prints the slot's dist/ path
 ```
 
-The first build runs `npm ci --prefer-offline`. Later worktrees reuse the
-successful install in the homepage slot when the install inputs match.
-Changes to the lockfile, manifest, or Node/npm install environment trigger
-a fresh install. A failed build also triggers a fresh install on the next
-run. Every run calls `npm run build`, including SSR and prerendering.
-The command prints the slot's `dist/` path on success.
+The first run installs from the lockfile with `npm ci --prefer-offline`.
+Build and test share the slot's compatible install. Each build runs the
+full client, SSR, and prerender pipeline. Both Typeflux sites can share one
+absolute `npm_config_cache`. Set `BUILDBERTH_NPM_CLEAN=1` to reinstall in the slot.
 
-Worktrees and Typeflux Dashboard can share the download cache shown by
-`npm config get cache`. To choose another location, set `npm_config_cache`
-to the same absolute path for both projects. To force a clean install and
-run any install audit enabled in npm's configuration, use
-`BUILDBERTH_NPM_CLEAN=1 ./scripts/build-with-buildberth.sh`.
-
-BuildBerth uses committed files. Run `npm ci && npm run build` in your
-worktree for uncommitted changes, `.env.local`, or a worktree-local `dist/`
-for preview and SEO checks. Use the existing release workflow for deployment.
+CI, Cloudflare releases, dirty worktrees, local `.env` files, missing BuildBerth,
+and `BUILDBERTH_NPM=0` use the native commands. Git index entries marked
+`assume-unchanged` or `skip-worktree` also select the native path. Tests with local dependencies or
+arguments also use the native path, for example `npm test -- deploy/worker.test.js`.
+Run `npm ci` before native commands. Use `npm run build` to create a worktree-local
+`dist/` for preview and SEO checks. Use `npm run dev` for hot reload.
 
 ## Browser-to-App sign-in
 
